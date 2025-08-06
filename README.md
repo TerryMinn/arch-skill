@@ -1,4 +1,8 @@
+# Hinthar Admin Dashboard
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+This project is an admin dashboard for managing users and content. It provides a secure and efficient interface for administrators to perform their tasks.
 
 ## Getting Started
 
@@ -29,8 +33,27 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Engineer Documentation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Architecture
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project follows a feature-based architecture, where each feature has its own dedicated folder containing all related files, such as components, hooks, and types. This modular approach enhances code organization and maintainability.
+
+### Technologies Used
+
+- **Framework**: [Next.js](https://nextjs.org)
+- **Authentication**: [Better Auth](https://www.npmjs.com/package/better-auth)
+- **Database ORM**: [Prisma](https://www.prisma.io)
+- **UI Components**: [Radix UI](https://www.radix-ui.com)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com)
+- **Form Management**: [React Hook Form](https://react-hook-form.com)
+- **Schema Validation**: [Zod](https://zod.dev)
+
+### Available Commands
+
+- `npm run dev`: Starts the development server.
+- `npm run build`: Creates a production build of the application.
+- `npm run start`: Starts the production server.
+- `npm run lint`: Lints the codebase for errors and style issues.
+- `npm run seed`: Seeds the database with initial data.
+- `npm run rollback`: Resets the database to its initial state.

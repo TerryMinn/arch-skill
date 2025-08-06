@@ -3,26 +3,16 @@ import { startTransition, useActionState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AdminSignInSchema, AdminSignInType } from "@/types/user";
-import { authClient } from "@/lib/auth-client";
+import { loginAction } from "@/actions/auth";
 
 const InitialValue = {
   email: "",
   password: "",
 };
 
-const LoginAction = async (
-  state: any | undefined,
-  payload: { email: string; password: string }
-) => {
-  return await authClient.signIn.email({
-    email: payload.email,
-    password: payload.password,
-  });
-};
-
 export const useAdminLoginMutation = () => {
   const router = useRouter();
-  const [state, formAction, isPending] = useActionState(LoginAction, undefined);
+  const [state, formAction, isPending] = useActionState(loginAction, undefined);
 
   const formData = useForm<AdminSignInType>({
     defaultValues: InitialValue,
@@ -45,7 +35,9 @@ export const useAdminLoginMutation = () => {
   };
 
   useEffect(() => {
-    console.log(state);
+    if (state?.success) {
+      router.replace("/dashboard");
+    }
   }, [state, router]);
 
   return { control, handleSubmit, onSubmit, isPending, formData, state };

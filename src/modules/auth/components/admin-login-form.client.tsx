@@ -19,6 +19,7 @@ import ErrorBanner from "@/components/shared/error-banner.client";
 const AdminLoginForm = () => {
   const { control, formData, handleSubmit, isPending, onSubmit, state } =
     useAdminLoginMutation();
+
   return (
     <Form {...formData}>
       <form onSubmit={handleSubmit(onSubmit)} className="w-full h-full">
@@ -38,8 +39,8 @@ const AdminLoginForm = () => {
           <div className="px-5">
             <ErrorBanner
               isPending={isPending}
-              show={state?.error?.status === 401}
-              message={state?.error?.message}
+              show={!!state?.error && state?.statusCode === 401}
+              message={state?.error}
             />
           </div>
 
