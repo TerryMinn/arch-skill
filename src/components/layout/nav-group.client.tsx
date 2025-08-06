@@ -1,0 +1,55 @@
+"use client";
+import {
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarMenu,
+  useSidebar,
+} from "../ui/sidebar";
+
+import { usePathname } from "next/navigation";
+import {
+  SidebarMenuCollapsedDropdown,
+  SidebarMenuCollapsible,
+  SidebarMenuLink,
+} from "./nav-item.client";
+import { NavItems } from "@/constants/side-bar";
+
+/**
+ * Displays sidebar navigation groups and their items according to the sidebar's state and the current URL path.
+ *
+ * For each navigation group, renders a label and a menu containing links, collapsible menus, or dropdowns based on the item's structure and whether the sidebar is collapsed.
+ */
+export default function NavGroup() {
+  const { state } = useSidebar();
+  const href = usePathname();
+
+  return (
+    <>
+      {NavItems.map(({ items, title }, index) => {
+        return (
+          <SidebarGroup key={index}>
+            <SidebarGroupLabel>{title}</SidebarGroupLabel>
+            <SidebarMenu>
+              {items.map((item) => {
+                const key = `${item.title}-${item.url}`;
+                if (!item.items)
+                  return <SidebarMenuLink key={key} item={item} href={href} />;
+                if (state === "collapsed")
+                  return (
+                    <SidebarMenuCollapsedDropdown
+                      key={key}
+                      item={item}
+                      href={href}
+                    />
+                  );
+                return (
+                  <SidebarMenuCollapsible key={key} item={item} href={href} />
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroup>
+        );
+      })}
+    </>
+  );
+}
