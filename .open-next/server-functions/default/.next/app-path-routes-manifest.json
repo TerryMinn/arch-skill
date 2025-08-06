@@ -1,0 +1,7 @@
+{
+  "/icon.png/route": "/icon.png",
+  "/api/auth/[...all]/route": "/api/auth/[...all]",
+  "/_not-found/page": "/_not-found",
+  "/page": "/",
+  "/dashboard/page": "/dashboard"
+}

@@ -3,7 +3,7 @@ import "server-only";
 import { auth } from "@/lib/auth";
 
 export const loginAction = async (
-  state: any,
+  state: unknown,
   payload: {
     email: string;
     password: string;

@@ -24,6 +24,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Deployment
+
+This project is configured for deployment to Cloudflare Pages using Wrangler.
+
+To deploy the application, ensure you have [Wrangler](https://developers.cloudflare.com/workers/wrangler/get-started/) installed and configured with your Cloudflare account.
+
+Then, run the following command:
+
+```bash
+npm run deploy
+```
+
+This will build the application and deploy it to your Cloudflare account.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
@@ -57,3 +71,7 @@ The project follows a feature-based architecture, where each feature has its own
 - `npm run lint`: Lints the codebase for errors and style issues.
 - `npm run seed`: Seeds the database with initial data.
 - `npm run rollback`: Resets the database to its initial state.
+- `npm run deploy`: Deploys the application to Cloudflare.
+- `npm run preview`: Builds and previews the application locally using OpenNext.
+- `npm run upload`: Builds and uploads the application assets to Cloudflare.
+- `npm run cf-typegen`: Generates TypeScript types for the Cloudflare environment.
