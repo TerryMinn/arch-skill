@@ -1,16 +1,11 @@
 import { NavGroupType } from "@/types";
 import {
   BellDotIcon,
-  ClipboardListIcon,
   HelpCircleIcon,
-  LayersIcon,
   LayoutDashboardIcon,
   MonitorCheckIcon,
   PaletteIcon,
   SettingsIcon,
-  ShirtIcon,
-  ShoppingBagIcon,
-  TagIcon,
   UserRoundCogIcon,
   UsersIcon,
   WrenchIcon,
