@@ -1,7 +1,11 @@
 import React from "react";
 
-const DashboardLayout = () => {
-  return <div>DashboardLayout</div>;
+type DashboardLayoutProps = {
+  children: React.ReactNode;
+};
+
+const DashboardLayout = ({ children }: DashboardLayoutProps) => {
+  return <main>{children}</main>;
 };
 
 export default DashboardLayout;
