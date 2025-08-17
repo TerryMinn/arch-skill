@@ -3,5 +3,6 @@
   "/api/auth/[...all]/route": "app/api/auth/[...all]/route.js",
   "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
-  "/dashboard/page": "app/dashboard/page.js"
+  "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/property/user/page": "app/dashboard/property/user/page.js"
 }

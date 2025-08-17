@@ -48,6 +48,12 @@
       "namedRegex": "^/dashboard(?:/)?$"
     },
     {
+      "page": "/dashboard/property/user",
+      "regex": "^/dashboard/property/user(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/property/user(?:/)?$"
+    },
+    {
       "page": "/icon.png",
       "regex": "^/icon\\.png(?:/)?$",
       "routeKeys": {},

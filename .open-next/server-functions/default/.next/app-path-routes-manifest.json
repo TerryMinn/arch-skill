@@ -3,5 +3,6 @@
   "/api/auth/[...all]/route": "/api/auth/[...all]",
   "/_not-found/page": "/_not-found",
   "/page": "/",
-  "/dashboard/page": "/dashboard"
+  "/dashboard/page": "/dashboard",
+  "/dashboard/property/user/page": "/dashboard/property/user"
 }
