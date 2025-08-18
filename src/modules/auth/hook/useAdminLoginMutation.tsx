@@ -3,7 +3,7 @@ import { startTransition, useActionState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AdminSignInSchema, AdminSignInType } from "@/types/user";
-import { loginAction } from "@/actions/auth";
+import { loginAction } from "@/actions/auth.actions";
 import { toast } from "sonner";
 
 const InitialValue = {
