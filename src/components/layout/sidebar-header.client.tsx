@@ -17,7 +17,7 @@ const DashboardNav = ["Overview", "Product", " Settings", "Customer"];
 const SideBarHeader = ({ className, fixed, ...props }: HeaderProps) => {
   const [offset, setOffset] = useState<number>(0);
   const path = usePathname();
-  const isDashoard = path === "/admin/dashboard";
+  const isDashoard = path === "/dashboard";
 
   React.useEffect(() => {
     const onScroll = () => {

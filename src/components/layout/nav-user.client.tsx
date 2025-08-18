@@ -26,18 +26,15 @@ import {
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
-/**
- * Displays a sidebar user menu with profile information, navigation links to account settings, an upgrade option, and logout functionality.
- *
- * Shows loading placeholders while user session data is being retrieved. The dropdown menu adapts its alignment for mobile devices and provides quick access to user-related pages and actions.
- */
 function NavUser() {
   const { isMobile } = useSidebar();
   const router = useRouter();
 
   const handleLogout = async () => {
     await authClient.signOut();
+    toast.success("Logout successful");
     router.replace("/");
   };
 

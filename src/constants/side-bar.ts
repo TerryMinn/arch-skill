@@ -20,15 +20,10 @@ export const NavItems: NavGroupType[] = [
         icon: LayoutDashboardIcon,
         url: "/dashboard",
       },
-    ],
-  },
-  {
-    title: "Hinthar Property",
-    items: [
       {
         title: "User",
         icon: UsersIcon,
-        url: "/dashboard/property/user",
+        url: "/dashboard/user",
       },
     ],
   },

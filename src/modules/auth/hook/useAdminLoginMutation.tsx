@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AdminSignInSchema, AdminSignInType } from "@/types/user";
 import { loginAction } from "@/actions/auth";
+import { toast } from "sonner";
 
 const InitialValue = {
   email: "",
@@ -36,6 +37,7 @@ export const useAdminLoginMutation = () => {
 
   useEffect(() => {
     if (state?.success) {
+      toast.success("Login successful");
       router.replace("/dashboard");
     }
   }, [state, router]);
