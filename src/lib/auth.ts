@@ -5,6 +5,15 @@ import { PrismaClient } from "@/generated/prisma";
 const prisma = new PrismaClient();
 
 export const auth = betterAuth({
+  user: {
+    additionalFields: {
+      phone: {
+        required: true,
+        type: "string",
+        input: true,
+      },
+    },
+  },
   emailAndPassword: {
     enabled: true,
   },

@@ -28,3 +28,18 @@ export interface NavGroupType {
   title: string;
   items: NavItem[];
 }
+
+export type BasePaginationQuery = {
+  q?: string;
+  page?: number;
+  limit?: number;
+  sort_by?: string;
+  sort_dir?: string;
+};
+
+export type PaginationQuery<
+  T extends object = {
+    role?: string;
+    createdBy?: string;
+  }
+> = BasePaginationQuery & T;

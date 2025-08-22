@@ -5,6 +5,7 @@ async function seed() {
       email: process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL || "",
       password: process.env.NEXT_PUBLIC_SUPER_ADMIN_PASSWORD || "",
       name: process.env.NEXT_PUBLIC_SUPER_ADMIN_NAME || "",
+      phone: process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE || "",
     });
 
     if (res.error !== null) {
