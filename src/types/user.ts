@@ -13,3 +13,13 @@ export const AdminSignInSchema = z.object({
 });
 
 export type AdminSignInType = z.infer<typeof AdminSignInSchema>;
+
+export interface UserI {
+  id: string;
+  name: string;
+  phone: string;
+  image: string | null;
+  emailVerified: boolean;
+  email: string;
+  createdAt: Date;
+}

@@ -1,7 +1,9 @@
 import SideBarHeader from "@/components/layout/sidebar-header.client";
 import SectionHeader from "@/components/shared/section-header.server";
+import UserList from "@/modules/user/components/user-list.server";
 import UserMutate from "@/modules/user/components/user-mutate.client";
-import React from "react";
+import UserTableLoader from "@/modules/user/components/user-table-loader.client";
+import React, { Suspense } from "react";
 
 const PropertyUser = () => {
   return (
@@ -13,6 +15,9 @@ const PropertyUser = () => {
       >
         <UserMutate />
       </SectionHeader>
+      <Suspense fallback={<UserTableLoader />}>
+        <UserList />
+      </Suspense>
     </div>
   );
 };

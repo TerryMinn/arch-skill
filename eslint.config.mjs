@@ -12,7 +12,13 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
-    ignores: ["src/generated/prisma/**"],
+    ignores: ["src/generated/prisma/**", ".next/**"],
+    rules: {
+      "@typescript-eslint/no-empty-object-type": [
+        "error",
+        { allowObjectTypes: true },
+      ],
+    },
   },
 ];
 

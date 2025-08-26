@@ -1,13 +1,19 @@
 import { NavGroupType } from "@/types";
 import {
   BellDotIcon,
+  CameraIcon,
+  CircleDotIcon,
   HelpCircleIcon,
+  HomeIcon,
   LayoutDashboardIcon,
+  ListCheckIcon,
   MonitorCheckIcon,
   PaletteIcon,
   SettingsIcon,
+  UserIcon,
   UserRoundCogIcon,
   UsersIcon,
+  UserStarIcon,
   WrenchIcon,
 } from "lucide-react";
 
@@ -21,9 +27,41 @@ export const NavItems: NavGroupType[] = [
         url: "/dashboard",
       },
       {
-        title: "User",
+        title: "Users",
         icon: UsersIcon,
-        url: "/dashboard/user",
+        items: [
+          {
+            title: "User",
+            url: "/dashboard/users",
+            icon: UserIcon,
+          },
+          {
+            title: "Agent",
+            url: "/dashboard/agents",
+            icon: UserStarIcon,
+          },
+        ],
+      },
+      {
+        title: "Properties",
+        icon: HomeIcon,
+        items: [
+          {
+            title: "Listing",
+            url: "/dashboard/users",
+            icon: ListCheckIcon,
+          },
+          {
+            title: "Pending",
+            url: "/dashboard/agents",
+            icon: CircleDotIcon,
+          },
+        ],
+      },
+      {
+        title: "Media",
+        icon: CameraIcon,
+        url: "/dashboard/media",
       },
     ],
   },
@@ -36,27 +74,27 @@ export const NavItems: NavGroupType[] = [
         items: [
           {
             title: "Profile",
-            url: "/admin/setting/profile",
+            url: "/dashboard/settings/profile",
             icon: UserRoundCogIcon,
           },
           {
             title: "Account",
-            url: "/admin/setting/account",
+            url: "/dashboard/settings/account",
             icon: WrenchIcon,
           },
           {
             title: "Appearance",
-            url: "/admin/setting/appearance",
+            url: "/dashboard/settings/appearance",
             icon: PaletteIcon,
           },
           {
             title: "Notification",
-            url: "/admin/setting/notification",
+            url: "/dashboard/settings/notification",
             icon: BellDotIcon,
           },
           {
             title: "Display",
-            url: "/admin/setting/display",
+            url: "/dashboard/settings/display",
             icon: MonitorCheckIcon,
           },
         ],
@@ -64,7 +102,7 @@ export const NavItems: NavGroupType[] = [
       {
         title: "Help Center",
         icon: HelpCircleIcon,
-        url: "/admin/help-center",
+        url: "/dashboard/help-center",
       },
     ],
   },

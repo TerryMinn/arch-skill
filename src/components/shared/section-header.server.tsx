@@ -4,7 +4,7 @@ import React from "react";
 interface SectionHeaderrProps extends React.HTMLAttributes<HTMLElement> {
   title: string;
   des: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   fixed?: boolean;
   ref?: React.Ref<HTMLElement>;
 }
