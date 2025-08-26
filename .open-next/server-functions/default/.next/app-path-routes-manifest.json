@@ -3,6 +3,13 @@
   "/api/auth/[...all]/route": "/api/auth/[...all]",
   "/_not-found/page": "/_not-found",
   "/page": "/",
+  "/dashboard/agents/page": "/dashboard/agents",
   "/dashboard/page": "/dashboard",
-  "/dashboard/property/user/page": "/dashboard/property/user"
+  "/dashboard/help-center/page": "/dashboard/help-center",
+  "/dashboard/users/page": "/dashboard/users",
+  "/dashboard/settings/account/page": "/dashboard/settings/account",
+  "/dashboard/settings/notification/page": "/dashboard/settings/notification",
+  "/dashboard/settings/appearance/page": "/dashboard/settings/appearance",
+  "/dashboard/settings/display/page": "/dashboard/settings/display",
+  "/dashboard/settings/profile/page": "/dashboard/settings/profile"
 }
