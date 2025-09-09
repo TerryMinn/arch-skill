@@ -23,7 +23,6 @@ interface FormToolProps<TData> {
   table?: Table<TData>;
 }
 
-
 const TableTool = <TData extends {}>({ table }: FormToolProps<TData>) => {
   return (
     <div className="flex items-start  gap-3 md:gap-0 md:items-center flex-col md:flex-row mb-5">
