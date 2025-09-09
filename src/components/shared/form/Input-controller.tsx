@@ -10,6 +10,7 @@ export type InputType<T extends FieldValues = FieldValues> = {
   des?: string;
   checkLP?: "left" | "right";
   row?: number;
+  horz?: boolean;
 };
 
 const InputController = <T extends FieldValues>({

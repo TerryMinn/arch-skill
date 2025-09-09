@@ -16,7 +16,32 @@ const InputFactory = ({
   label,
   des,
   type,
+  horz,
 }: InputType) => {
+  if (horz) {
+    return (
+      <FormField
+        control={control}
+        name={name}
+        render={({ field }) => (
+          <FormItem className="grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1">
+            <FormLabel className="col-span-2 text-end">{label}</FormLabel>
+            <FormControl>
+              <Input
+                placeholder={placeholder}
+                {...field}
+                className="col-span-4"
+                autoComplete="off"
+                {...field}
+              />
+            </FormControl>
+            {des && <FormDescription>{des}</FormDescription>}
+            <FormMessage className="col-span-4 col-start-3" />
+          </FormItem>
+        )}
+      />
+    );
+  }
   return (
     <FormField
       control={control}
