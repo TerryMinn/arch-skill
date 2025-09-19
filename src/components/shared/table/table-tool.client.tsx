@@ -23,7 +23,7 @@ interface FormToolProps<TData> {
   table?: Table<TData>;
 }
 
-const TableTool = <TData extends {}>({ table }: FormToolProps<TData>) => {
+const TableTool = <TData,>({ table }: FormToolProps<TData>) => {
   return (
     <div className="flex items-start  gap-3 md:gap-0 md:items-center flex-col md:flex-row mb-5">
       <div className="flex flex-col md:flex-row items-center gap-3">
@@ -88,7 +88,7 @@ const FilterSearch = () => {
   );
 };
 
-const ViewFilter = <TData extends {}>({ table }: FormToolProps<TData>) => {
+const ViewFilter = <TData,>({ table }: FormToolProps<TData>) => {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger data-test-id="view-filter" asChild>

@@ -18,6 +18,7 @@ const UserList = async () => {
       return res;
     },
   });
+
   return (
     <div className={cn("flex items-center gap-3 bg-background px-4 sm:gap-4")}>
       <HydrationBoundary state={dehydrate(queryClient)}>

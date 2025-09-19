@@ -27,7 +27,7 @@ export const AddNewUserSchema = z
     phone: z
       .string()
       .nonempty("Phone number is required")
-      .regex(/^\d{10}$/, {
+      .regex(/^\d{11}$/, {
         message: "Invalid phone number",
       }),
     password: z
@@ -46,7 +46,15 @@ export const AddNewUserSchema = z
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/,
         "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character."
       ),
-    image: z.string().optional(),
+    image: z
+      .instanceof(File, { message: "Please upload a valid file" })
+      .optional(),
+    confirm: z
+      .boolean()
+      .refine((value) => value, {
+        message: "Please confirm all the information are correct",
+      })
+      .optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
@@ -63,4 +71,15 @@ export interface UserI {
   emailVerified: boolean;
   email: string;
   createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface ResponseUser {
+  data: UserI[];
+  pagination: {
+    currentPage: number;
+    limit: number;
+    totalPages: number;
+    totalItems: number;
+  };
 }

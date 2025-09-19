@@ -10,21 +10,20 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table";
-import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useUserColumn } from "./use-user-column";
 import { getUsersAction } from "@/actions/user.actions";
-import { PaginationQuery } from "@/types";
+import useSearchParam from "@/hooks/use-search-param";
 
 const useUserQuery = () => {
   const UserColumn = useUserColumn();
-  const queryParams = useSearchParams();
-  const query = getQueryParam(queryParams) as PaginationQuery;
+
+  let { query } = useSearchParam();
 
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
-  const [rowSelection, setRowSelection] = useState({});
+  const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({});
 
   const { data: queryData, isLoading } = useQuery({
     queryKey: ["user", query],

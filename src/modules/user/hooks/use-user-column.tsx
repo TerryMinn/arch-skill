@@ -9,10 +9,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 // import { useCategoryStore } from "@/modules/category/store/useCategoryStore";
 import { UserI } from "@/types/user";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 import { Button } from "@/components/ui/button";
 import ColumnHeader from "@/components/shared/table/column-header.client";
+import { UserAvatar } from "../components/user-avatar.client";
 
 export const useUserColumn: () => ColumnDef<UserI>[] = () => {
   // const { onEdit, onDelete } = useCategoryStore((state) => ({
@@ -46,27 +46,15 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
     },
     {
       accessorKey: "name",
-      cell: (info) => (
+      cell: ({ row }) => (
         <div className="flex items-center gap-2 w-56 ">
-          <Avatar>
-            <AvatarImage
-              src={
-                info.row.original.image
-                  ? info.row.original.image
-                  : "https://avatars.githubusercontent.com/u/124599?v=4"
-              }
-              alt={info.row.original.name!}
-            />
-            <AvatarFallback className="rounded-lg">
-              {info.row.original.name}
-            </AvatarFallback>
-          </Avatar>
+          <UserAvatar user={row.original} />
           <div>
             <div className="flex items-center gap-2">
-              <p>{info.row.original.name}</p>
+              <p>{row.original.name}</p>
             </div>
             <p className="text-[12px] text-muted-foreground">
-              {info.row.original.email}
+              {row.original.email}
             </p>
           </div>
         </div>

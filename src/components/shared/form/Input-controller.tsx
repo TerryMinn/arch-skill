@@ -1,8 +1,9 @@
 import { Control, FieldValues } from "react-hook-form";
 import { Input, Password, CheckBox, Textarea } from "./factory";
+import ImageUploadFactory from "./factory/image-upload-factory";
 
 export type InputType<T extends FieldValues = FieldValues> = {
-  type?: "email" | "password" | "text" | "checkbox" | "textarea";
+  type?: "email" | "password" | "text" | "checkbox" | "textarea" | "image";
   label?: string;
   placeholder?: string;
   control: Control<T>;
@@ -46,6 +47,14 @@ const InputController = <T extends FieldValues>({
       case "textarea":
         return (
           <Textarea
+            {...props}
+            control={control as Control<FieldValues>}
+            name={name as string}
+          />
+        );
+      case "image":
+        return (
+          <ImageUploadFactory
             {...props}
             control={control as Control<FieldValues>}
             name={name as string}

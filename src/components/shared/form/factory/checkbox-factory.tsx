@@ -7,7 +7,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { InputType } from "../Input-controller";
-import { DropdownMenuCheckboxItem } from "@/components/ui/dropdown-menu";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const CheckBoxFactory = ({
   control,
@@ -25,7 +25,7 @@ const CheckBoxFactory = ({
           <div className="flex  items-center gap-2">
             {checkLP === "left" && <FormLabel>{label}</FormLabel>}
             <FormControl>
-              <DropdownMenuCheckboxItem
+              <Checkbox
                 checked={field.value}
                 onCheckedChange={field.onChange}
               />

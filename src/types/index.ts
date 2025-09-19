@@ -22,6 +22,11 @@ export type NavCollapsible = BaseNavItem & {
   url?: never;
 };
 
+export type ActionState = {
+  message?: string;
+  success?: boolean;
+};
+
 export type NavItem = NavCollapsible | NavLink;
 
 export interface NavGroupType {
@@ -43,3 +48,11 @@ export type PaginationQuery<
     createdBy?: string;
   }
 > = BasePaginationQuery & T;
+
+export type ActionFunction = (
+  state: ActionState,
+  formData: FormData
+) => Promise<{
+  message: string;
+  success: boolean;
+}>;

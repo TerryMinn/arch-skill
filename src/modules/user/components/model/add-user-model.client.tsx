@@ -17,22 +17,34 @@ type AddUserModelProps = {
 };
 
 const AddUserModel = ({ isOpen, onOpenChange }: AddUserModelProps) => {
-  const { formData, onSubmit } = useUserMutate();
+  const { formData, onAction, disable } = useUserMutate({
+    isOpen,
+    onOpenChange,
+  });
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add New User</DialogTitle>
           <DialogDescription>
-            Create new user here. Click save when you're done.
+            Create new user here. Click save when you&lsquo;re done.
           </DialogDescription>
         </DialogHeader>
-        <div>
+        <div className="mt-3">
           <Form {...formData}>
             <form
               className="space-y-5"
-              onSubmit={formData.handleSubmit(onSubmit)}
+              onSubmit={formData.handleSubmit(onAction)}
             >
+              <div className="flex justify-center items-center">
+                <InputController
+                  control={formData.control}
+                  name="image"
+                  placeholder="Upload Image"
+                  label="Upload Images"
+                  type="image"
+                />
+              </div>
               <InputController
                 control={formData.control}
                 name="first_name"
@@ -78,8 +90,19 @@ const AddUserModel = ({ isOpen, onOpenChange }: AddUserModelProps) => {
                 type="password"
               />
 
-              <div className="flex justify-end">
-                <Button>Add User</Button>
+              <div className="mt-7">
+                <InputController
+                  control={formData.control}
+                  name="confirm"
+                  label="Please confirm all the information are correct. "
+                  type="checkbox"
+                  checkLP="right"
+                />
+              </div>
+              <div className="flex justify-end mt-10">
+                <Button disabled={disable} type="submit">
+                  Add User
+                </Button>
               </div>
             </form>
           </Form>

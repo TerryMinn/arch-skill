@@ -1,8 +1,12 @@
 "use server";
 
 import { ResponseStatus } from "@/constants/status";
+import { auth } from "@/lib/auth";
 import db from "@/lib/db";
-import { PaginationQuery } from "@/types";
+import { uploadFile } from "@/lib/storage";
+import { ActionState, PaginationQuery } from "@/types";
+import { AddNewUserSchema } from "@/types/user";
+import { revalidatePath } from "next/cache";
 
 export const getUsersAction = async ({
   limit = 10,
@@ -10,9 +14,10 @@ export const getUsersAction = async ({
   q = "",
   sort_by = "createdAt",
   sort_dir = "desc",
-  // role,
-  // createdBy,
-}: PaginationQuery) => {
+}: // role,
+// createdBy,
+PaginationQuery) => {
+  // Add 1 minute delay
   const skip = (page - 1) * limit || 0;
 
   const filters = [];
@@ -55,4 +60,50 @@ export const getUsersAction = async ({
   };
 
   return result;
+};
+
+export const createUserAction = async (
+  state: ActionState,
+  formData: FormData
+) => {
+  try {
+    const payload = Object.fromEntries(formData);
+
+    const validation = AddNewUserSchema.safeParse(payload);
+
+    if (!validation.success) {
+      return {
+        message: validation.error.issues[0].message,
+        success: false,
+      };
+    }
+
+    const image = await uploadFile(payload.image as File);
+
+    const res = await auth.api.signUpEmail({
+      body: {
+        email: payload.email as string,
+        password: payload.password as string,
+        name: payload.first_name + " " + payload.last_name,
+        image: `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${image.name}`,
+        phone: payload.phone as string,
+      },
+      asResponse: true,
+    });
+    const data = await res.json();
+
+    console.log(data);
+
+    revalidatePath("/dashboard/users");
+    return {
+      message: ResponseStatus.OK,
+      success: true,
+      data,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
+      success: false,
+    };
+  }
 };
