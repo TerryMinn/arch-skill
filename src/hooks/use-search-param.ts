@@ -10,6 +10,7 @@ const useSearchParam = () => {
     const queryParams = useSearchParams();
     query = getQueryParam(queryParams) as PaginationQuery;
   } catch (error) {
+    console.log(error, "Fail from useSearchParam");
     query = {};
   }
   return { query };

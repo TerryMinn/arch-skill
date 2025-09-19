@@ -1,4 +1,3 @@
-import { getQueryParam } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import {
   ColumnFiltersState,
@@ -18,7 +17,7 @@ import useSearchParam from "@/hooks/use-search-param";
 const useUserQuery = () => {
   const UserColumn = useUserColumn();
 
-  let { query } = useSearchParam();
+  const { query } = useSearchParam();
 
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
