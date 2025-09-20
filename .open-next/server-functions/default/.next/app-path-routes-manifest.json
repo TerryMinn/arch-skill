@@ -4,12 +4,12 @@
   "/_not-found/page": "/_not-found",
   "/page": "/",
   "/dashboard/help-center/page": "/dashboard/help-center",
-  "/dashboard/agents/page": "/dashboard/agents",
   "/dashboard/page": "/dashboard",
+  "/dashboard/agents/page": "/dashboard/agents",
   "/dashboard/users/page": "/dashboard/users",
-  "/dashboard/settings/account/page": "/dashboard/settings/account",
-  "/dashboard/settings/notification/page": "/dashboard/settings/notification",
-  "/dashboard/settings/appearance/page": "/dashboard/settings/appearance",
   "/dashboard/settings/display/page": "/dashboard/settings/display",
+  "/dashboard/settings/account/page": "/dashboard/settings/account",
+  "/dashboard/settings/appearance/page": "/dashboard/settings/appearance",
+  "/dashboard/settings/notification/page": "/dashboard/settings/notification",
   "/dashboard/settings/profile/page": "/dashboard/settings/profile"
 }

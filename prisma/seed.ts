@@ -1,30 +1,86 @@
-import { authClient } from "../src/lib/auth-client";
+import { auth } from "../src/lib/auth";
+import { PrismaClient } from "../src/generated/prisma";
+
+const prisma = new PrismaClient();
+
 async function seed() {
+  console.log("Starting seed process...");
+
+  const requiredEnvVars = [
+    "NEXT_PUBLIC_SUPER_ADMIN_EMAIL",
+    "NEXT_PUBLIC_SUPER_ADMIN_PASSWORD",
+    "NEXT_PUBLIC_SUPER_ADMIN_NAME",
+    "NEXT_PUBLIC_SUPER_ADMIN_PHONE",
+  ];
+
+  const missingEnvVars = requiredEnvVars.filter(
+    (envVar) => !process.env[envVar]
+  );
+
+  if (missingEnvVars.length > 0) {
+    console.error("Missing required environment variables:", missingEnvVars);
+    process.exit(1);
+  }
+
+  console.log("Environment variables found:");
+  console.log("- Email:", process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL);
+  console.log("- Name:", process.env.NEXT_PUBLIC_SUPER_ADMIN_NAME);
+  console.log("- Phone:", process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE);
+
   try {
-    const res = await authClient.signUp.email({
-      email: process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL || "",
-      password: process.env.NEXT_PUBLIC_SUPER_ADMIN_PASSWORD || "",
-      name: process.env.NEXT_PUBLIC_SUPER_ADMIN_NAME || "",
-      phone: process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE || "",
+    // Check if user already exists
+    const existingUser = await prisma.user.findUnique({
+      where: {
+        email: process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL || "",
+      },
     });
 
-    if (res.error !== null) {
-      console.log(res.error.message);
+    if (existingUser) {
+      console.log("User already exists with email:", existingUser.email);
+      // Check if phone is also the same
+      if (existingUser.phone === process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE) {
+        console.log("User with same phone already exists");
+        console.log("ADMIN USER ALREADY EXISTS - SEEDING COMPLETED");
+        return;
+      } else {
+        console.log(
+          "ERROR: Email already exists but with different phone number"
+        );
+        return;
+      }
+    }
+
+    console.log("Attempting to create super admin user directly...");
+    const res = await auth.api.signUpEmail({
+      body: {
+        email: process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL || "",
+        password: process.env.NEXT_PUBLIC_SUPER_ADMIN_PASSWORD || "",
+        name: process.env.NEXT_PUBLIC_SUPER_ADMIN_NAME || "",
+        phone: process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE || "",
+      },
+    });
+
+    if (!res) {
+      console.log("Error during signup: No response received");
       return;
     }
 
-    console.log("ADMIN SEEDING SUCCESSFULL");
+    console.log("ADMIN SEEDING SUCCESSFUL");
+    console.log("Created user:", res.user);
   } catch (error) {
-    console.log(error);
+    console.error("Error during seeding:", error);
     throw error;
   }
 }
 
 seed()
-  .catch((error) => {
-    console.error("Fatal error during seeding:", error);
-    process.exit(1);
+  .then(async () => {
+    console.log("Seed process completed successfully");
+    await prisma.$disconnect();
+    process.exit(0);
   })
-  .finally(() => {
-    process.exit();
+  .catch(async (error) => {
+    console.error("Fatal error during seeding:", error);
+    await prisma.$disconnect();
+    process.exit(1);
   });

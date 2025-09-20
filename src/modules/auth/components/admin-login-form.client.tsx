@@ -31,6 +31,7 @@ const AdminLoginForm = () => {
               </div>
             </div>
             <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
+            {process.env.NEXT_PUBLIC_OBJ_API}
             <CardDescription>
               Enter your credentials to access the admin panel
             </CardDescription>
