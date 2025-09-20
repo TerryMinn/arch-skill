@@ -1,11 +1,13 @@
 import { createUserAction } from "@/actions/user.actions";
-import useSearchParam from "@/hooks/use-search-param";
 import useToast from "@/hooks/use-toast";
 import { AddNewUserSchema, AddNewUserType, ResponseUser } from "@/types/user";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { startTransition, useActionState, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useSearchParams } from "next/navigation";
+import { getQueryParam } from "@/lib/utils";
+import { PaginationQuery } from "@/types";
 
 const initalValue: AddNewUserType = {
   first_name: "Terry",
@@ -26,7 +28,8 @@ type UserMutateType = {
 const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
   const queryClient = useQueryClient();
 
-  const { query } = useSearchParam();
+  const queryParams = useSearchParams();
+  const query = getQueryParam(queryParams) as PaginationQuery;
 
   const [disable, setDisable] = useState(false);
   const [state, formAction] = useActionState(createUserAction, {

@@ -12,12 +12,15 @@ import {
 import { useState } from "react";
 import { useUserColumn } from "./use-user-column";
 import { getUsersAction } from "@/actions/user.actions";
-import useSearchParam from "@/hooks/use-search-param";
+import { useSearchParams } from "next/navigation";
+import { getQueryParam } from "@/lib/utils";
+import { PaginationQuery } from "@/types";
 
 const useUserQuery = () => {
   const UserColumn = useUserColumn();
 
-  const { query } = useSearchParam();
+  const queryParams = useSearchParams();
+  const query = getQueryParam(queryParams) as PaginationQuery;
 
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);

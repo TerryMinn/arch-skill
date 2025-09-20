@@ -41,14 +41,14 @@ const Provider = ({ children }: ProviderProps) => {
   return (
     <QueryClientProvider client={queryClient}>
       <ReactQueryDevtools initialIsOpen={false} />
-      <ThemeProvider>
-        <CommingSoonProvider>
+      <CommingSoonProvider>
+        <ThemeProvider>
           <NextTopLoader color="gray" />
 
           {children}
           <Toaster closeButton />
-        </CommingSoonProvider>
-      </ThemeProvider>
+        </ThemeProvider>
+      </CommingSoonProvider>
     </QueryClientProvider>
   );
 };
