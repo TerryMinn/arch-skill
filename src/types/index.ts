@@ -1,58 +1,67 @@
+import React, {ForwardRefExoticComponent, RefAttributes} from "react";
+import {LucideProps} from "lucide-react/dist/lucide-react.suffixed";
+
 export type ServerActionResponseType<T> = {
-  data: T | null;
-  error: string | null;
-  message: string;
-  statusCode: number;
-  success: boolean;
+    data: T | null;
+    error: string | null;
+    message: string;
+    statusCode: number;
+    success: boolean;
 };
 
 interface BaseNavItem {
-  title: string;
-  badge?: string;
-  icon?: React.ElementType;
+    title: string;
+    badge?: string;
+    icon?: React.ElementType;
 }
 
 export type NavLink = BaseNavItem & {
-  url: string;
-  items?: never;
+    url: string;
+    items?: never;
 };
 
 export type NavCollapsible = BaseNavItem & {
-  items: (BaseNavItem & { url: string })[];
-  url?: never;
+    items: (BaseNavItem & { url: string })[];
+    url?: never;
 };
 
 export type ActionState = {
-  message?: string;
-  success?: boolean;
+    message?: string;
+    success?: boolean;
 };
 
 export type NavItem = NavCollapsible | NavLink;
 
 export interface NavGroupType {
-  title: string;
-  items: NavItem[];
+    title: string;
+    items: NavItem[];
+}
+
+export interface SettingGroupType {
+    icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>,
+    title: string,
+    path: string,
 }
 
 export type BasePaginationQuery = {
-  q?: string;
-  page?: number;
-  limit?: number;
-  sort_by?: string;
-  sort_dir?: string;
+    q?: string;
+    page?: number;
+    limit?: number;
+    sort_by?: string;
+    sort_dir?: string;
 };
 
 export type PaginationQuery<
-  T extends object = {
-    role?: string;
-    createdBy?: string;
-  }
+    T extends object = {
+        role?: string;
+        createdBy?: string;
+    }
 > = BasePaginationQuery & T;
 
 export type ActionFunction = (
-  state: ActionState,
-  formData: FormData
+    state: ActionState,
+    formData: FormData
 ) => Promise<{
-  message: string;
-  success: boolean;
+    message: string;
+    success: boolean;
 }>;
