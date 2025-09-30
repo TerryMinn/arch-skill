@@ -61,6 +61,39 @@ export const AddNewUserSchema = z
     path: ["confirmPassword"],
   });
 
+  export const AccountUpdateSchema = z
+  .object({
+    first_name: z
+      .string()
+      .min(2, "Name must be at least 2 characters")
+      .nonempty("Name is required"),
+    last_name: z
+      .string()
+      .min(2, "Name must be at least 2 characters")
+      .max(8, "Name must be less than 8 characters")
+      .nonempty("Name is required"),
+
+    phone: z
+      .string()
+      .nonempty("Phone number is required")
+      .regex(/^\d{11}$/, {
+        message: "Invalid phone number",
+      }),
+
+  })
+  
+    export const AppearanceUpdateSchema = z
+  .object({
+    theme: z
+      .enum(["light", "dark"]),
+    language: z
+      .enum(["english", "myanmar"]),
+
+    
+
+  })
+  
+
 export type AdminSignInType = z.infer<typeof AdminSignInSchema>;
 export type AddNewUserType = z.infer<typeof AddNewUserSchema>;
 export interface UserI {
@@ -82,4 +115,16 @@ export interface ResponseUser {
     totalPages: number;
     totalItems: number;
   };
+}
+
+export interface AccountUpdateType {
+ first_name: string;
+  last_name: string;
+  phone: string;
+
+}
+
+export interface AppearanceUpdateType {
+ theme: "light" | "dark";
+  language: "english" | "myanmar";
 }
