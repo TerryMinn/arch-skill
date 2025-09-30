@@ -12,6 +12,7 @@ export type InputType<T extends FieldValues = FieldValues> = {
   checkLP?: "left" | "right";
   row?: number;
   horz?: boolean;
+  options?: string[];
 };
 
 const InputController = <T extends FieldValues>({
