@@ -26,5 +26,10 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 24 * 1,
     updateAge: 60 * 60 * 24,
   },
-  plugins: [nextCookies(), admin()],
+  plugins: [
+    nextCookies(),
+    admin({
+      adminUserIds: ["YvudvFFQNQgHlsW5wTFt719SohAXx6qi"],
+    }),
+  ],
 });
