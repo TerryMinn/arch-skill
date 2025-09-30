@@ -25,7 +25,7 @@ const UserTable = () => {
     }
 
     return (
-        <div className="w-full h-full bg-red-500 ">
+        <div className="w-full h-full">
             <TableTool table={table}/>
             <div className="rounded-lg border overflow-hidden">
                 <Table>
