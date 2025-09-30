@@ -1,96 +1,92 @@
-import {NavGroupType} from "@/types";
+import { NavGroupType } from "@/types";
 import {
-    BellDotIcon,
-    CameraIcon,
-    CircleDotIcon,
-    HelpCircleIcon,
-    HomeIcon,
-    LayoutDashboardIcon,
-    ListCheckIcon,
-    MonitorCheckIcon,
-    PaletteIcon,
-    SettingsIcon,
-    UserIcon,
-    UserRoundCogIcon,
-    UsersIcon,
-    UserStarIcon,
-    WrenchIcon,
+  CameraIcon,
+  CircleDotIcon,
+  HelpCircleIcon,
+  HomeIcon,
+  LayoutDashboardIcon,
+  ListCheckIcon,
+  PaletteIcon,
+  SettingsIcon,
+  UserIcon,
+  UserRoundCogIcon,
+  UsersIcon,
+  UserStarIcon,
 } from "lucide-react";
 
 export const NavItems: NavGroupType[] = [
-    {
-        title: "General",
+  {
+    title: "General",
+    items: [
+      {
+        title: "Dashboard",
+        icon: LayoutDashboardIcon,
+        url: "/dashboard",
+      },
+      {
+        title: "Users",
+        icon: UsersIcon,
         items: [
-            {
-                title: "Dashboard",
-                icon: LayoutDashboardIcon,
-                url: "/dashboard",
-            },
-            {
-                title: "Users",
-                icon: UsersIcon,
-                items: [
-                    {
-                        title: "User",
-                        url: "/dashboard/users",
-                        icon: UserIcon,
-                    },
-                    {
-                        title: "Agent",
-                        url: "/dashboard/agents",
-                        icon: UserStarIcon,
-                    },
-                ],
-            },
-            {
-                title: "Properties",
-                icon: HomeIcon,
-                items: [
-                    {
-                        title: "Listing",
-                        url: "/dashboard/listing",
-                        icon: ListCheckIcon,
-                    },
-                    {
-                        title: "Pending",
-                        url: "/dashboard/pending",
-                        icon: CircleDotIcon,
-                    },
-                ],
-            },
-            {
-                title: "Media",
-                icon: CameraIcon,
-                url: "/dashboard/media",
-            },
+          {
+            title: "User",
+            url: "/dashboard/users",
+            icon: UserIcon,
+          },
+          {
+            title: "Agent",
+            url: "/dashboard/agents",
+            icon: UserStarIcon,
+          },
         ],
-    },
-    {
-        title: "Other",
+      },
+      {
+        title: "Properties",
+        icon: HomeIcon,
         items: [
-            {
-                title: "Setting",
-                icon: SettingsIcon,
-                items: [
-                    {
-                        title: "Account",
-                        url: "/dashboard/settings/account",
-                        icon: UserRoundCogIcon,
-                    },
-
-                    {
-                        title: "Appearance",
-                        url: "/dashboard/settings/appearance",
-                        icon: PaletteIcon,
-                    },
-
-                ],
-            },
-            {
-                title: "Help Center",
-                icon: HelpCircleIcon,
-                url: "/dashboard/help-center",
-            },
+          {
+            title: "Listing",
+            url: "/dashboard/listing",
+            icon: ListCheckIcon,
+          },
+          {
+            title: "Pending",
+            url: "/dashboard/pending",
+            icon: CircleDotIcon,
+          },
         ],
-    },
+      },
+      {
+        title: "Media",
+        icon: CameraIcon,
+        url: "/dashboard/media",
+      },
+    ],
+  },
+  {
+    title: "Other",
+    items: [
+      {
+        title: "Setting",
+        icon: SettingsIcon,
+        items: [
+          {
+            title: "Account",
+            url: "/dashboard/settings/account",
+            icon: UserRoundCogIcon,
+          },
+
+          {
+            title: "Appearance",
+            url: "/dashboard/settings/appearance",
+            icon: PaletteIcon,
+          },
+        ],
+      },
+      {
+        title: "Help Center",
+        icon: HelpCircleIcon,
+        url: "/dashboard/help-center",
+      },
+    ],
+  },
 ];
