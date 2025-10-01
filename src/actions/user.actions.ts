@@ -128,8 +128,8 @@ export const updateUserAction = async (
       };
     }
 
-    const bodyPayload: AccountUpdateType = {
-      name: payload.name as string,
+    const bodyPayload : {name: string,phone : string,image? : string | undefined} = {
+      name: payload.first_name + " " + payload.last_name,
       phone: payload.phone as string,
     };
 

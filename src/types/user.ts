@@ -63,7 +63,11 @@ export const AddNewUserSchema = z
 
   export const AccountUpdateSchema = z
   .object({
-    name: z
+    first_name: z
+      .string()
+      .min(2, "Name must be at least 2 characters")
+      .nonempty("Name is required"),
+       last_name: z
       .string()
       .min(2, "Name must be at least 2 characters")
       .nonempty("Name is required"),

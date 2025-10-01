@@ -26,3 +26,32 @@ export function getQueryParam(query: ReadonlyURLSearchParams) {
   }
   return queryParams;
 }
+
+
+export function splitName(fullName : string) {
+
+  if (!fullName) {
+    return {
+      first_name: "",
+      last_name: ""
+    };
+  }
+
+  const parts = fullName.trim().split(/\s+/);
+
+  let firstName = "";
+  let lastName = "";
+
+  if (parts.length === 1) {
+    firstName = parts[0];
+    lastName = "";
+  } else {
+    lastName = parts.pop() as string;
+    firstName = parts.join(" ");
+  }
+
+  return {
+    first_name: firstName,
+    last_name: lastName
+  };
+}

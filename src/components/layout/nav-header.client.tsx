@@ -2,8 +2,12 @@
 import React from "react";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "../ui/sidebar";
 import { CrownIcon } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 
 const NavHeader = () => {
+
+  const {isPending,data : session} = authClient.useSession();
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -15,15 +19,15 @@ const NavHeader = () => {
             <CrownIcon className="size-4" />
           </div>
           <div className="grid flex-1 text-left text-sm leading-tight">
-            {false ? (
+            {isPending ? (
               <span className="animate-pulse bg-gray-300 rounded w-24 h-4"></span>
             ) : (
-              <span className="truncate font-semibold">Terry</span>
+              <span className="truncate font-semibold">{session?.user.name}</span>
             )}
-            {false ? (
+            {isPending ? (
               <span className="animate-pulse bg-gray-300 rounded w-16 mt-1 h-2"></span>
             ) : (
-              <span className="truncate text-xs">SUPER ADMIN</span>
+              <span className="truncate text-xs uppercase">{session?.user.role}</span>
             )}
           </div>
         </SidebarMenuButton>
