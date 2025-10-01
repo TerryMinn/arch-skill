@@ -55,7 +55,10 @@ const ImageUploadFactory = ({ control, name, label, des }: InputType) => {
         let previewUrl;
         if(field.value != undefined){
           previewUrl = ((typeof field.value) == "string") ? field.value || preview : preview;
+        }else {
+          previewUrl = preview
         }
+        
         return (
         
           <FormItem>

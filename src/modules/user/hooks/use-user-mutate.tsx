@@ -11,14 +11,14 @@ import { PaginationQuery } from "@/types";
 import { uploadFile } from "@/lib/storage";
 
 const initalValue: AddNewUserType = {
-  first_name: "Terry",
-  last_name: "Show",
-  email: "terry@gmail.com",
-  password: "Pokemon@32",
+  first_name: "",
+  last_name: "",
+  email: "",
+  password: "",
   image: undefined,
-  phone: "09453493851",
-  confirmPassword: "Pokemon@32",
-  confirm: true,
+  phone: "",
+  confirmPassword: "",
+
 };
 
 type UserMutateType = {
