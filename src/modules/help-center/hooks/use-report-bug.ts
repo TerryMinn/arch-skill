@@ -39,7 +39,6 @@ const useReportBug = () => {
                     formData.reset(InitialValue);
 
                 } catch (e) {
-                    console.log(e);
                      toast.error("Failed to submit the bug report. Please try again.");
                 }finally{
                     setIsPending(false);
