@@ -15,7 +15,6 @@ const AppearanceForm = () => {
         onSubmit={handleSubmit(onSubmit)}
         className="w-full h-full space-y-8"
       >
-        <div>
           <InputController
             control={control}
             name="language"
@@ -24,7 +23,7 @@ const AppearanceForm = () => {
             options={["myanmar", "english"]}
             des="Select your preferred language for the application interface."
           />
-        </div>
+  
         <ThemeSelector name="theme" control={control} />
 
         <Button type="submit" className="cursor-pointer">
