@@ -1,12 +1,8 @@
 "use client";
 import {
-  BadgeCheck,
-  Bell,
   ChevronsUpDown,
-  CreditCard,
   LogOut,
   PaletteIcon,
-  Sparkles,
   UserRoundCog,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";

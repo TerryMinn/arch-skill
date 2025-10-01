@@ -6,7 +6,6 @@ import db from "@/lib/db";
 import { ActionState, PaginationQuery } from "@/types";
 import {
   AccountUpdateSchema,
-  AccountUpdateType,
   AddNewUserSchema,
 } from "@/types/user";
 import { revalidatePath } from "next/cache";
