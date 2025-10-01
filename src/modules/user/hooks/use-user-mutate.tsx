@@ -8,16 +8,17 @@ import { useForm } from "react-hook-form";
 import { useSearchParams } from "next/navigation";
 import { getQueryParam } from "@/lib/utils";
 import { PaginationQuery } from "@/types";
+import { uploadFile } from "@/lib/storage";
 
 const initalValue: AddNewUserType = {
-  first_name: "Terry",
-  last_name: "Show",
-  email: "terry@gmail.com",
-  password: "Pokemon@32",
+  first_name: "",
+  last_name: "",
+  email: "",
+  password: "",
   image: undefined,
-  phone: "09453493851",
-  confirmPassword: "Pokemon@32",
-  confirm: true,
+  phone: "",
+  confirmPassword: "",
+
 };
 
 type UserMutateType = {
@@ -32,7 +33,7 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
   const query = getQueryParam(queryParams) as PaginationQuery;
 
   const [disable, setDisable] = useState(false);
-  const [state, formAction] = useActionState(createUserAction, {
+  const [state, formAction,isPending] = useActionState(createUserAction, {
     success: false,
     message: "",
   });
@@ -80,14 +81,19 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
       };
     });
 
-    Object.keys(data).forEach((key) => {
+    for (const key in data) {
       const value = data[key as keyof AddNewUserType];
       if (value instanceof File) {
-        form.append(key, value);
+        if (value !== undefined) {
+          const uploaded = await uploadFile(data.image as File);
+          form.append(key, uploaded.name);
+        }
       } else if (value !== undefined && key !== "confirm") {
         form.append(key, value.toString());
       }
-    });
+    }
+
+
     try {
       startTransition(() => {
         formAction(form);
@@ -101,7 +107,7 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
     }
   };
 
-  return { formData, onAction, disable };
+  return { formData, onAction, disable,isPending };
 };
 
 export default useUserMutate;

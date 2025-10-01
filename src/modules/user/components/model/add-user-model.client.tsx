@@ -41,7 +41,7 @@ const AddUserModel = ({ isOpen, onOpenChange }: AddUserModelProps) => {
                   control={formData.control}
                   name="image"
                   placeholder="Upload Image"
-                  label="Upload Images"
+                  label="Upload Image"
                   type="image"
                 />
               </div>
