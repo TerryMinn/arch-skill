@@ -47,8 +47,8 @@ export const AddNewUserSchema = z
         "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character."
       ),
     image: z
-      .instanceof(File, { message: "Please upload a valid file" })
-      .optional(),
+    .union([z.string().optional(), z.undefined(),z.file({error : "Please upload a valid image."}).optional()])
+    .optional() ,
     confirm: z
       .boolean()
       .refine((value) => value, {
@@ -63,39 +63,29 @@ export const AddNewUserSchema = z
 
   export const AccountUpdateSchema = z
   .object({
-    first_name: z
+    name: z
       .string()
       .min(2, "Name must be at least 2 characters")
       .nonempty("Name is required"),
-    last_name: z
-      .string()
-      .min(2, "Name must be at least 2 characters")
-      .max(8, "Name must be less than 8 characters")
-      .nonempty("Name is required"),
-
+ 
     phone: z
       .string()
       .nonempty("Phone number is required")
       .regex(/^\d{11}$/, {
         message: "Invalid phone number",
       }),
+         image: z
+    .union([z.string().optional(), z.undefined(),z.file({error : "Please upload a valid image."}).optional()])
+    .optional() ,
 
   })
   
-    export const AppearanceUpdateSchema = z
-  .object({
-    theme: z
-      .enum(["light", "dark"]),
-    language: z
-      .enum(["english", "myanmar"]),
-
-    
-
-  })
+ 
   
 
 export type AdminSignInType = z.infer<typeof AdminSignInSchema>;
 export type AddNewUserType = z.infer<typeof AddNewUserSchema>;
+export type AccountUpdateType = z.infer<typeof AccountUpdateSchema>;
 export interface UserI {
   id: string;
   name: string;
@@ -117,14 +107,4 @@ export interface ResponseUser {
   };
 }
 
-export interface AccountUpdateType {
- first_name: string;
-  last_name: string;
-  phone: string;
 
-}
-
-export interface AppearanceUpdateType {
- theme: "light" | "dark";
-  language: "english" | "myanmar";
-}

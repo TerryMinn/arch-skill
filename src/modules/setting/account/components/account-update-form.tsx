@@ -6,12 +6,13 @@ import React from "react";
 import { Button } from "@/components/ui/button";
 import InputController from "@/components/shared/form/Input-controller";
 import { Form } from "@/components/ui/form";
-import { useUpdateAccountMutation } from "../hooks/useUpdateAccountMutation";
+import { useUpdateAccountMutation } from "../hooks/use-update-account-mutation";
+import { Loader2 } from "lucide-react";
 
 
 const AccountUpdateForm = () => {
 
-  const {formData,onSubmit} = useUpdateAccountMutation()
+  const {formData,onSubmit,isPending} = useUpdateAccountMutation()
 
       const { control, handleSubmit } = formData;
 
@@ -19,23 +20,23 @@ const AccountUpdateForm = () => {
     return (  
         <Form {...formData}>
              <form onSubmit={handleSubmit(onSubmit)} className="w-full h-full space-y-8">
+               <InputController
+                  control={control}
+                  name="image"
+                  placeholder="Upload Image"
+                  label="Upload Image"
+                  type="image"
+                />
                   <InputController
                   control={control}
-                    name="first_name"
-                    label="First name"
+                    name="name"
+                    label="Name"
                     type="text"
-                    placeholder="John"
-                    des="This is the first name that will be displayed on your profile and in emails."
+                    placeholder="John Doe"
+                    des="This is the name that will be displayed on your profile and in emails."
                   />
                 
-                  <InputController
-                  control={control}
-                    name="last_name"
-                    label="Last name"
-                    type="text"
-                    placeholder="Doe"
-                    des="This is the last name that will be displayed on your profile and in emails."
-                  />
+                 
                  
                   <InputController
                   control={control}
@@ -46,8 +47,8 @@ const AccountUpdateForm = () => {
                     des="This is the phone number that will be displayed on your profile and in emails."
                   />
                 
-                <Button type="submit" className="cursor-pointer" >
-                  {/* <Loader2 className="mr-2 h-4 w-4 animate-spin" /> */}
+                <Button type="submit" className="cursor-pointer" disabled={isPending}>
+                  {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Update Profile
                 </Button>
           </form>

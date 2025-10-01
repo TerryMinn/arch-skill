@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {  AppearanceUpdateSchema, AppearanceUpdateType} from "@/types/user";
+import {  AppearanceUpdateSchema, AppearanceUpdateType} from "@/types/appearance";
 import { useTheme } from "@/components/shared/provider/theme.provider";
 import { useEffect } from "react";
 
@@ -27,7 +27,7 @@ const InitialValue : AppearanceUpdateType = {
 
     useEffect(() => {
         formData.reset({ theme: theme as "light" | "dark", language: "english" })
-     },[theme])
+     },[theme,formData])
 
       const { control, handleSubmit } = formData;
 

@@ -13,7 +13,7 @@ import { Loader2, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import InputController from "@/components/shared/form/Input-controller";
 import { Form } from "@/components/ui/form";
-import { useAdminLoginMutation } from "../hook/useAdminLoginMutation";
+import { useAdminLoginMutation } from "../hook/use-admin-login-mutation";
 import ErrorBanner from "@/components/shared/error-banner.client";
 
 const AdminLoginForm = () => {

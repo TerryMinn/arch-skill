@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button";
-import { useUpdateAppearance } from "../hooks/useUpdateAppearance";
+import { useUpdateAppearance } from "../hooks/use-update-appearance";
 import InputController from "@/components/shared/form/Input-controller";
 import { Form } from "@/components/ui/form";
 import ThemeSelector from "./theme-selector";
