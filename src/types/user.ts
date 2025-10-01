@@ -47,8 +47,8 @@ export const AddNewUserSchema = z
         "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character."
       ),
     image: z
-      .instanceof(File, { message: "Please upload a valid file" })
-      .optional(),
+    .union([z.string().optional(), z.undefined(),z.file({error : "Please upload a valid image."}).optional()])
+    .optional() ,
     confirm: z
       .boolean()
       .refine((value) => value, {
@@ -61,8 +61,31 @@ export const AddNewUserSchema = z
     path: ["confirmPassword"],
   });
 
+  export const AccountUpdateSchema = z
+  .object({
+    name: z
+      .string()
+      .min(2, "Name must be at least 2 characters")
+      .nonempty("Name is required"),
+ 
+    phone: z
+      .string()
+      .nonempty("Phone number is required")
+      .regex(/^\d{11}$/, {
+        message: "Invalid phone number",
+      }),
+         image: z
+    .union([z.string().optional(), z.undefined(),z.file({error : "Please upload a valid image."}).optional()])
+    .optional() ,
+
+  })
+  
+ 
+  
+
 export type AdminSignInType = z.infer<typeof AdminSignInSchema>;
 export type AddNewUserType = z.infer<typeof AddNewUserSchema>;
+export type AccountUpdateType = z.infer<typeof AccountUpdateSchema>;
 export interface UserI {
   id: string;
   name: string;
@@ -83,3 +106,5 @@ export interface ResponseUser {
     totalItems: number;
   };
 }
+
+
