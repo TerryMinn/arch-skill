@@ -3,13 +3,13 @@
   "/api/auth/[...all]/route": "app/api/auth/[...all]/route.js",
   "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
-  "/dashboard/help-center/page": "app/dashboard/help-center/page.js",
-  "/dashboard/page": "app/dashboard/page.js",
   "/dashboard/agents/page": "app/dashboard/agents/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/help-center/page": "app/dashboard/help-center/page.js",
   "/dashboard/users/page": "app/dashboard/users/page.js",
-  "/dashboard/settings/display/page": "app/dashboard/settings/display/page.js",
   "/dashboard/settings/account/page": "app/dashboard/settings/account/page.js",
   "/dashboard/settings/appearance/page": "app/dashboard/settings/appearance/page.js",
+  "/dashboard/settings/display/page": "app/dashboard/settings/display/page.js",
   "/dashboard/settings/notification/page": "app/dashboard/settings/notification/page.js",
   "/dashboard/settings/profile/page": "app/dashboard/settings/profile/page.js"
 }
