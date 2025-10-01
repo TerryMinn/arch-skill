@@ -1,170 +1,167 @@
 "use server";
 
-import {ResponseStatus} from "@/constants/status";
-import {auth} from "@/lib/auth";
+import { ResponseStatus } from "@/constants/status";
+import { auth } from "@/lib/auth";
 import db from "@/lib/db";
-import {ActionState, PaginationQuery} from "@/types";
-import {AccountUpdateSchema, AccountUpdateType, AddNewUserSchema} from "@/types/user";
-import {revalidatePath} from "next/cache";
+import { ActionState, PaginationQuery } from "@/types";
+import {
+  AccountUpdateSchema,
+  AccountUpdateType,
+  AddNewUserSchema,
+} from "@/types/user";
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
 export const getUsersAction = async ({
-                                         limit = 10,
-                                         page = 1,
-                                         q = "",
-                                         sort_by = "createdAt",
-                                         sort_dir = "desc",
-                                     }:
-                                     PaginationQuery) => {
-    const skip = (page - 1) * limit || 0;
+  limit = 10,
+  page = 1,
+  q = "",
+  sort_by = "createdAt",
+  sort_dir = "desc",
+}: PaginationQuery) => {
+  const skip = (page - 1) * limit || 0;
 
-    const filters = [];
+  const filters = [];
 
-    filters.push({
-        name: {
-            contains: q,
-            mode: "insensitive" as const,
-        },
-    });
+  filters.push({
+    name: {
+      contains: q,
+      mode: "insensitive" as const,
+    },
+  });
 
-    const [categories, total] = await Promise.all([
-        db.user.findMany({
-            where: {
-                AND: filters,
-            },
-            take: Number(limit),
-            skip: skip,
-            orderBy: {
-                [sort_by as string]: sort_dir,
-            },
-            //  include: { accounts: true, sessions: true },
-        }),
-        db.user.count({
-            where: {
-                AND: filters,
-            },
-        }),
-    ]);
+  const [categories, total] = await Promise.all([
+    db.user.findMany({
+      where: {
+        AND: filters,
+      },
+      take: Number(limit),
+      skip: skip,
+      orderBy: {
+        [sort_by as string]: sort_dir,
+      },
+      //  include: { accounts: true, sessions: true },
+    }),
+    db.user.count({
+      where: {
+        AND: filters,
+      },
+    }),
+  ]);
 
-    const result = {
-        data: categories,
-        pagination: {
-            currentPage: page,
-            limit,
-            totalPages: Math.ceil(total / limit),
-            totalItems: total,
-        },
-        message: ResponseStatus.OK,
-    };
+  const result = {
+    data: categories,
+    pagination: {
+      currentPage: page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+      totalItems: total,
+    },
+    message: ResponseStatus.OK,
+  };
 
-    return result;
+  return result;
 };
 
 export const createUserAction = async (
-    state: ActionState,
-    formData: FormData
+  state: ActionState,
+  formData: FormData
 ) => {
-    try {
-        const payload = Object.fromEntries(formData);
+  try {
+    const payload = Object.fromEntries(formData);
 
-        const validation = AddNewUserSchema.safeParse(payload);
+    const validation = AddNewUserSchema.safeParse(payload);
 
-        if (!validation.success) {
-            return {
-                message: validation.error.issues[0].message,
-                success: false,
-            };
-        }
-
-        const res = await auth.api.createUser({
-            body: {
-                email: payload.email as string,
-                password: payload.password as string,
-                role : "user",
-                name: payload.first_name + " " + payload.last_name,
-                data : {
-                    image: `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`,
-                    phone: payload.phone as string,
-                }
-            },
-            asResponse: true,
-        });
-        const data = await res.json();
-
-        if(!data.user){
-            throw new Error(data.message);
-        }
-
-
-        revalidatePath("/dashboard/users");
-        return {
-            message: ResponseStatus.OK,
-            success: true,
-            data,
-        };
-    } catch (e) {
-        return {
-            message: (e as Error).message,
-            success: false,
-        };
+    if (!validation.success) {
+      return {
+        message: validation.error.issues[0].message,
+        success: false,
+      };
     }
+
+    const res = await auth.api.createUser({
+      body: {
+        email: payload.email as string,
+        password: payload.password as string,
+        role: "user",
+        name: payload.first_name + " " + payload.last_name,
+        data: {
+          image: `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`,
+          phone: payload.phone as string,
+        },
+      },
+      asResponse: true,
+    });
+    const data = await res.json();
+
+    if (!data.user) {
+      throw new Error(data.message);
+    }
+
+    revalidatePath("/dashboard/users");
+    return {
+      message: ResponseStatus.OK,
+      success: true,
+      data,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
+      success: false,
+    };
+  }
 };
 
 export const updateUserAction = async (
-    state: ActionState,
-    body : {formData: FormData,userId : string}
+  state: ActionState,
+  body: { formData: FormData; userId: string }
 ) => {
-    try {
-        const payload = Object.fromEntries(body.formData);
+  try {
+    const payload = Object.fromEntries(body.formData);
 
-        const validation = AccountUpdateSchema.safeParse(payload);
+    const validation = AccountUpdateSchema.safeParse(payload);
 
-        if (!validation.success) {
-            return {
-                message: validation.error.issues[0].message,
-                success: false,
-            };
-        }
-
-        const bodyPayload : AccountUpdateType = {
-           
-                    name: payload.name as string,
-                    phone: payload.phone as string,
-             
-        }
-
-        if(payload.image){
-                    bodyPayload.image= `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`
-
-        }
-
-        const res = await auth.api.adminUpdateUser({
-            body : {
-                userId : body.userId,
-                data : bodyPayload
-            },
-                headers: await headers(),
-                asResponse : true,
-
-        });
-        const data = await res.json();
-
-        if(!data.id){
-            throw new Error(data.message);
-        }
-
-
-        revalidatePath("/dashboard/users");
-        revalidatePath("/dashboard/setting/account");
-        return {
-            message: ResponseStatus.OK,
-            success: true,
-            data,
-        };
-    } catch (e) {
-        return {
-            message: (e as Error).message,
-            success: false,
-        };
+    if (!validation.success) {
+      return {
+        message: validation.error.issues[0].message,
+        success: false,
+      };
     }
+
+    const bodyPayload: AccountUpdateType = {
+      name: payload.name as string,
+      phone: payload.phone as string,
+    };
+
+    if (payload.image) {
+      bodyPayload.image = `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`;
+    }
+
+    const res = await auth.api.adminUpdateUser({
+      body: {
+        userId: body.userId,
+        data: bodyPayload,
+      },
+      headers: await headers(),
+      asResponse: true,
+    });
+    const data = await res.json();
+
+    if (!data.id) {
+      throw new Error(data.message);
+    }
+
+    revalidatePath("/dashboard/users");
+    revalidatePath("/dashboard/setting/account");
+    return {
+      message: ResponseStatus.OK,
+      success: true,
+      data,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
+      success: false,
+    };
+  }
 };

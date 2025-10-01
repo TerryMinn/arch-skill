@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   FormControl,
@@ -10,15 +10,13 @@ import {
 import { InputType } from "../Input-controller";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {  useState } from "react";
+import { useState } from "react";
 import { ControllerRenderProps, FieldValues } from "react-hook-form";
 
 const ImageUploadFactory = ({ control, name, label, des }: InputType) => {
   const [preview, setPreview] = useState<string>(
-   "https://github.com/shadcn.png"
+    "https://github.com/shadcn.png"
   );
-
-
 
   const handlePickImage = (
     field: ControllerRenderProps<FieldValues, string>
@@ -45,49 +43,47 @@ const ImageUploadFactory = ({ control, name, label, des }: InputType) => {
     });
   };
 
-
   return (
     <FormField
       control={control}
       name={name}
       render={({ field }) => {
-        
         let previewUrl;
-        if(field.value != undefined){
-          previewUrl = ((typeof field.value) == "string") ? field.value || preview : preview;
-        }else {
-          previewUrl = preview
+        if (field.value != undefined) {
+          previewUrl =
+            typeof field.value == "string" ? field.value || preview : preview;
+        } else {
+          previewUrl = preview;
         }
-        
-        return (
-        
-          <FormItem>
-          {/* <FormLabel>{label}</FormLabel> */}
-          <FormControl>
-            <div className="flex justify-center items-center flex-col gap-3  w-fit">
-              <Avatar className="size-24">
-                <AvatarImage src={previewUrl} />
-                <AvatarFallback>
-                  {preview.split("/").pop()?.split(".")[0][0].toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
-              <Button
-                type="button"
-                onClick={handlePickImage.bind(null, field)}
-                variant={"outline"}
-              >
-                {label}
-              </Button>
-              <p className="text-muted-foreground text-[12px]">
-                JPG, PNG or GIF (max 5MB)
-              </p>
-            </div>
-          </FormControl>
-          {des && <FormDescription>{des}</FormDescription>}
-          <FormMessage />
-        </FormItem>
 
-      )}}
+        return (
+          <FormItem>
+            {/* <FormLabel>{label}</FormLabel> */}
+            <FormControl>
+              <div className="flex justify-center items-center flex-col gap-3  w-fit">
+                <Avatar className="size-24">
+                  <AvatarImage src={previewUrl} />
+                  <AvatarFallback>
+                    {preview.split("/").pop()?.split(".")[0][0].toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <Button
+                  type="button"
+                  onClick={handlePickImage.bind(null, field)}
+                  variant={"outline"}
+                >
+                  {label}
+                </Button>
+                <p className="text-muted-foreground text-[12px]">
+                  JPG, PNG or GIF (max 5MB)
+                </p>
+              </div>
+            </FormControl>
+            {des && <FormDescription>{des}</FormDescription>}
+            <FormMessage />
+          </FormItem>
+        );
+      }}
     />
   );
 };
