@@ -1,11 +1,18 @@
-"use client"
+"use client";
 
 import { Control, FieldValues } from "react-hook-form";
 import { Input, Password, CheckBox, Textarea, Select } from "./factory";
 import ImageUploadFactory from "./factory/image-upload-factory";
 
 export type InputType<T extends FieldValues = FieldValues> = {
-  type?: "email" | "password" | "text" | "checkbox" | "textarea" | "image" | "select";
+  type?:
+    | "email"
+    | "password"
+    | "text"
+    | "checkbox"
+    | "textarea"
+    | "image"
+    | "select";
   label?: string;
   placeholder?: string;
   control: Control<T>;
@@ -14,7 +21,8 @@ export type InputType<T extends FieldValues = FieldValues> = {
   checkLP?: "left" | "right";
   row?: number;
   horz?: boolean;
-  options?: string[];
+  options?: Record<string, string>[];
+  labelClassName?: string;
 };
 
 const InputController = <T extends FieldValues>({
@@ -27,10 +35,10 @@ const InputController = <T extends FieldValues>({
       case "select":
         return (
           <Select
-          {...props}
-          control={control as Control<FieldValues>}
-          name={name as string}
-          options={options || []}
+            {...props}
+            control={control as Control<FieldValues>}
+            name={name as string}
+            options={options || []}
           />
         );
       case "email":
