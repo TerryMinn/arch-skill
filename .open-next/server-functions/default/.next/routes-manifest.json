@@ -72,24 +72,6 @@
       "namedRegex": "^/dashboard/settings/appearance(?:/)?$"
     },
     {
-      "page": "/dashboard/settings/display",
-      "regex": "^/dashboard/settings/display(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/dashboard/settings/display(?:/)?$"
-    },
-    {
-      "page": "/dashboard/settings/notification",
-      "regex": "^/dashboard/settings/notification(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/dashboard/settings/notification(?:/)?$"
-    },
-    {
-      "page": "/dashboard/settings/profile",
-      "regex": "^/dashboard/settings/profile(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/dashboard/settings/profile(?:/)?$"
-    },
-    {
       "page": "/dashboard/users",
       "regex": "^/dashboard/users(?:/)?$",
       "routeKeys": {},
