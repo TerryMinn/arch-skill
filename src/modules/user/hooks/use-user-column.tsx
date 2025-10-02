@@ -15,12 +15,6 @@ import ColumnHeader from "@/components/shared/table/column-header.client";
 import { UserAvatar } from "../components/user-avatar.client";
 
 export const useUserColumn: () => ColumnDef<UserI>[] = () => {
-  // const { onEdit, onDelete } = useCategoryStore((state) => ({
-  //   onEdit: state.onEdit,
-  //   onClose: state.onClose,
-  //   onDelete: state.onDelete,
-  // }));
-
   return [
     {
       id: "select",
