@@ -126,15 +126,11 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem
-                  data-test-id={"update"}
-                  // onClick={handleCategoryEdit.bind(null, row)}
-                >
+                <DropdownMenuItem data-test-id={"update"}>
                   <Edit className="mr-2 h-4 w-4" />
                   <span>Edit</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  // onClick={handleDeleteCategory}
                   data-test-id={"delete"}
                   className="text-red-600 group"
                 >
