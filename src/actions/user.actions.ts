@@ -6,7 +6,6 @@ import db from "@/lib/db";
 import { ActionState, PaginationQuery } from "@/types";
 import {
   AccountUpdateSchema,
-  AccountUpdateType,
   AddNewUserSchema,
 } from "@/types/user";
 import { revalidatePath } from "next/cache";
@@ -128,8 +127,8 @@ export const updateUserAction = async (
       };
     }
 
-    const bodyPayload: AccountUpdateType = {
-      name: payload.name as string,
+    const bodyPayload : {name: string,phone : string,image? : string | undefined} = {
+      name: payload.first_name + " " + payload.last_name,
       phone: payload.phone as string,
     };
 

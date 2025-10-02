@@ -7,9 +7,6 @@ export const AppearanceUpdateSchema = z
       .enum(["light", "dark"]),
     language: z
       .enum(["english", "myanmar"]),
-
-    
-
   })
 
 

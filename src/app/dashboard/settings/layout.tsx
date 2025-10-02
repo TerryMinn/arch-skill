@@ -22,7 +22,7 @@ const SettingLayout = ({ children }: SettingLayoutProps) => {
           <div className={"lg:col-span-1 md:col-span-2 col-span-7"}>
             <SettingSideBar />
           </div>
-          <div className={"lg:col-span-6 md:col-span-5 col-span-7"}>{children}</div>
+          <div className={"lg:col-span-6 md:col-span-5 col-span-7 pb-4"}>{children}</div>
         </div>
       </div>
     </div>

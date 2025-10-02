@@ -1,11 +1,9 @@
 "use client";
 import {
-  BadgeCheck,
-  Bell,
   ChevronsUpDown,
-  CreditCard,
   LogOut,
-  Sparkles,
+  PaletteIcon,
+  UserRoundCog,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -29,6 +27,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 function NavUser() {
+  const {isPending,data : session} = authClient.useSession();
   const { isMobile } = useSidebar();
   const router = useRouter();
 
@@ -47,27 +46,27 @@ function NavUser() {
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
-              {false ? (
+              {isPending ? (
                 <div className="h-8 w-8 rounded-lg bg-gray-300 animate-pulse" />
               ) : (
                 <Avatar className="h-8 w-8 rounded-lg">
                   <AvatarImage
-                    src={"https://i.pravatar.cc/300"}
-                    alt={"terry"}
+                    src={session?.user.image || ""}
+                    alt={"user-image"}
                   />
                   <AvatarFallback className="rounded-lg">SN</AvatarFallback>
                 </Avatar>
               )}
               <div className="grid flex-1 text-left text-sm leading-tight">
-                {false ? (
+                {isPending ? (
                   <>
                     <div className="h-4 w-3/4 bg-gray-300 rounded animate-pulse mb-1" />
                     <div className="h-3 w-1/2 bg-gray-300 rounded animate-pulse" />
                   </>
                 ) : (
                   <>
-                    <span className="truncate font-semibold">Terry</span>
-                    <span className="truncate text-xs">terry@gmail.com</span>
+                    <span className="truncate font-semibold">{session?.user.name}</span>
+                    <span className="truncate text-xs">{session?.user.email}</span>
                   </>
                 )}
               </div>
@@ -82,43 +81,47 @@ function NavUser() {
           >
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={"https://i.pravatar.cc/300"} alt={"user"} />
+                
+                  {isPending ? (
+                <div className="h-8 w-8 rounded-lg bg-gray-300 animate-pulse" />
+              )  : (<Avatar className="h-8 w-8 rounded-lg">
+                  <AvatarImage src={session?.user.image || ""} alt={"user"} />
                   <AvatarFallback className="rounded-lg">SN</AvatarFallback>
-                </Avatar>
+                </Avatar>)
+                }
+                
+                
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">Terry</span>
-                  <span className="truncate text-xs">terry@gmail.com</span>
+                  {isPending ? (
+                  <>
+                    <div className="h-4 w-3/4 bg-gray-300 rounded animate-pulse mb-1" />
+                    <div className="h-3 w-1/2 bg-gray-300 rounded animate-pulse" />
+                  </>
+                ) : (
+                  <>
+                   <span className="truncate font-semibold">{session?.user.name}</span>
+                  <span className="truncate text-xs">{session?.user.email}</span>
+                  </>
+                )}
                 </div>
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <Sparkles />
-                Upgrade to Pro
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
+            
             <DropdownMenuGroup>
               <DropdownMenuItem asChild>
-                <Link href="/settings/account">
-                  <BadgeCheck />
+                <Link href="/dashboard/settings/account">
+                  <UserRoundCog />
                   Account
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/settings">
-                  <CreditCard />
-                  Billing
+                <Link href="/dashboard/settings/appearance">
+                  <PaletteIcon />
+                  Appearance
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/settings/notifications">
-                  <Bell />
-                  Notifications
-                </Link>
-              </DropdownMenuItem>
+             
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>

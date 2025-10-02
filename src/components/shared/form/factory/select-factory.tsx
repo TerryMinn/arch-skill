@@ -1,8 +1,7 @@
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
 import { ChevronDownIcon } from "lucide-react";
 import { Control, FieldValues } from "react-hook-form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export type SelectFactoryProps<T extends FieldValues = FieldValues> = {
   label?: string;
@@ -19,7 +18,8 @@ const SelectFactory = ({
   name,
   label,
   des,
-  options
+  placeholder,
+  options,
  
 }:  SelectFactoryProps) => {
   return  <FormField
@@ -30,20 +30,20 @@ const SelectFactory = ({
               <FormLabel>{label}</FormLabel>
               <div className='relative w-max'>
                 <FormControl>
-                  <select
-                    className={cn(
-                      buttonVariants({ variant: 'outline' }),
-                      'w-[200px] appearance-none font-normal capitalize',
-                      'dark:bg-background dark:hover:bg-background'
-                    )}
+                  <Select
                     {...field}
                   >
-                    {options.map((item) => (
-                      <option key={item} value={item}>
+                    <SelectTrigger className="w-[180px] capitalize">
+                      <SelectValue placeholder={placeholder} />
+                    </SelectTrigger>
+                 <SelectContent>
+                     {options.map((item) => (
+                      <SelectItem className="capitalize" key={item} value={item}>
                         {item}
-                      </option>
+                      </SelectItem>
                     ))}
-                  </select>
+                 </SelectContent>
+                  </Select>
                 </FormControl>
                 <ChevronDownIcon className='absolute end-3 top-2.5 h-4 w-4 opacity-50' />
               </div>

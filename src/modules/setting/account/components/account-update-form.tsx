@@ -27,11 +27,20 @@ const AccountUpdateForm = () => {
         />
         <InputController
           control={control}
-          name="name"
-          label="Name"
+          name="first_name"
+          label="First Name"
           type="text"
-          placeholder="John Doe"
-          des="This is the name that will be displayed on your profile and in emails."
+          placeholder="John"
+          des="This is the first name that will be displayed on your profile and in emails."
+        />
+
+         <InputController
+          control={control}
+          name="last_name"
+          label="Last Name"
+          type="text"
+          placeholder="Doe"
+          des="This is the last name that will be displayed on your profile and in emails."
         />
 
         <InputController

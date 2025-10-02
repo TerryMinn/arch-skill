@@ -9,15 +9,17 @@ import { authClient } from "@/lib/auth-client";
 import { uploadFile } from "@/lib/storage";
 import { updateUserAction } from "@/actions/user.actions";
 import useToast from "@/hooks/use-toast";
+import { splitName } from "@/lib/utils";
 
 const InitialValue = {
-  name: "",
+  first_name: "",
+  last_name: "",
   phone: "",
   image: "",
 };
 
 export const useUpdateAccountMutation = () => {
-  const { data: session } = authClient.useSession();
+  const { data: session,refetch } = authClient.useSession();
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
   const [state, formAction] = useActionState(updateUserAction, {
@@ -61,7 +63,7 @@ export const useUpdateAccountMutation = () => {
   useEffect(() => {
     if (session?.user) {
       formData.reset({
-        name: session.user.name,
+        ...splitName(session.user.name),
         phone: session.user.phone,
         image: session.user.image || "",
       });
@@ -70,14 +72,15 @@ export const useUpdateAccountMutation = () => {
 
   useEffect(() => {
     if (state?.success) {
+      refetch()
       formData.reset({
-        name: state.data.name,
+        ...splitName(state.data.name),
         phone: state.data.phone,
         image: state.data.image || "",
       });
     } else if (state.success === false) {
       formData.reset({
-        name: session?.user.name,
+        ...splitName(session?.user.name || ""),
         phone: session?.user.phone,
         image: session?.user.image || "",
       });
