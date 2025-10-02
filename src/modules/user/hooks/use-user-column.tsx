@@ -1,10 +1,13 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Edit, MoreHorizontal, Trash } from "lucide-react";
+import { Ban, Edit, MoreHorizontal, Send, Trash } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 // import { useCategoryStore } from "@/modules/category/store/useCategoryStore";
@@ -14,7 +17,13 @@ import { Button } from "@/components/ui/button";
 import ColumnHeader from "@/components/shared/table/column-header.client";
 import { UserAvatar } from "../components/user-avatar.client";
 
-export const useUserColumn: () => ColumnDef<UserI>[] = () => {
+type PropType = {
+  onVerificationSend: (data: UserI) => void;
+};
+
+export const useUserColumn: (props: PropType) => ColumnDef<UserI>[] = ({
+  onVerificationSend,
+}) => {
   return [
     {
       id: "select",
@@ -111,14 +120,14 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
     },
     {
       accessorKey: "id",
-      cell: () => {
+      cell: (info) => {
         return (
           <div className="flex justify-end">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  data-test-id={"option"}
+                  data-test-id={"option "}
                   className="h-8 w-8 p-0"
                 >
                   <span className="sr-only">Open menu</span>
@@ -126,17 +135,36 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem data-test-id={"update"}>
-                  <Edit className="mr-2 h-4 w-4" />
-                  <span>Edit</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  data-test-id={"delete"}
-                  className="text-red-600 group"
-                >
-                  <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-black" />
-                  <span>Delete</span>
-                </DropdownMenuItem>
+                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+
+                <DropdownMenuGroup>
+                  <DropdownMenuItem data-test-id={"update"}>
+                    <Edit className="mr-2 h-4 w-4" />
+                    <span>Edit</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-test-id={"ban"}>
+                    <Ban className="mr-2 h-4 w-4" />
+                    <span>Ban</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-test-id={"delete"}>
+                    <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-red-800" />
+                    <span className="text-red-600">Delete</span>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+
+                <DropdownMenuSeparator />
+
+                <DropdownMenuLabel>Verifications</DropdownMenuLabel>
+
+                <DropdownMenuGroup>
+                  <DropdownMenuItem
+                    data-test-id={"send-email-verification"}
+                    onClick={() => onVerificationSend(info.row.original)}
+                  >
+                    <Send className="mr-2 h-4 w-4" />
+                    <span>Send Email Verification</span>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

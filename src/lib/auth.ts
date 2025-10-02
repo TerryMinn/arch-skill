@@ -4,6 +4,8 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins";
 import { PrismaClient } from "../generated/prisma";
+import { sendEmail } from "./email";
+import VerificationTemplate from "@/components/shared/email/verification-template";
 
 const prisma = new PrismaClient();
 
@@ -15,10 +17,26 @@ export const auth = betterAuth({
         type: "string",
         input: true,
       },
-       role: {
+      role: {
         type: "string",
-        defaultValue: "user", 
+        defaultValue: "user",
       },
+    },
+  },
+  emailVerification: {
+    sendVerificationEmail: async ({ user, url, token }, request) => {
+      if (user.emailVerified) {
+        throw new Error("Email is already verified");
+      }
+
+      await sendEmail({
+        to: user.email,
+        subject: "Verify your email address",
+        content: VerificationTemplate({
+          name: user.name,
+          verificationUrl: url,
+        }),
+      });
     },
   },
 

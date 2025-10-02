@@ -35,3 +35,26 @@ export const loginAction = async (
     };
   }
 };
+
+export const sendVerificationEmailAction = async (email: string) => {
+  const response = await auth.api.sendVerificationEmail({
+    body: {
+      email,
+      callbackURL: "/",
+    },
+    asResponse: true,
+  });
+
+  if (response.status != 200) {
+    const errorData = await response.json();
+    console.error("Error response:", {
+      status: response.status,
+      statusText: response.statusText,
+      data: errorData,
+    });
+    throw new Error(errorData.message || `HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data;
+};
