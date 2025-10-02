@@ -3,6 +3,7 @@
 import { Control, FieldValues } from "react-hook-form";
 import { Input, Password, CheckBox, Textarea, Select } from "./factory";
 import ImageUploadFactory from "./factory/image-upload-factory";
+import CommandInputFactory from "./factory/command-input-factory";
 
 export type InputType<T extends FieldValues = FieldValues> = {
   type?:
@@ -12,7 +13,9 @@ export type InputType<T extends FieldValues = FieldValues> = {
     | "checkbox"
     | "textarea"
     | "image"
-    | "select";
+    | "select"
+    | "command-input"
+    | "number";
   label?: string;
   placeholder?: string;
   control: Control<T>;
@@ -23,6 +26,8 @@ export type InputType<T extends FieldValues = FieldValues> = {
   horz?: boolean;
   options?: Record<string, string>[];
   labelClassName?: string;
+  onCreate?: (value: string) => void;
+  pending?: boolean;
 };
 
 const InputController = <T extends FieldValues>({
@@ -76,6 +81,14 @@ const InputController = <T extends FieldValues>({
       case "image":
         return (
           <ImageUploadFactory
+            {...props}
+            control={control as Control<FieldValues>}
+            name={name as string}
+          />
+        );
+      case "command-input":
+        return (
+          <CommandInputFactory
             {...props}
             control={control as Control<FieldValues>}
             name={name as string}

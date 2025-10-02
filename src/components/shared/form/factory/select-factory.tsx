@@ -6,7 +6,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { ChevronDownIcon } from "lucide-react";
 import { Control, FieldValues } from "react-hook-form";
 import {
   Select,
