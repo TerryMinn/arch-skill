@@ -5,11 +5,15 @@ import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins";
 import { PrismaClient } from "../generated/prisma";
 import { sendEmail } from "./email";
-import VerificationTemplate from "@/components/shared/email/verification-template";
+import verifyEmailTemplate from "./mail-templates";
 
 const prisma = new PrismaClient();
 
 export const auth = betterAuth({
+  trustedOrigins: [
+    process.env.NEXT_PUBLIC_BASE_URL as string,
+    process.env.EMAIL_VERIFY_REDIRECT_URL as string,
+  ],
   user: {
     additionalFields: {
       phone: {
@@ -32,10 +36,7 @@ export const auth = betterAuth({
       await sendEmail({
         to: user.email,
         subject: "Verify your email address",
-        content: VerificationTemplate({
-          name: user.name,
-          verificationUrl: url,
-        }),
+        content: await verifyEmailTemplate(url),
       });
     },
   },

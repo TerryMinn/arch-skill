@@ -40,7 +40,7 @@ export const sendVerificationEmailAction = async (email: string) => {
   const response = await auth.api.sendVerificationEmail({
     body: {
       email,
-      callbackURL: "/",
+      callbackURL: process.env.EMAIL_VERIFY_REDIRECT_URL as string,
     },
     asResponse: true,
   });

@@ -6,14 +6,14 @@ const resend = new Resend(process.env.MAIL_RESEND_API);
 type EmailPayloadType = {
   to: string;
   subject: string;
-  content: React.ReactElement;
+  content: string;
 };
 export const sendEmail = async (payload: EmailPayloadType) => {
   const { data, error } = await resend.emails.send({
     from: "Hinthar Property <no-reply@fullstackempire.com>",
     to: payload.to,
     subject: payload.subject,
-    react: payload.content,
+    html: payload.content,
   });
 
   if (error) {

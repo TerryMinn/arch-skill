@@ -152,19 +152,23 @@ export const useUserColumn: (props: PropType) => ColumnDef<UserI>[] = ({
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
 
-                <DropdownMenuSeparator />
+                {!info.row.original.emailVerified && (
+                  <>
+                    <DropdownMenuSeparator />
 
-                <DropdownMenuLabel>Verifications</DropdownMenuLabel>
+                    <DropdownMenuLabel>Verifications</DropdownMenuLabel>
 
-                <DropdownMenuGroup>
-                  <DropdownMenuItem
-                    data-test-id={"send-email-verification"}
-                    onClick={() => onVerificationSend(info.row.original)}
-                  >
-                    <Send className="mr-2 h-4 w-4" />
-                    <span>Send Email Verification</span>
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem
+                        data-test-id={"send-email-verification"}
+                        onClick={() => onVerificationSend(info.row.original)}
+                      >
+                        <Send className="mr-2 h-4 w-4" />
+                        <span>Send Email Verification</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
