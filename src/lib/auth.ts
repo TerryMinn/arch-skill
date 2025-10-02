@@ -24,7 +24,7 @@ export const auth = betterAuth({
     },
   },
   emailVerification: {
-    sendVerificationEmail: async ({ user, url, token }, request) => {
+    sendVerificationEmail: async ({ user, url }) => {
       if (user.emailVerified) {
         throw new Error("Email is already verified");
       }
