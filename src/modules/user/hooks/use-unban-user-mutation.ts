@@ -17,12 +17,13 @@ const useUnbanUserMutation = ({ user, onOpenChange }: PropsType) => {
     setIsPending(true);
     try {
       await unbanUserAction(user.id);
-      onOpenChange();
 
       toast.success("Successfully unban the user");
     } catch (error) {
       toast.error((error as Error).message || "Error while unbanning the user");
     } finally {
+      onOpenChange();
+
       setIsPending(false);
     }
   };

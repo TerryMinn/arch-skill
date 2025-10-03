@@ -27,9 +27,9 @@ const UserTable = () => {
 
   return (
     <div className="w-full h-full">
+      <UnbanUserModel />
       <UserVerifyModel />
       <BanUserModel />
-      <UnbanUserModel />
       <TableTool table={table} />
       <div className="rounded-lg border overflow-hidden">
         <Table>
