@@ -47,8 +47,12 @@ export const AddNewUserSchema = z
         "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character."
       ),
     image: z
-    .union([z.string().optional(), z.undefined(),z.file({error : "Please upload a valid image."}).optional()])
-    .optional() ,
+      .union([
+        z.string().optional(),
+        z.undefined(),
+        z.file({ error: "Please upload a valid image." }).optional(),
+      ])
+      .optional(),
     confirm: z
       .boolean()
       .refine((value) => value, {
@@ -61,35 +65,48 @@ export const AddNewUserSchema = z
     path: ["confirmPassword"],
   });
 
-  export const AccountUpdateSchema = z
-  .object({
-    first_name: z
-      .string()
-      .min(2, "Name must be at least 2 characters")
-      .nonempty("Name is required"),
-       last_name: z
-      .string()
-      .min(2, "Name must be at least 2 characters")
-      .nonempty("Name is required"),
- 
-    phone: z
-      .string()
-      .nonempty("Phone number is required")
-      .regex(/^\d{11}$/, {
-        message: "Invalid phone number",
-      }),
-         image: z
-    .union([z.string().optional(), z.undefined(),z.file({error : "Please upload a valid image."}).optional()])
-    .optional() ,
+export const AccountUpdateSchema = z.object({
+  first_name: z
+    .string()
+    .min(2, "Name must be at least 2 characters")
+    .nonempty("Name is required"),
+  last_name: z
+    .string()
+    .min(2, "Name must be at least 2 characters")
+    .nonempty("Name is required"),
 
-  })
-  
- 
-  
+  phone: z
+    .string()
+    .nonempty("Phone number is required")
+    .regex(/^\d{11}$/, {
+      message: "Invalid phone number",
+    }),
+  image: z
+    .union([
+      z.string().optional(),
+      z.undefined(),
+      z.file({ error: "Please upload a valid image." }).optional(),
+    ])
+    .optional(),
+});
+
+export const BanUserSchema = z.object({
+  banReason: z
+    .string()
+    .min(4, "Ban reason must be at least 4 characters long.")
+    .nonempty("Reason is required"),
+  confirm: z
+    .boolean()
+    .refine((value) => value, {
+      message: "Please confirm all the information are correct",
+    })
+    .optional(),
+});
 
 export type AdminSignInType = z.infer<typeof AdminSignInSchema>;
 export type AddNewUserType = z.infer<typeof AddNewUserSchema>;
 export type AccountUpdateType = z.infer<typeof AccountUpdateSchema>;
+export type BanUserType = z.infer<typeof BanUserSchema>;
 export interface UserI {
   id: string;
   name: string;
@@ -99,6 +116,8 @@ export interface UserI {
   email: string;
   createdAt: Date;
   updatedAt: Date;
+  banned: boolean | null;
+  banReason: string | null;
 }
 
 export interface ResponseUser {
@@ -110,5 +129,3 @@ export interface ResponseUser {
     totalItems: number;
   };
 }
-
-

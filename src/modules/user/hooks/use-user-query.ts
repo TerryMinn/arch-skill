@@ -17,11 +17,7 @@ import { getQueryParam } from "@/lib/utils";
 import { PaginationQuery } from "@/types";
 import { UserI } from "@/types/user";
 
-const useUserQuery = ({
-  onVerificationSend,
-}: {
-  onVerificationSend: (data: UserI) => void;
-}) => {
+const useUserQuery = () => {
   const queryParams = useSearchParams();
   const query = getQueryParam(queryParams) as PaginationQuery;
 
@@ -30,9 +26,7 @@ const useUserQuery = ({
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({});
 
-  const UserColumn = useUserColumn({
-    onVerificationSend,
-  });
+  const UserColumn = useUserColumn();
 
   const { data: queryData, isLoading } = useQuery({
     queryKey: ["user", query],

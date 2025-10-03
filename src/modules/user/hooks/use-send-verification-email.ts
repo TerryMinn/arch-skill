@@ -19,6 +19,7 @@ const useSendVerificationEmail = ({ user, onOpenChange }: PropsType) => {
       await sendVerificationEmailAction(user.email);
       toast.success("Verification email sent successfully");
     } catch (error) {
+      console.log("Error:", error);
       toast.error(
         (error as Error).message || "Error sending verification email"
       );

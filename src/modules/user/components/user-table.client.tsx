@@ -15,17 +15,11 @@ import { flexRender } from "@tanstack/react-table";
 import { Pagination } from "@/components/shared/table/pagination.client";
 import UserTableLoader from "./user-table-loader.client";
 import UserVerifyModel from "./model/user-verify-model";
-import { UserI } from "@/types/user";
+import BanUserModel from "./model/ban-user-model";
+import UnbanUserModel from "./model/unban-user-model";
 
 const UserTable = () => {
-  const [toSendVerification, setToSendVerification] = useState<UserI | null>(
-    null
-  );
-  const { table, isLoading } = useUserQuery({
-    onVerificationSend(data) {
-      setToSendVerification(data);
-    },
-  });
+  const { table, isLoading } = useUserQuery();
 
   if (isLoading) {
     return <UserTableLoader />;
@@ -33,11 +27,9 @@ const UserTable = () => {
 
   return (
     <div className="w-full h-full">
-      <UserVerifyModel
-        open={!!toSendVerification}
-        onOpenChange={() => setToSendVerification(null)}
-        user={toSendVerification as UserI}
-      />
+      <UserVerifyModel />
+      <BanUserModel />
+      <UnbanUserModel />
       <TableTool table={table} />
       <div className="rounded-lg border overflow-hidden">
         <Table>

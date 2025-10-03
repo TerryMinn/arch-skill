@@ -7,6 +7,7 @@ import { ActionState, PaginationQuery } from "@/types";
 import {
   AccountUpdateSchema,
   AddNewUserSchema,
+  BanUserSchema,
 } from "@/types/user";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
@@ -127,7 +128,11 @@ export const updateUserAction = async (
       };
     }
 
-    const bodyPayload : {name: string,phone : string,image? : string | undefined} = {
+    const bodyPayload: {
+      name: string;
+      phone: string;
+      image?: string | undefined;
+    } = {
       name: payload.first_name + " " + payload.last_name,
       phone: payload.phone as string,
     };
@@ -163,4 +168,71 @@ export const updateUserAction = async (
       success: false,
     };
   }
+};
+
+export const banUserAction = async (
+  state: ActionState,
+  body: { payload: { banReason: string; confirm?: boolean }; userId: string }
+) => {
+  try {
+    const payload = body.payload;
+
+    const validation = BanUserSchema.safeParse(payload);
+
+    if (!validation.success) {
+      return {
+        message: validation.error.issues[0].message,
+        success: false,
+      };
+    }
+
+    const res = await auth.api.banUser({
+      body: {
+        userId: body.userId,
+        banReason: payload.banReason as string,
+      },
+      headers: await headers(),
+      asResponse: true,
+    });
+    const data = await res.json();
+
+    if (!data.user) {
+      throw new Error(data.message || "Failed to ban the user");
+    }
+
+    revalidatePath("/dashboard/users");
+    return {
+      message: "Succesfully ban the user",
+      success: true,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
+      success: false,
+    };
+  }
+};
+
+export const unbanUserAction = async (userId: string) => {
+  const response = await auth.api.unbanUser({
+    body: {
+      userId,
+    },
+    headers: await headers(),
+    asResponse: true,
+  });
+
+  if (response.status != 200) {
+    const errorData = await response.json();
+    console.error("Error response:", {
+      status: response.status,
+      statusText: response.statusText,
+      data: errorData,
+    });
+    throw new Error(errorData.message || `HTTP ${response.status}`);
+  }
+  revalidatePath("/dashboard/users");
+
+  const data = await response.json();
+  return data;
 };

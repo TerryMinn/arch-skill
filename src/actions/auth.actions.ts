@@ -45,6 +45,8 @@ export const sendVerificationEmailAction = async (email: string) => {
     asResponse: true,
   });
 
+  console.log({ response });
+
   if (response.status != 200) {
     const errorData = await response.json();
     console.error("Error response:", {

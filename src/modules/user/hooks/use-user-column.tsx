@@ -1,6 +1,13 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Ban, Edit, MoreHorizontal, Send, Trash } from "lucide-react";
+import {
+  Ban,
+  CircleCheckBig,
+  Edit,
+  MoreHorizontal,
+  Send,
+  Trash,
+} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,14 +23,11 @@ import { UserI } from "@/types/user";
 import { Button } from "@/components/ui/button";
 import ColumnHeader from "@/components/shared/table/column-header.client";
 import { UserAvatar } from "../components/user-avatar.client";
+import { useUserActionsStore } from "./use-user-actions-store";
 
-type PropType = {
-  onVerificationSend: (data: UserI) => void;
-};
+export const useUserColumn: () => ColumnDef<UserI>[] = () => {
+  const { setToBan, setToSendVerification, setToUnban } = useUserActionsStore();
 
-export const useUserColumn: (props: PropType) => ColumnDef<UserI>[] = ({
-  onVerificationSend,
-}) => {
   return [
     {
       id: "select",
@@ -142,10 +146,23 @@ export const useUserColumn: (props: PropType) => ColumnDef<UserI>[] = ({
                     <Edit className="mr-2 h-4 w-4" />
                     <span>Edit</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-test-id={"ban"}>
-                    <Ban className="mr-2 h-4 w-4" />
-                    <span>Ban</span>
-                  </DropdownMenuItem>
+                  {info.row.original.banned ? (
+                    <DropdownMenuItem
+                      data-test-id={"un-ban"}
+                      onClick={() => setToUnban(info.row.original)}
+                    >
+                      <CircleCheckBig className="mr-2 h-4 w-4" />
+                      <span>Unban</span>
+                    </DropdownMenuItem>
+                  ) : (
+                    <DropdownMenuItem
+                      data-test-id={"ban"}
+                      onClick={() => setToBan(info.row.original)}
+                    >
+                      <Ban className="mr-2 h-4 w-4" />
+                      <span>Ban</span>
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem data-test-id={"delete"}>
                     <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-red-800" />
                     <span className="text-red-600">Delete</span>
@@ -161,7 +178,7 @@ export const useUserColumn: (props: PropType) => ColumnDef<UserI>[] = ({
                     <DropdownMenuGroup>
                       <DropdownMenuItem
                         data-test-id={"send-email-verification"}
-                        onClick={() => onVerificationSend(info.row.original)}
+                        onClick={() => setToSendVerification(info.row.original)}
                       >
                         <Send className="mr-2 h-4 w-4" />
                         <span>Send Email Verification</span>

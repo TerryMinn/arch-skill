@@ -1,27 +1,27 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { UserI } from "@/types/user";
 import useSendVerificationEmail from "../../hooks/use-send-verification-email";
+import { useUserActionsStore } from "../../hooks/use-user-actions-store";
 
-type UserVerifyModelProps = {
-  open: boolean;
-  onOpenChange: () => void;
-  user: UserI;
-};
+const UserVerifyModel = () => {
+  const { setToSendVerification, toSendVerification } = useUserActionsStore();
 
-const UserVerifyModel = ({
-  open,
-  user,
-  onOpenChange,
-}: UserVerifyModelProps) => {
-  const { send, isPending } = useSendVerificationEmail({ onOpenChange, user });
+  const onOpenChange = () => {
+    setToSendVerification(null);
+  };
+
+  const { send, isPending } = useSendVerificationEmail({
+    onOpenChange,
+    user: toSendVerification as UserI,
+  });
 
   return (
     <ConfirmDialog
       onConfirm={send}
-      open={open}
+      open={!!toSendVerification}
       onOpenChange={onOpenChange}
       isLoading={isPending}
-      description={`Are you sure you want to send verification email to ${user?.name}? This action cannot be undone.`}
+      description={`Are you sure you want to send verification email to ${toSendVerification?.name}? This action cannot be undone.`}
     />
   );
 };
