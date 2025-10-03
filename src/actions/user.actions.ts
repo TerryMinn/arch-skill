@@ -8,6 +8,7 @@ import {
   AccountUpdateSchema,
   AddNewUserSchema,
   BanUserSchema,
+  UserI,
 } from "@/types/user";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
@@ -86,23 +87,25 @@ export const createUserAction = async (
         role: "user",
         name: payload.first_name + " " + payload.last_name,
         data: {
-          image: `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`,
+          image: payload.image
+            ? `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`
+            : "https://github.com/shadcn.png",
           phone: payload.phone as string,
         },
       },
       asResponse: true,
     });
-    const data = await res.json();
 
-    if (!data.user) {
-      throw new Error(data.message);
+    if (res.status != 200) {
+      const errorData = await res.json();
+
+      throw new Error(errorData.message || `HTTP ${res.status}`);
     }
 
     revalidatePath("/dashboard/users");
     return {
-      message: ResponseStatus.OK,
+      message: "Succesfully create the user",
       success: true,
-      data,
     };
   } catch (e) {
     return {
@@ -149,18 +152,20 @@ export const updateUserAction = async (
       headers: await headers(),
       asResponse: true,
     });
-    const data = await res.json();
+    if (res.status != 200) {
+      const errorData = await res.json();
 
-    if (!data.id) {
-      throw new Error(data.message);
+      throw new Error(errorData.message || `HTTP ${res.status}`);
     }
+
+    const data = await res.json();
 
     revalidatePath("/dashboard/users");
     revalidatePath("/dashboard/setting/account");
     return {
-      message: ResponseStatus.OK,
+      message: "Successfully updated the user",
       success: true,
-      data,
+      data: data as UserI,
     };
   } catch (e) {
     return {
@@ -194,10 +199,11 @@ export const banUserAction = async (
       headers: await headers(),
       asResponse: true,
     });
-    const data = await res.json();
 
-    if (!data.user) {
-      throw new Error(data.message || "Failed to ban the user");
+    if (res.status != 200) {
+      const errorData = await res.json();
+
+      throw new Error(errorData.message || `HTTP ${res.status}`);
     }
 
     revalidatePath("/dashboard/users");
@@ -214,7 +220,7 @@ export const banUserAction = async (
 };
 
 export const unbanUserAction = async (userId: string) => {
-  const response = await auth.api.unbanUser({
+  const res = await auth.api.unbanUser({
     body: {
       userId,
     },
@@ -222,17 +228,19 @@ export const unbanUserAction = async (userId: string) => {
     asResponse: true,
   });
 
-  if (response.status != 200) {
-    const errorData = await response.json();
-    console.error("Error response:", {
-      status: response.status,
-      statusText: response.statusText,
+  if (res.status != 200) {
+    const errorData = await res.json();
+    console.error("Error res:", {
+      status: res.status,
+      statusText: res.statusText,
       data: errorData,
     });
-    throw new Error(errorData.message || `HTTP ${response.status}`);
+    throw new Error(errorData.message || `HTTP ${res.status}`);
   }
   revalidatePath("/dashboard/users");
 
-  const data = await response.json();
-  return data;
+  return {
+    message: "Successfully unban the user",
+    success: true,
+  };
 };

@@ -15,7 +15,6 @@ import { getUsersAction } from "@/actions/user.actions";
 import { useSearchParams } from "next/navigation";
 import { getQueryParam } from "@/lib/utils";
 import { PaginationQuery } from "@/types";
-import { UserI } from "@/types/user";
 
 const useUserQuery = () => {
   const queryParams = useSearchParams();

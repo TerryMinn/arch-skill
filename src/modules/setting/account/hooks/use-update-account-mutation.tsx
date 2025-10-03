@@ -19,7 +19,7 @@ const InitialValue = {
 };
 
 export const useUpdateAccountMutation = () => {
-  const { data: session,refetch } = authClient.useSession();
+  const { data: session, refetch } = authClient.useSession();
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
   const [state, formAction] = useActionState(updateUserAction, {
@@ -72,11 +72,11 @@ export const useUpdateAccountMutation = () => {
 
   useEffect(() => {
     if (state?.success) {
-      refetch()
+      refetch();
       formData.reset({
-        ...splitName(state.data.name),
-        phone: state.data.phone,
-        image: state.data.image || "",
+        ...splitName(state.data?.name || ""),
+        phone: state.data?.phone,
+        image: state.data?.image || "",
       });
     } else if (state.success === false) {
       formData.reset({

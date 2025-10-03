@@ -15,8 +15,6 @@ const UnbanUserModel = () => {
     user: toUnban as UserI,
   });
 
-  console.log({ open: !!toUnban });
-
   return (
     <ConfirmDialog
       onConfirm={unban}

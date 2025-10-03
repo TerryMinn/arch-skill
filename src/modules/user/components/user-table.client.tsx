@@ -1,7 +1,7 @@
 "use client";
 
 import TableTool from "@/components/shared/table/table-tool.client";
-import React, { useState } from "react";
+import React from "react";
 import useUserQuery from "../hooks/use-user-query";
 import {
   Table,
