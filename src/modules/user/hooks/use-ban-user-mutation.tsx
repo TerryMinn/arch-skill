@@ -8,7 +8,6 @@ import { useForm } from "react-hook-form";
 import { useSearchParams } from "next/navigation";
 import { getQueryParam } from "@/lib/utils";
 import { PaginationQuery } from "@/types";
-import { toast } from "sonner";
 
 type UserMutateType = {
   onOpenChange: () => void;
@@ -46,7 +45,10 @@ const useBanUserMutation = ({ onOpenChange, user }: UserMutateType) => {
 
   useEffect(() => {
     if (state.success) {
-      onOpenChange();
+      formData.reset({
+        banReason: "",
+        confirm: false,
+      });
     }
   }, [state]);
 
@@ -55,10 +57,10 @@ const useBanUserMutation = ({ onOpenChange, user }: UserMutateType) => {
     queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
       return {
         ...preData,
-        data: preData.data.map((curUser) => {
-          return curUser.id === user.id
-            ? { ...user, banned: true, banReason: data.banReason }
-            : curUser;
+        data: preData.data.map((ele) => {
+          return ele.id === user.id
+            ? { ...ele, banned: true, banReason: data.banReason }
+            : ele;
         }),
       };
     });
@@ -67,9 +69,10 @@ const useBanUserMutation = ({ onOpenChange, user }: UserMutateType) => {
       startTransition(() => {
         formAction({ payload: data, userId: user.id });
       });
+      onOpenChange();
     } catch (error) {
+      console.error("Error: ", error);
       queryClient.setQueryData(["user", query], previousData);
-      toast.error((error as Error).message || "Failed to ban the user");
     } finally {
       queryClient.invalidateQueries({ queryKey: ["user", query] });
     }

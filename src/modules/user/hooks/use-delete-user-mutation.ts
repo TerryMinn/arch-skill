@@ -1,13 +1,13 @@
 "use client";
 
 import { deleteUserAction } from "@/actions/user.actions";
+import useToast from "@/hooks/use-toast";
 import { getQueryParam } from "@/lib/utils";
 import { PaginationQuery } from "@/types";
 import { ResponseUser, UserI } from "@/types/user";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
+import { startTransition, useActionState } from "react";
 
 type PropsType = {
   user: UserI;
@@ -15,36 +15,42 @@ type PropsType = {
 };
 
 const useDeleteUserMutation = ({ user, onOpenChange }: PropsType) => {
-  const [isPending, setIsPending] = useState(false);
   const queryClient = useQueryClient();
 
   const queryParams = useSearchParams();
   const query = getQueryParam(queryParams) as PaginationQuery;
 
-  const send = async () => {
-    setIsPending(true);
+  const [state, formAction] = useActionState(deleteUserAction, {
+    success: false,
+    message: "",
+  });
+
+  useToast({ state });
+
+  const handleDelete = async () => {
+    const previousData = queryClient.getQueryData(["user", {}]);
+
+    queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
+      return {
+        ...preData,
+        data: preData.data.filter((ele) => ele.id != user.id),
+      };
+    });
 
     try {
-      await deleteUserAction(user.id);
-      queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
-        return {
-          ...preData,
-          data: preData.data.filter((ele) => ele.id != user.id),
-        };
+      startTransition(() => {
+        formAction(user.id);
       });
-      toast.success("User deleted successfully");
+      onOpenChange();
     } catch (error) {
       console.log("Error:", error);
-      toast.error((error as Error).message || "Error while deleting the user");
+      queryClient.setQueryData(["user", query], previousData);
     } finally {
       queryClient.invalidateQueries({ queryKey: ["user", query] });
-
-      onOpenChange();
-      setIsPending(false);
     }
   };
 
-  return { send, isPending };
+  return { handleDelete };
 };
 
 export default useDeleteUserMutation;

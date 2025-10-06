@@ -1,9 +1,9 @@
 "use client";
 
 import { sendVerificationEmailAction } from "@/actions/auth.actions";
+import useToast from "@/hooks/use-toast";
 import { UserI } from "@/types/user";
-import { useState } from "react";
-import { toast } from "sonner";
+import { startTransition, useActionState, useEffect } from "react";
 
 type PropsType = {
   user: UserI;
@@ -11,25 +11,34 @@ type PropsType = {
 };
 
 const useSendVerificationEmail = ({ user, onOpenChange }: PropsType) => {
-  const [isPending, setIsPending] = useState(false);
+  const [state, formAction, isPending] = useActionState(
+    sendVerificationEmailAction,
+    {
+      message: "",
+      success: false,
+    }
+  );
 
-  const send = async () => {
-    setIsPending(true);
+  useToast({ state });
+
+  useEffect(() => {
+    if (state.success && !isPending) {
+      onOpenChange();
+    }
+  }, [state]);
+
+  const handleSend = async () => {
     try {
-      await sendVerificationEmailAction(user.email);
-      toast.success("Verification email sent successfully");
+      startTransition(() => {
+        formAction(user.email);
+      });
     } catch (error) {
       console.log("Error:", error);
-      toast.error(
-        (error as Error).message || "Error sending verification email"
-      );
     } finally {
-      onOpenChange();
-      setIsPending(false);
     }
   };
 
-  return { send, isPending };
+  return { handleSend, isPending };
 };
 
 export default useSendVerificationEmail;

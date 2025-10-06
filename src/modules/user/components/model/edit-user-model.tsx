@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { useUserActionsStore } from "../../hooks/use-user-actions-store";
 import useEditUserMutation from "../../hooks/use-edit-user-mutation";
 import { UserI } from "@/types/user";
-import { Loader2 } from "lucide-react";
 
 const EditUserModel = () => {
   const { setToEdit, toEdit } = useUserActionsStore();
@@ -84,7 +83,6 @@ const EditUserModel = () => {
               </div>
               <div className="flex justify-end mt-10">
                 <Button disabled={disable || isPending} type="submit">
-                  {isPending && <Loader2 className="animate-spin" />}
                   Edit User
                 </Button>
               </div>

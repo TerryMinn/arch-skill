@@ -219,53 +219,69 @@ export const banUserAction = async (
   }
 };
 
-export const unbanUserAction = async (userId: string) => {
-  const res = await auth.api.unbanUser({
-    body: {
-      userId,
-    },
-    headers: await headers(),
-    asResponse: true,
-  });
-
-  if (res.status != 200) {
-    const errorData = await res.json();
-    console.error("Error res:", {
-      status: res.status,
-      statusText: res.statusText,
-      data: errorData,
+export const unbanUserAction = async (state: ActionState, userId: string) => {
+  try {
+    const res = await auth.api.unbanUser({
+      body: {
+        userId,
+      },
+      headers: await headers(),
+      asResponse: true,
     });
-    throw new Error(errorData.message || `HTTP ${res.status}`);
-  }
-  revalidatePath("/dashboard/users");
 
-  return {
-    message: "Successfully unban the user",
-    success: true,
-  };
+    if (res.status != 200) {
+      const errorData = await res.json();
+      console.error("Error res:", {
+        status: res.status,
+        statusText: res.statusText,
+        data: errorData,
+      });
+      throw new Error(errorData.message || `HTTP ${res.status}`);
+    }
+    revalidatePath("/dashboard/users");
+
+    return {
+      message: "Successfully unban the user",
+      success: true,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
+      success: false,
+    };
+  }
 };
 
-export const deleteUserAction = async (userId: string) => {
-  const response = await auth.api.removeUser({
-    body: {
-      userId,
-    },
-    headers: await headers(),
-    asResponse: true,
-  });
-
-  if (response.status != 200) {
-    const errorData = await response.json();
-    console.error("Error response:", {
-      status: response.status,
-      statusText: response.statusText,
-      data: errorData,
+export const deleteUserAction = async (state: ActionState, userId: string) => {
+  try {
+    const response = await auth.api.removeUser({
+      body: {
+        userId,
+      },
+      headers: await headers(),
+      asResponse: true,
     });
-    throw new Error(errorData.message || `HTTP ${response.status}`);
+
+    if (response.status != 200) {
+      const errorData = await response.json();
+      console.error("Error response:", {
+        status: response.status,
+        statusText: response.statusText,
+        data: errorData,
+      });
+      throw new Error(errorData.message || `HTTP ${response.status}`);
+    }
+
+    revalidatePath("/dashboard/users");
+
+    return {
+      message: "Successfully deleted the user",
+      success: true,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
+      success: false,
+    };
   }
-
-  revalidatePath("/dashboard/users");
-
-  const data = await response.json();
-  return data;
 };

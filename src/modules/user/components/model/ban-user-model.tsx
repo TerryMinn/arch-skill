@@ -11,7 +11,6 @@ import InputController from "@/components/shared/form/Input-controller";
 import { Button } from "@/components/ui/button";
 import { UserI } from "@/types/user";
 import useBanUserMutation from "../../hooks/use-ban-user-mutation";
-import { Loader2 } from "lucide-react";
 import { useUserActionsStore } from "../../hooks/use-user-actions-store";
 
 const BanUserModel = () => {
@@ -21,7 +20,7 @@ const BanUserModel = () => {
     setToBan(null);
   };
 
-  const { formData, onSubmit, disable, isPending } = useBanUserMutation({
+  const { formData, onSubmit, disable } = useBanUserMutation({
     onOpenChange,
     user: toBan as UserI,
   });
@@ -58,8 +57,7 @@ const BanUserModel = () => {
                 />
               </div>
               <div className="flex justify-end mt-10">
-                <Button disabled={disable || isPending} type="submit">
-                  {isPending && <Loader2 className="animate-spin" />}
+                <Button disabled={disable} type="submit">
                   Confirm
                 </Button>
               </div>

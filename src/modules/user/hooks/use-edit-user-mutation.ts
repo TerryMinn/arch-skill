@@ -35,12 +35,10 @@ const useEditUserMutation = ({ onOpenChange, user }: UserMutateType) => {
   const query = getQueryParam(queryParams) as PaginationQuery;
 
   const [disable, setDisable] = useState(false);
-  const [state, formAction, isLoading] = useActionState(updateUserAction, {
+  const [state, formAction, isPending] = useActionState(updateUserAction, {
     success: false,
     message: "",
   });
-
-  const [isPending, setIsPending] = useState(false);
 
   useToast({ state });
 
@@ -74,19 +72,7 @@ const useEditUserMutation = ({ onOpenChange, user }: UserMutateType) => {
     }
   }, [user, formData]);
 
-  useEffect(() => {
-    if (!isLoading) {
-      if (state.success) {
-        setIsPending(false);
-        onOpenChange();
-      } else if (state.message && !state.success) {
-        setIsPending(false);
-      }
-    }
-  }, [state]);
-
   const onSubmit = async (data: UpdateUserType) => {
-    setIsPending(true);
     const previousData = queryClient.getQueryData(["user", {}]);
     const form = new FormData();
 
@@ -105,26 +91,25 @@ const useEditUserMutation = ({ onOpenChange, user }: UserMutateType) => {
       };
     });
 
-    for (const key in data) {
-      const value = data[key as keyof UpdateUserType];
-      if (value instanceof File) {
-        if (value !== undefined) {
-          const uploaded = await uploadFile(data.image as File);
-          form.append(key, uploaded.name);
-        }
-      } else if (value !== undefined && key !== "confirm") {
-        if (key != "image") {
-          form.append(key, value.toString());
+    try {
+      for (const key in data) {
+        const value = data[key as keyof UpdateUserType];
+        if (value instanceof File) {
+          if (value !== undefined) {
+            const uploaded = await uploadFile(data.image as File);
+            form.append(key, uploaded.name);
+          }
+        } else if (value !== undefined && key !== "confirm") {
+          if (key != "image") {
+            form.append(key, value.toString());
+          }
         }
       }
-    }
-
-    try {
       startTransition(() => {
         formAction({ userId: user.id, formData: form });
       });
+      onOpenChange();
     } catch (error) {
-      setIsPending(false);
       queryClient.setQueryData(["user", query], previousData);
       console.log(error);
     } finally {

@@ -1,9 +1,13 @@
 "use client";
 
 import { unbanUserAction } from "@/actions/user.actions";
-import { UserI } from "@/types/user";
-import { useState } from "react";
-import { toast } from "sonner";
+import useToast from "@/hooks/use-toast";
+import { getQueryParam } from "@/lib/utils";
+import { PaginationQuery } from "@/types";
+import { ResponseUser, UserI } from "@/types/user";
+import { useQueryClient } from "@tanstack/react-query";
+import { useSearchParams } from "next/navigation";
+import { startTransition, useActionState } from "react";
 
 type PropsType = {
   user: UserI;
@@ -11,24 +15,50 @@ type PropsType = {
 };
 
 const useUnbanUserMutation = ({ user, onOpenChange }: PropsType) => {
-  const [isPending, setIsPending] = useState(false);
+  const queryClient = useQueryClient();
 
-  const unban = async () => {
-    setIsPending(true);
+  const queryParams = useSearchParams();
+  const query = getQueryParam(queryParams) as PaginationQuery;
+
+  const [state, formAction] = useActionState(unbanUserAction, {
+    success: false,
+    message: "",
+  });
+
+  useToast({ state });
+
+  const handleUnban = async () => {
+    const previousData = queryClient.getQueryData(["user", {}]);
+
+    queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
+      return {
+        ...preData,
+        data: preData.data.map((ele) =>
+          ele.id == user.id
+            ? {
+                ...ele,
+                banned: false,
+                banReason: "",
+              }
+            : ele
+        ),
+      };
+    });
+
     try {
-      await unbanUserAction(user.id);
-
-      toast.success("Successfully unban the user");
-    } catch (error) {
-      toast.error((error as Error).message || "Error while unbanning the user");
-    } finally {
+      startTransition(() => {
+        formAction(user.id);
+      });
       onOpenChange();
-
-      setIsPending(false);
+    } catch (error) {
+      console.log("Error:", error);
+      queryClient.setQueryData(["user", query], previousData);
+    } finally {
+      queryClient.invalidateQueries({ queryKey: ["user", query] });
     }
   };
 
-  return { unban, isPending };
+  return { handleUnban };
 };
 
 export default useUnbanUserMutation;
