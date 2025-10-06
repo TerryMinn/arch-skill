@@ -1,6 +1,5 @@
 "use client";
 
-import { sendVerificationEmailAction } from "@/actions/auth.actions";
 import { deleteUserAction } from "@/actions/user.actions";
 import { getQueryParam } from "@/lib/utils";
 import { PaginationQuery } from "@/types";
