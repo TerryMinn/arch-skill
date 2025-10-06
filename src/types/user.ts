@@ -90,6 +90,15 @@ export const AccountUpdateSchema = z.object({
     .optional(),
 });
 
+export const UpdateUserSchema = AccountUpdateSchema.extend({
+  confirm: z
+    .boolean()
+    .refine((value) => value, {
+      message: "Please confirm all the information are correct",
+    })
+    .optional(),
+});
+
 export const BanUserSchema = z.object({
   banReason: z
     .string()
@@ -106,6 +115,7 @@ export const BanUserSchema = z.object({
 export type AdminSignInType = z.infer<typeof AdminSignInSchema>;
 export type AddNewUserType = z.infer<typeof AddNewUserSchema>;
 export type AccountUpdateType = z.infer<typeof AccountUpdateSchema>;
+export type UpdateUserType = z.infer<typeof UpdateUserSchema>;
 export type BanUserType = z.infer<typeof BanUserSchema>;
 export interface UserI {
   id: string;

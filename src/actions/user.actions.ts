@@ -244,3 +244,28 @@ export const unbanUserAction = async (userId: string) => {
     success: true,
   };
 };
+
+export const deleteUserAction = async (userId: string) => {
+  const response = await auth.api.removeUser({
+    body: {
+      userId,
+    },
+    headers: await headers(),
+    asResponse: true,
+  });
+
+  if (response.status != 200) {
+    const errorData = await response.json();
+    console.error("Error response:", {
+      status: response.status,
+      statusText: response.statusText,
+      data: errorData,
+    });
+    throw new Error(errorData.message || `HTTP ${response.status}`);
+  }
+
+  revalidatePath("/dashboard/users");
+
+  const data = await response.json();
+  return data;
+};

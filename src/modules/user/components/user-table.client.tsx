@@ -17,6 +17,8 @@ import UserTableLoader from "./user-table-loader.client";
 import UserVerifyModel from "./model/user-verify-model";
 import BanUserModel from "./model/ban-user-model";
 import UnbanUserModel from "./model/unban-user-model";
+import DeleteUserModel from "./model/delete-user-model";
+import EditUserModel from "./model/edit-user-model";
 
 const UserTable = () => {
   const { table, isLoading } = useUserQuery();
@@ -30,6 +32,8 @@ const UserTable = () => {
       <UnbanUserModel />
       <UserVerifyModel />
       <BanUserModel />
+      <DeleteUserModel />
+      <EditUserModel />
       <TableTool table={table} />
       <div className="rounded-lg border overflow-hidden">
         <Table>

@@ -7,15 +7,21 @@ type UserActionStoreType = {
   toSendVerification: UserI | null;
   toBan: UserI | null;
   toUnban: UserI | null;
+  toDelete: UserI | null;
+  toEdit: UserI | null;
   setToSendVerification: (user: UserI | null) => void;
   setToBan: (user: UserI | null) => void;
   setToUnban: (user: UserI | null) => void;
+  setToDelete: (user: UserI | null) => void;
+  setToEdit: (user: UserI | null) => void;
 };
 
 export const useUserActionsStore = create<UserActionStoreType>((set) => ({
   toBan: null,
   toSendVerification: null,
   toUnban: null,
+  toDelete: null,
+  toEdit: null,
   setToBan(user) {
     set({ toBan: user });
   },
@@ -24,5 +30,11 @@ export const useUserActionsStore = create<UserActionStoreType>((set) => ({
   },
   setToSendVerification(user) {
     set({ toSendVerification: user });
+  },
+  setToDelete(user) {
+    set({ toDelete: user });
+  },
+  setToEdit(user) {
+    set({ toEdit: user });
   },
 }));

@@ -26,7 +26,13 @@ import { UserAvatar } from "../components/user-avatar.client";
 import { useUserActionsStore } from "./use-user-actions-store";
 
 export const useUserColumn: () => ColumnDef<UserI>[] = () => {
-  const { setToBan, setToSendVerification, setToUnban } = useUserActionsStore();
+  const {
+    setToBan,
+    setToSendVerification,
+    setToUnban,
+    setToDelete,
+    setToEdit,
+  } = useUserActionsStore();
 
   return [
     {
@@ -142,7 +148,10 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                 <DropdownMenuLabel>Actions</DropdownMenuLabel>
 
                 <DropdownMenuGroup>
-                  <DropdownMenuItem data-test-id={"update"}>
+                  <DropdownMenuItem
+                    data-test-id={"update"}
+                    onClick={() => setToEdit(info.row.original)}
+                  >
                     <Edit className="mr-2 h-4 w-4" />
                     <span>Edit</span>
                   </DropdownMenuItem>
@@ -163,7 +172,10 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                       <span>Ban</span>
                     </DropdownMenuItem>
                   )}
-                  <DropdownMenuItem data-test-id={"delete"}>
+                  <DropdownMenuItem
+                    data-test-id={"delete"}
+                    onClick={() => setToDelete(info.row.original)}
+                  >
                     <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-red-800" />
                     <span className="text-red-600">Delete</span>
                   </DropdownMenuItem>
