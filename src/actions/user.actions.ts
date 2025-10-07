@@ -31,7 +31,7 @@ export const getUsersAction = async ({
     },
   });
 
-  const [categories, total] = await Promise.all([
+  const [user, total] = await Promise.all([
     db.user.findMany({
       where: {
         AND: filters,
@@ -51,7 +51,7 @@ export const getUsersAction = async ({
   ]);
 
   const result = {
-    data: categories,
+    data: user,
     pagination: {
       currentPage: page,
       limit,

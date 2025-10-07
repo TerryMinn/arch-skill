@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client-js"
   output   = "../src/generated/prisma"
@@ -20,6 +19,7 @@ model User {
   phone         String    @unique
   accounts      Account[]
   sessions      Session[]
+  agents        Agent[]
 
   role       String?
   banned     Boolean?  @default(false)
@@ -73,4 +73,77 @@ model Verification {
   updatedAt  DateTime?
 
   @@map("verification")
+}
+
+model Agent {
+  id                 String               @id
+  name               String
+  userId             String
+  user               User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agentPhoneNumber   String
+  license            String
+  idNumber           String
+  companyName        String
+  experienceYears    Int
+  agentProfileUrl    String
+  facebookUrl        String
+  bio                String
+  createdAt          DateTime
+  updatedAt          DateTime
+  AgentRegions       AgentRegions[]
+  AgentPropertyTypes AgentPropertyTypes[]
+
+  @@map("agents")
+}
+
+model PropertyType {
+  id                 String               @id
+  name               String
+  slug               String
+  createdAt          DateTime
+  updatedAt          DateTime
+  AgentPropertyTypes AgentPropertyTypes[]
+
+  @@map("property_types")
+}
+
+model Region {
+  id           String         @id
+  name         String
+  slug         String
+  createdAt    DateTime
+  updatedAt    DateTime
+  parentId     String?
+  parent       Region?        @relation("RegionHierarchy", fields: [parentId], references: [id])
+  children     Region[]       @relation("RegionHierarchy")
+  AgentRegions AgentRegions[]
+
+  @@map("regions")
+}
+
+model AgentRegions {
+  id       String @id
+  agentId  String
+  regionId String
+  agent    Agent  @relation(fields: [agentId], references: [id])
+  region   Region @relation(fields: [regionId], references: [id])
+
+  createdAt DateTime
+  updatedAt DateTime
+
+  @@map("agent_regions")
+}
+
+model AgentPropertyTypes {
+  id             String @id
+  agentId        String
+  propertyTypeId String
+
+  agent        Agent        @relation(fields: [agentId], references: [id])
+  propertyType PropertyType @relation(fields: [propertyTypeId], references: [id])
+
+  createdAt DateTime
+  updatedAt DateTime
+
+  @@map("agent_property_types")
 }
