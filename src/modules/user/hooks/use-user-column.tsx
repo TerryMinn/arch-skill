@@ -88,7 +88,11 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
       accessorKey: "emailVerified",
       cell: (info) => (
         <div className="w-96  line-clamp-1 text-wrap">
-          {info.getValue() ? (
+          {info.row.original.banned ? (
+            <div className="bg-red-300/20 text-[12px] font-semibold px-2 py-1 text-red-600 w-fit rounded-full">
+              Banned
+            </div>
+          ) : info.getValue() ? (
             <div className="bg-green-300/20 text-[12px] font-semibold px-2 py-1 text-green-600 w-fit rounded-full">
               Verified
             </div>
