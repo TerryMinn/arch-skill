@@ -30,22 +30,22 @@ const useUnbanUserMutation = ({ user, onOpenChange }: PropsType) => {
   const handleUnban = async () => {
     const previousData = queryClient.getQueryData(["user", {}]);
 
-    queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
-      return {
-        ...preData,
-        data: preData.data.map((ele) =>
-          ele.id == user.id
-            ? {
-                ...ele,
-                banned: false,
-                banReason: "",
-              }
-            : ele
-        ),
-      };
-    });
-
     try {
+      queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
+        return {
+          ...preData,
+          data: preData.data.map((ele) =>
+            ele.id == user.id
+              ? {
+                  ...ele,
+                  banned: false,
+                  banReason: "",
+                }
+              : ele
+          ),
+        };
+      });
+
       startTransition(() => {
         formAction(user.id);
       });

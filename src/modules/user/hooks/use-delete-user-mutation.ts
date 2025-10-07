@@ -30,14 +30,14 @@ const useDeleteUserMutation = ({ user, onOpenChange }: PropsType) => {
   const handleDelete = async () => {
     const previousData = queryClient.getQueryData(["user", {}]);
 
-    queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
-      return {
-        ...preData,
-        data: preData.data.filter((ele) => ele.id != user.id),
-      };
-    });
-
     try {
+      queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
+        return {
+          ...preData,
+          data: preData.data.filter((ele) => ele.id != user.id),
+        };
+      });
+
       startTransition(() => {
         formAction(user.id);
       });

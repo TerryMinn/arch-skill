@@ -171,6 +171,7 @@ export const updateUserAction = async (
     return {
       message: (e as Error).message,
       success: false,
+      data: null,
     };
   }
 };
