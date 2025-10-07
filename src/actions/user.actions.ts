@@ -7,6 +7,8 @@ import { ActionState, PaginationQuery } from "@/types";
 import {
   AccountUpdateSchema,
   AddNewUserSchema,
+  BanUserSchema,
+  UserI,
 } from "@/types/user";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
@@ -85,23 +87,25 @@ export const createUserAction = async (
         role: "user",
         name: payload.first_name + " " + payload.last_name,
         data: {
-          image: `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`,
+          image: payload.image
+            ? `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`
+            : "https://github.com/shadcn.png",
           phone: payload.phone as string,
         },
       },
       asResponse: true,
     });
-    const data = await res.json();
 
-    if (!data.user) {
-      throw new Error(data.message);
+    if (res.status != 200) {
+      const errorData = await res.json();
+
+      throw new Error(errorData.message || `HTTP ${res.status}`);
     }
 
     revalidatePath("/dashboard/users");
     return {
-      message: ResponseStatus.OK,
+      message: "Succesfully create the user",
       success: true,
-      data,
     };
   } catch (e) {
     return {
@@ -127,7 +131,11 @@ export const updateUserAction = async (
       };
     }
 
-    const bodyPayload : {name: string,phone : string,image? : string | undefined} = {
+    const bodyPayload: {
+      name: string;
+      phone: string;
+      image?: string | undefined;
+    } = {
       name: payload.first_name + " " + payload.last_name,
       phone: payload.phone as string,
     };
@@ -144,18 +152,131 @@ export const updateUserAction = async (
       headers: await headers(),
       asResponse: true,
     });
-    const data = await res.json();
+    if (res.status != 200) {
+      const errorData = await res.json();
 
-    if (!data.id) {
-      throw new Error(data.message);
+      throw new Error(errorData.message || `HTTP ${res.status}`);
     }
+
+    const data = await res.json();
 
     revalidatePath("/dashboard/users");
     revalidatePath("/dashboard/setting/account");
     return {
-      message: ResponseStatus.OK,
+      message: "Successfully updated the user",
       success: true,
-      data,
+      data: data as UserI,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
+      success: false,
+    };
+  }
+};
+
+export const banUserAction = async (
+  state: ActionState,
+  body: { payload: { banReason: string; confirm?: boolean }; userId: string }
+) => {
+  try {
+    const payload = body.payload;
+
+    const validation = BanUserSchema.safeParse(payload);
+
+    if (!validation.success) {
+      return {
+        message: validation.error.issues[0].message,
+        success: false,
+      };
+    }
+
+    const res = await auth.api.banUser({
+      body: {
+        userId: body.userId,
+        banReason: payload.banReason as string,
+      },
+      headers: await headers(),
+      asResponse: true,
+    });
+
+    if (res.status != 200) {
+      const errorData = await res.json();
+
+      throw new Error(errorData.message || `HTTP ${res.status}`);
+    }
+
+    revalidatePath("/dashboard/users");
+    return {
+      message: "Succesfully ban the user",
+      success: true,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
+      success: false,
+    };
+  }
+};
+
+export const unbanUserAction = async (state: ActionState, userId: string) => {
+  try {
+    const res = await auth.api.unbanUser({
+      body: {
+        userId,
+      },
+      headers: await headers(),
+      asResponse: true,
+    });
+
+    if (res.status != 200) {
+      const errorData = await res.json();
+      console.error("Error res:", {
+        status: res.status,
+        statusText: res.statusText,
+        data: errorData,
+      });
+      throw new Error(errorData.message || `HTTP ${res.status}`);
+    }
+    revalidatePath("/dashboard/users");
+
+    return {
+      message: "Successfully unban the user",
+      success: true,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
+      success: false,
+    };
+  }
+};
+
+export const deleteUserAction = async (state: ActionState, userId: string) => {
+  try {
+    const response = await auth.api.removeUser({
+      body: {
+        userId,
+      },
+      headers: await headers(),
+      asResponse: true,
+    });
+
+    if (response.status != 200) {
+      const errorData = await response.json();
+      console.error("Error response:", {
+        status: response.status,
+        statusText: response.statusText,
+        data: errorData,
+      });
+      throw new Error(errorData.message || `HTTP ${response.status}`);
+    }
+
+    revalidatePath("/dashboard/users");
+
+    return {
+      message: "Successfully deleted the user",
+      success: true,
     };
   } catch (e) {
     return {

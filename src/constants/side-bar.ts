@@ -1,6 +1,5 @@
 import { NavGroupType } from "@/types";
 import {
-  CameraIcon,
   CircleDotIcon,
   HelpCircleIcon,
   HomeIcon,
@@ -55,11 +54,7 @@ export const NavItems: NavGroupType[] = [
           },
         ],
       },
-      {
-        title: "Media",
-        icon: CameraIcon,
-        url: "/dashboard/media",
-      },
+      
     ],
   },
   {

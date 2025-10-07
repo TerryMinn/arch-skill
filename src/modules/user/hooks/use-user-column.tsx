@@ -1,10 +1,20 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Edit, MoreHorizontal, Trash } from "lucide-react";
+import {
+  Ban,
+  CircleCheckBig,
+  Edit,
+  MoreHorizontal,
+  Send,
+  Trash,
+} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 // import { useCategoryStore } from "@/modules/category/store/useCategoryStore";
@@ -13,13 +23,16 @@ import { UserI } from "@/types/user";
 import { Button } from "@/components/ui/button";
 import ColumnHeader from "@/components/shared/table/column-header.client";
 import { UserAvatar } from "../components/user-avatar.client";
+import { useUserActionsStore } from "./use-user-actions-store";
 
 export const useUserColumn: () => ColumnDef<UserI>[] = () => {
-  // const { onEdit, onDelete } = useCategoryStore((state) => ({
-  //   onEdit: state.onEdit,
-  //   onClose: state.onClose,
-  //   onDelete: state.onDelete,
-  // }));
+  const {
+    setToBan,
+    setToSendVerification,
+    setToUnban,
+    setToDelete,
+    setToEdit,
+  } = useUserActionsStore();
 
   return [
     {
@@ -75,7 +88,11 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
       accessorKey: "emailVerified",
       cell: (info) => (
         <div className="w-96  line-clamp-1 text-wrap">
-          {info.getValue() ? (
+          {info.row.original.banned ? (
+            <div className="bg-red-300/20 text-[12px] font-semibold px-2 py-1 text-red-600 w-fit rounded-full">
+              Banned
+            </div>
+          ) : info.getValue() ? (
             <div className="bg-green-300/20 text-[12px] font-semibold px-2 py-1 text-green-600 w-fit rounded-full">
               Verified
             </div>
@@ -117,14 +134,14 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
     },
     {
       accessorKey: "id",
-      cell: () => {
+      cell: (info) => {
         return (
           <div className="flex justify-end">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  data-test-id={"option"}
+                  data-test-id={"option "}
                   className="h-8 w-8 p-0"
                 >
                   <span className="sr-only">Open menu</span>
@@ -132,21 +149,59 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem
-                  data-test-id={"update"}
-                  // onClick={handleCategoryEdit.bind(null, row)}
-                >
-                  <Edit className="mr-2 h-4 w-4" />
-                  <span>Edit</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  // onClick={handleDeleteCategory}
-                  data-test-id={"delete"}
-                  className="text-red-600 group"
-                >
-                  <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-black" />
-                  <span>Delete</span>
-                </DropdownMenuItem>
+                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+
+                <DropdownMenuGroup>
+                  <DropdownMenuItem
+                    data-test-id={"update"}
+                    onClick={() => setToEdit(info.row.original)}
+                  >
+                    <Edit className="mr-2 h-4 w-4" />
+                    <span>Edit</span>
+                  </DropdownMenuItem>
+                  {info.row.original.banned ? (
+                    <DropdownMenuItem
+                      data-test-id={"un-ban"}
+                      onClick={() => setToUnban(info.row.original)}
+                    >
+                      <CircleCheckBig className="mr-2 h-4 w-4" />
+                      <span>Unban</span>
+                    </DropdownMenuItem>
+                  ) : (
+                    <DropdownMenuItem
+                      data-test-id={"ban"}
+                      onClick={() => setToBan(info.row.original)}
+                    >
+                      <Ban className="mr-2 h-4 w-4" />
+                      <span>Ban</span>
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem
+                    data-test-id={"delete"}
+                    onClick={() => setToDelete(info.row.original)}
+                  >
+                    <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-red-800" />
+                    <span className="text-red-600">Delete</span>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+
+                {!info.row.original.emailVerified && (
+                  <>
+                    <DropdownMenuSeparator />
+
+                    <DropdownMenuLabel>Verifications</DropdownMenuLabel>
+
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem
+                        data-test-id={"send-email-verification"}
+                        onClick={() => setToSendVerification(info.row.original)}
+                      >
+                        <Send className="mr-2 h-4 w-4" />
+                        <span>Send Email Verification</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

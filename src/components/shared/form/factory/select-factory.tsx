@@ -1,7 +1,21 @@
-import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { ChevronDownIcon } from "lucide-react";
+import {
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Control, FieldValues } from "react-hook-form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 export type SelectFactoryProps<T extends FieldValues = FieldValues> = {
   label?: string;
@@ -9,9 +23,14 @@ export type SelectFactoryProps<T extends FieldValues = FieldValues> = {
   control: Control<T>;
   name: keyof T;
   des?: string;
-  options : string[]
+  options: Record<string, string>[];
+  labelClassName?: string;
 };
 
+type ItemI = {
+  label: string | Record<string, string>;
+  value: string | Record<string, string>;
+};
 
 const SelectFactory = ({
   control,
@@ -20,39 +39,81 @@ const SelectFactory = ({
   des,
   placeholder,
   options,
- 
-}:  SelectFactoryProps) => {
-  return  <FormField
-          control={control}
-          name={name}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{label}</FormLabel>
-              <div className='relative w-max'>
-                <FormControl>
-                  <Select
-                    {...field}
-                  >
-                    <SelectTrigger className="w-[180px] capitalize">
-                      <SelectValue placeholder={placeholder} />
-                    </SelectTrigger>
-                 <SelectContent>
-                     {options.map((item) => (
-                      <SelectItem className="capitalize" key={item} value={item}>
-                        {item}
-                      </SelectItem>
-                    ))}
-                 </SelectContent>
-                  </Select>
-                </FormControl>
-                <ChevronDownIcon className='absolute end-3 top-2.5 h-4 w-4 opacity-50' />
-              </div>
-                         {des && <FormDescription>{des}</FormDescription>}
+  labelClassName,
+}: SelectFactoryProps) => {
+  const [items, setItems] = useState<ItemI[]>([]);
 
-              <FormMessage />
-            </FormItem>
-          )}
-        />;
-}
+  useEffect(() => {
+    const type = typeof options![0];
 
-export default SelectFactory;   
+    let computeOption: ItemI[] = [];
+
+    switch (type) {
+      case "string":
+        computeOption = options!.map((option) => ({
+          label: option as Record<string, string>,
+          value: option as Record<string, string>,
+        }));
+        break;
+      case "object": {
+        const key = Object.keys(options![0]);
+        if (key.includes("_id")) {
+          computeOption = options!.map(
+            (option): ItemI => ({
+              label: option.name,
+              value: option._id,
+            })
+          );
+        } else {
+          computeOption = options!.map(
+            (option): ItemI => ({
+              label: option.label,
+              value: option.value,
+            })
+          );
+        }
+
+        break;
+      }
+      default:
+        computeOption = [];
+        break;
+    }
+    setItems(computeOption);
+  }, [options]);
+  return (
+    <FormField
+      control={control}
+      name={name}
+      render={({ field, fieldState: { error } }) => (
+        <FormItem>
+          <FormLabel className={labelClassName}>{label}</FormLabel>
+          <FormControl>
+            <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <SelectTrigger
+                className={cn(
+                  "w-full py-6",
+                  error &&
+                    "shake border-destructive focus-visible:ring-destructive"
+                )}
+              >
+                <SelectValue placeholder={placeholder} />
+              </SelectTrigger>
+              <SelectContent>
+                {items?.map((option, index) => (
+                  <SelectItem key={index} value={option.value as string}>
+                    {option.label as string}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FormControl>
+          {des && <FormDescription>{des}</FormDescription>}
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+};
+
+export default SelectFactory;

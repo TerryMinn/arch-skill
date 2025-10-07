@@ -1,6 +1,7 @@
 "use server";
 import "server-only";
 import { auth } from "@/lib/auth";
+import { ActionState } from "@/types";
 
 export const loginAction = async (
   state: unknown,
@@ -31,6 +32,41 @@ export const loginAction = async (
       error: (error as Error).message,
       message: (error as Error).message,
       statusCode: 401,
+      success: false,
+    };
+  }
+};
+
+export const sendVerificationEmailAction = async (
+  state: ActionState,
+  email: string
+) => {
+  try {
+    const response = await auth.api.sendVerificationEmail({
+      body: {
+        email,
+        callbackURL: process.env.EMAIL_VERIFY_REDIRECT_URL as string,
+      },
+      asResponse: true,
+    });
+
+    if (response.status != 200) {
+      const errorData = await response.json();
+      console.error("Error response:", {
+        status: response.status,
+        statusText: response.statusText,
+        data: errorData,
+      });
+      throw new Error(errorData.message || `HTTP ${response.status}`);
+    }
+
+    return {
+      message: "Successfully sent the verification email",
+      success: true,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message,
       success: false,
     };
   }

@@ -7,7 +7,7 @@ import { startTransition, useActionState, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useSearchParams } from "next/navigation";
 import { getQueryParam } from "@/lib/utils";
-import { PaginationQuery } from "@/types";
+import { ActionState, PaginationQuery } from "@/types";
 import { uploadFile } from "@/lib/storage";
 
 const initalValue: AddNewUserType = {
@@ -18,12 +18,47 @@ const initalValue: AddNewUserType = {
   image: undefined,
   phone: "",
   confirmPassword: "",
-
 };
 
 type UserMutateType = {
   isOpen: boolean;
   onOpenChange: () => void;
+};
+
+const createUserWithImage = async (
+  prevState: ActionState,
+  formData: FormData
+): Promise<{ success: boolean; message: string }> => {
+  try {
+    const imageFile = formData.get("image") as File;
+
+    let imageUrl = "";
+
+    if (imageFile && imageFile instanceof File && imageFile.size > 0) {
+      const uploaded = await uploadFile(imageFile);
+      imageUrl = uploaded.name;
+    }
+
+    const userFormData = new FormData();
+
+    for (const [key, value] of formData.entries()) {
+      if (key !== "image") {
+        userFormData.append(key, value);
+      }
+    }
+
+    if (imageUrl) {
+      userFormData.append("image", imageUrl);
+    }
+
+    return await createUserAction(prevState, userFormData);
+  } catch (error) {
+    console.error("Error in createWithImage:", error);
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Failed to create user",
+    };
+  }
 };
 
 const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
@@ -33,7 +68,7 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
   const query = getQueryParam(queryParams) as PaginationQuery;
 
   const [disable, setDisable] = useState(false);
-  const [state, formAction,isPending] = useActionState(createUserAction, {
+  const [state, formAction, isPending] = useActionState(createUserWithImage, {
     success: false,
     message: "",
   });
@@ -62,6 +97,12 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
     }
   }, [isOpen, formData]);
 
+  useEffect(() => {
+    if (!isPending && state.message) {
+      queryClient.invalidateQueries({ queryKey: ["user", query] });
+    }
+  }, [state]);
+
   const onAction = async (data: AddNewUserType) => {
     const previousData = queryClient.getQueryData(["user", {}]);
     const form = new FormData();
@@ -83,16 +124,15 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
 
     for (const key in data) {
       const value = data[key as keyof AddNewUserType];
-      if (value instanceof File) {
-        if (value !== undefined) {
-          const uploaded = await uploadFile(data.image as File);
-          form.append(key, uploaded.name);
+
+      if (value !== undefined && key !== "confirm") {
+        if (key === "image" && value instanceof File) {
+          form.append(key, value);
+        } else if (key !== "image") {
+          form.append(key, value.toString());
         }
-      } else if (value !== undefined && key !== "confirm") {
-        form.append(key, value.toString());
       }
     }
-
 
     try {
       startTransition(() => {
@@ -102,12 +142,10 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
     } catch (error) {
       queryClient.setQueryData(["user", query], previousData);
       console.log(error);
-    } finally {
-      queryClient.invalidateQueries({ queryKey: ["user", query] });
     }
   };
 
-  return { formData, onAction, disable,isPending };
+  return { formData, onAction, disable, isPending };
 };
 
 export default useUserMutate;
