@@ -17,6 +17,8 @@ import { useAgentStore } from "./use-agent-store";
 import { AgentAvatar } from "../components/agent-avatar.client";
 import { UrlsType } from "@/types";
 import { findSpecificProviderUrl } from "@/lib/utils";
+import { UserI } from "@/types/user";
+import { UserAvatar } from "@/modules/user/components/user-avatar.client";
 
 export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
   const { setToDelete, setToEdit } = useAgentStore();
@@ -115,6 +117,29 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
         </div>
       ),
       header: ({ column }) => <ColumnHeader column={column} title="Bio" />,
+    },
+
+    {
+      accessorKey: "createdBy",
+      cell: (info) => {
+        const createdBy = info.getValue() as UserI;
+        return (
+          <div className="flex items-center gap-2 w-56 ">
+            <UserAvatar user={createdBy} />
+            <div>
+              <div className="flex items-center gap-2">
+                <p>{createdBy.name}</p>
+              </div>
+              <p className="text-[12px] text-muted-foreground">
+                {createdBy.email}
+              </p>
+            </div>
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title="Created By" />
+      ),
     },
 
     {

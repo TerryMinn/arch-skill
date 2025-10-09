@@ -37,7 +37,7 @@ export const getAgentsAction = async ({
       orderBy: {
         [sort_by as string]: sort_dir,
       },
-      //  include: { accounts: true, sessions: true },
+      include: { createdBy: true },
     }),
     db.agent.count({
       where: {
