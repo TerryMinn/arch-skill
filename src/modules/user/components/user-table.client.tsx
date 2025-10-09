@@ -19,6 +19,7 @@ import BanUserModel from "./model/ban-user-model";
 import UnbanUserModel from "./model/unban-user-model";
 import DeleteUserModel from "./model/delete-user-model";
 import EditUserModel from "./model/edit-user-model";
+import SetAgentModel from "./model/set-agent-model";
 
 const UserTable = () => {
   const { table, isLoading } = useUserQuery();
@@ -34,6 +35,7 @@ const UserTable = () => {
       <BanUserModel />
       <DeleteUserModel />
       <EditUserModel />
+      <SetAgentModel />
       <TableTool table={table} />
       <div className="rounded-lg border overflow-hidden">
         <Table>

@@ -2,6 +2,7 @@
 
 import { ResponseStatus } from "@/constants/status";
 import { auth } from "@/lib/auth";
+import { checkUserPermission } from "@/lib/check-permission";
 import db from "@/lib/db";
 import { ActionState, PaginationQuery } from "@/types";
 import {
@@ -69,6 +70,12 @@ export const createUserAction = async (
   formData: FormData
 ) => {
   try {
+    const hasPermission = await checkUserPermission({ user: ["create"] });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to create the user");
+    }
+
     const payload = Object.fromEntries(formData);
 
     const validation = AddNewUserSchema.safeParse(payload);

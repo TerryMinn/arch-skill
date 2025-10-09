@@ -10,14 +10,14 @@ const UserVerifyModel = () => {
     setToSendVerification(null);
   };
 
-  const { handleSend, isPending } = useSendVerificationEmail({
+  const { onSubmit, isPending } = useSendVerificationEmail({
     onOpenChange,
     user: toSendVerification as UserI,
   });
 
   return (
     <ConfirmDialog
-      onConfirm={handleSend}
+      onConfirm={onSubmit}
       open={!!toSendVerification}
       onOpenChange={onOpenChange}
       isLoading={isPending}

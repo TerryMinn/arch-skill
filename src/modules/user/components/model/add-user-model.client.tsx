@@ -17,7 +17,7 @@ type AddUserModelProps = {
 };
 
 const AddUserModel = ({ isOpen, onOpenChange }: AddUserModelProps) => {
-  const { formData, onAction, disable } = useUserMutate({
+  const { formData, onSubmit, disable } = useUserMutate({
     isOpen,
     onOpenChange,
   });
@@ -34,7 +34,7 @@ const AddUserModel = ({ isOpen, onOpenChange }: AddUserModelProps) => {
           <Form {...formData}>
             <form
               className="space-y-5"
-              onSubmit={formData.handleSubmit(onAction)}
+              onSubmit={formData.handleSubmit(onSubmit)}
             >
               <div className="flex justify-center items-center">
                 <InputController

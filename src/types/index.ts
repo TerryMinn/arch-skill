@@ -67,3 +67,5 @@ export type ActionFunction = (
   message: string;
   success: boolean;
 }>;
+
+export type UrlsType = { provider: string; url: string }[];

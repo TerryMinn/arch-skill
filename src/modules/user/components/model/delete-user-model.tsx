@@ -10,14 +10,14 @@ const DeleteUserModel = () => {
     setToDelete(null);
   };
 
-  const { handleDelete } = useDeleteUserMutation({
+  const { onSubmit } = useDeleteUserMutation({
     onOpenChange,
     user: toDelete as UserI,
   });
 
   return (
     <ConfirmDialog
-      onConfirm={handleDelete}
+      onConfirm={onSubmit}
       open={!!toDelete}
       onOpenChange={onOpenChange}
       description={`Are you sure you want to delete the user ${toDelete?.name}? This action cannot be undone.`}

@@ -27,7 +27,7 @@ const useUnbanUserMutation = ({ user, onOpenChange }: PropsType) => {
 
   useToast({ state });
 
-  const handleUnban = async () => {
+  const onSubmit = async () => {
     const previousData = queryClient.getQueryData(["user", {}]);
 
     try {
@@ -58,7 +58,7 @@ const useUnbanUserMutation = ({ user, onOpenChange }: PropsType) => {
     }
   };
 
-  return { handleUnban };
+  return { onSubmit };
 };
 
 export default useUnbanUserMutation;

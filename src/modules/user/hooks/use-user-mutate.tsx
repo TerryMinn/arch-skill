@@ -103,7 +103,7 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
     }
   }, [state]);
 
-  const onAction = async (data: AddNewUserType) => {
+  const onSubmit = async (data: AddNewUserType) => {
     const previousData = queryClient.getQueryData(["user", {}]);
 
     try {
@@ -146,7 +146,7 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
     }
   };
 
-  return { formData, onAction, disable, isPending };
+  return { formData, onSubmit, disable, isPending };
 };
 
 export default useUserMutate;

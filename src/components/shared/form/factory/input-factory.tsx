@@ -28,8 +28,8 @@ const InputFactory = ({
             <FormLabel className="col-span-2 text-end">{label}</FormLabel>
             <FormControl>
               <Input
+                type={type}
                 placeholder={placeholder}
-                {...field}
                 className="col-span-4"
                 autoComplete="off"
                 {...field}

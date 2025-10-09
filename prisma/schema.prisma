@@ -19,8 +19,10 @@ model User {
   phone         String    @unique
   accounts      Account[]
   sessions      Session[]
-  agents        Agent[]
+  agent         Agent?    @relation("AgentUserRelation")
+  createdAgents Agent[]   @relation("AgentCreaterRelation")
 
+  isAgent    Boolean   @default(false)
   role       String?
   banned     Boolean?  @default(false)
   banReason  String?
@@ -76,20 +78,24 @@ model Verification {
 }
 
 model Agent {
-  id                 String               @id
-  name               String
-  userId             String
-  user               User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id     String @id @default(uuid())
+  name   String
+  userId String @unique
+  user   User   @relation("AgentUserRelation", fields: [userId], references: [id], onDelete: Cascade)
+
+  createdById String
+  createdBy   User   @relation("AgentCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
+
   agentPhoneNumber   String
   license            String
   idNumber           String
   companyName        String
   experienceYears    Int
   agentProfileUrl    String
-  facebookUrl        String
+  urls        Json
   bio                String
-  createdAt          DateTime
-  updatedAt          DateTime
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
   AgentRegions       AgentRegions[]
   AgentPropertyTypes AgentPropertyTypes[]
 
@@ -97,22 +103,22 @@ model Agent {
 }
 
 model PropertyType {
-  id                 String               @id
+  id                 String               @id @default(uuid())
   name               String
   slug               String
-  createdAt          DateTime
-  updatedAt          DateTime
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
   AgentPropertyTypes AgentPropertyTypes[]
 
   @@map("property_types")
 }
 
 model Region {
-  id           String         @id
+  id           String         @id @default(uuid())
   name         String
   slug         String
-  createdAt    DateTime
-  updatedAt    DateTime
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
   parentId     String?
   parent       Region?        @relation("RegionHierarchy", fields: [parentId], references: [id])
   children     Region[]       @relation("RegionHierarchy")
@@ -122,28 +128,28 @@ model Region {
 }
 
 model AgentRegions {
-  id       String @id
+  id       String @id @default(uuid())
   agentId  String
   regionId String
   agent    Agent  @relation(fields: [agentId], references: [id])
   region   Region @relation(fields: [regionId], references: [id])
 
-  createdAt DateTime
-  updatedAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("agent_regions")
 }
 
 model AgentPropertyTypes {
-  id             String @id
+  id             String @id @default(uuid())
   agentId        String
   propertyTypeId String
 
   agent        Agent        @relation(fields: [agentId], references: [id])
   propertyType PropertyType @relation(fields: [propertyTypeId], references: [id])
 
-  createdAt DateTime
-  updatedAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("agent_property_types")
 }

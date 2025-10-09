@@ -27,7 +27,7 @@ const useDeleteUserMutation = ({ user, onOpenChange }: PropsType) => {
 
   useToast({ state });
 
-  const handleDelete = async () => {
+  const onSubmit = async () => {
     const previousData = queryClient.getQueryData(["user", {}]);
 
     try {
@@ -50,7 +50,7 @@ const useDeleteUserMutation = ({ user, onOpenChange }: PropsType) => {
     }
   };
 
-  return { handleDelete };
+  return { onSubmit };
 };
 
 export default useDeleteUserMutation;

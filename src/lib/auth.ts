@@ -6,6 +6,7 @@ import { admin } from "better-auth/plugins";
 import { PrismaClient } from "../generated/prisma";
 import { sendEmail } from "./email";
 import verifyEmailTemplate from "./mail-templates";
+import { userRole, adminRole, ac } from "./permissions";
 
 const prisma = new PrismaClient();
 
@@ -73,7 +74,12 @@ export const auth = betterAuth({
   plugins: [
     nextCookies(),
     admin({
+      ac,
       adminUserIds: [process.env?.NEXT_PUBLIC_SUPER_ADMIN_ID || ""],
+      roles: {
+        admin: adminRole,
+        user: userRole,
+      },
     }),
   ],
 });
