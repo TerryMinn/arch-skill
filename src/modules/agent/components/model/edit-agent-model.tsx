@@ -9,9 +9,9 @@ import {
 import { Form } from "@/components/ui/form";
 import InputController from "@/components/shared/form/Input-controller";
 import { Button } from "@/components/ui/button";
-import { useAgentStore } from "../../hooks/use-agent-store";
-import useEditAgentMutation from "../../hooks/use-edit-agent-mutation";
+import { useAgentStore } from "../../stores/use-agent-store";
 import { Agent } from "@/generated/prisma";
+import { useEditAgentMutation } from "../../hooks/use-agent-view-model";
 
 const EditAgentModel = () => {
   const { setToEdit, toEdit } = useAgentStore();

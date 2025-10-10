@@ -1,7 +1,7 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
-import { useAgentStore } from "../../hooks/use-agent-store";
+import { useAgentStore } from "../../stores/use-agent-store";
 import { Agent } from "@/generated/prisma";
-import useDeleteAgentMutation from "../../hooks/use-delete-agent-mutation";
+import { useDeleteAgentMutation } from "../../hooks/use-agent-view-model";
 
 const DeleteAgentModel = () => {
   const { setToDelete, toDelete } = useAgentStore();

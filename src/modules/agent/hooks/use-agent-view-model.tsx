@@ -1,0 +1,242 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  ColumnFiltersState,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  SortingState,
+  useReactTable,
+  VisibilityState,
+} from "@tanstack/react-table";
+import { startTransition, useActionState, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  findSpecificProviderUrl,
+  getQueryParam,
+  updateAgentWithImage,
+} from "@/lib/utils";
+import { PaginationQuery, UrlsType } from "@/types";
+import { useAgentColumn } from "./use-agent-column";
+import { deleteAgentAction, getAgentsAction } from "@/actions/agent.actions";
+import useToast from "@/hooks/use-toast";
+import {
+  CreateAgentSchema,
+  CreateAgentType,
+  ResponseAgent,
+} from "@/types/agent";
+import { Agent } from "@/generated/prisma";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+type PropsType = {
+  agent: Agent;
+  onOpenChange: () => void;
+  isOpen?: boolean;
+};
+
+export const useAgentQuery = () => {
+  const queryParams = useSearchParams();
+  const query = getQueryParam(queryParams) as PaginationQuery;
+
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
+    bio: false,
+    urls: false,
+  });
+  const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({});
+
+  const AgentColumn = useAgentColumn();
+
+  const { data: queryData, isLoading } = useQuery({
+    queryKey: ["agent", query],
+    queryFn: async () => {
+      const response = await getAgentsAction(query);
+      return response;
+    },
+  });
+
+  const table = useReactTable({
+    data: queryData?.data || [],
+    columns: AgentColumn,
+    getCoreRowModel: getCoreRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    getFilteredRowModel: getFilteredRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
+    onRowSelectionChange: setRowSelection,
+    manualPagination: true,
+    pageCount: queryData?.pagination?.totalPages || 1,
+    state: {
+      sorting,
+      columnFilters,
+      columnVisibility,
+      rowSelection,
+      pagination: {
+        pageIndex:
+          Number(query.page ?? (queryData?.pagination?.currentPage || 1)) - 1,
+        pageSize: Number(query.limit ?? (queryData?.pagination?.limit || 10)),
+      },
+    },
+  });
+
+  return { table, isLoading };
+};
+
+export const useDeleteAgentMutation = ({ agent, onOpenChange }: PropsType) => {
+  const queryClient = useQueryClient();
+
+  const queryParams = useSearchParams();
+  const query = getQueryParam(queryParams) as PaginationQuery;
+
+  const [state, formAction] = useActionState(deleteAgentAction, {
+    success: false,
+    message: "",
+  });
+
+  useToast({ state });
+
+  const onSubmit = async () => {
+    const previousData = queryClient.getQueryData(["agent", {}]);
+
+    try {
+      queryClient.setQueryData(["agent", query], (preData: ResponseAgent) => {
+        return {
+          ...preData,
+          data: preData.data.filter((ele) => ele.id != agent.id),
+        };
+      });
+
+      startTransition(() => {
+        formAction(agent.id);
+      });
+      onOpenChange();
+    } catch (error) {
+      console.log("Error:", error);
+      queryClient.setQueryData(["agent", query], previousData);
+    } finally {
+      queryClient.invalidateQueries({ queryKey: ["agent", query] });
+    }
+  };
+
+  return { onSubmit };
+};
+
+export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
+  const initalValue: CreateAgentType = {
+    agentPhoneNumber: "",
+    bio: "",
+    companyName: "",
+    experienceYears: "",
+    facebookUrl: "",
+    idNumber: "",
+    license: "",
+    name: "",
+    agentProfileUrl: undefined,
+  };
+  const queryClient = useQueryClient();
+
+  const queryParams = useSearchParams();
+  const query = getQueryParam(queryParams) as PaginationQuery;
+
+  const [disable, setDisable] = useState(false);
+  const [state, formAction, isPending] = useActionState(updateAgentWithImage, {
+    success: false,
+    message: "",
+  });
+
+  useToast({ state });
+
+  const formData = useForm({
+    defaultValues: initalValue,
+    resolver: zodResolver(CreateAgentSchema),
+  });
+
+  useEffect(() => {
+    const subscription = formData.watch((value) => {
+      if (value.confirm) {
+        setDisable(false);
+      } else {
+        setDisable(true);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [formData]);
+
+  useEffect(() => {
+    if (agent) {
+      formData.reset({
+        confirm: false,
+        ...agent,
+        facebookUrl: findSpecificProviderUrl("facebook", agent.urls as UrlsType)
+          ?.url,
+      });
+    }
+  }, [agent, formData]);
+
+  useEffect(() => {
+    if (!isPending && state.message) {
+      queryClient.invalidateQueries({ queryKey: ["agent", query] });
+    }
+  }, [state]);
+
+  const onSubmit = async (data: CreateAgentType) => {
+    const previousData = queryClient.getQueryData(["agent", {}]);
+
+    try {
+      const form = new FormData();
+
+      let previewImage: string = "";
+
+      if (data.agentProfileUrl && data.agentProfileUrl instanceof File) {
+        previewImage = URL.createObjectURL(data.agentProfileUrl as File);
+      }
+
+      queryClient.setQueryData(["agent", query], (preData: ResponseAgent) => {
+        return {
+          ...preData,
+          data: preData.data.map((ele) =>
+            ele.id == agent.id
+              ? {
+                  ...ele,
+                  ...data,
+                  agentProfileUrl: previewImage || ele.agentProfileUrl,
+                  urls: [
+                    {
+                      provider: "facebook",
+                      url: data.facebookUrl,
+                    },
+                  ],
+                }
+              : ele
+          ),
+        };
+      });
+
+      for (const key in data) {
+        const value = data[key as keyof CreateAgentType];
+
+        if (value !== undefined && key !== "confirm") {
+          if (key === "agentProfileUrl" && value instanceof File) {
+            form.append(key, value);
+          } else if (key !== "agentProfileUrl") {
+            form.append(key, value.toString());
+          }
+        }
+      }
+
+      startTransition(() => {
+        formAction({ agentId: agent.id, formData: form });
+      });
+      onOpenChange();
+    } catch (error) {
+      queryClient.setQueryData(["agent", query], previousData);
+      console.log(error);
+    }
+  };
+
+  return { formData, onSubmit, disable, isPending };
+};

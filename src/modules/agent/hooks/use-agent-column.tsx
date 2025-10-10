@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import ColumnHeader from "@/components/shared/table/column-header.client";
 import { Agent } from "@/generated/prisma";
-import { useAgentStore } from "./use-agent-store";
+import { useAgentStore } from "../stores/use-agent-store";
 import { AgentAvatar } from "../components/agent-avatar.client";
 import { UrlsType } from "@/types";
 import { findSpecificProviderUrl } from "@/lib/utils";

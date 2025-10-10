@@ -3,7 +3,7 @@ import { clsx, type ClassValue } from "clsx";
 import { ReadonlyURLSearchParams } from "next/navigation";
 import { twMerge } from "tailwind-merge";
 import { uploadFile } from "./storage";
-import { createAgentAction } from "@/actions/agent.actions";
+import { createAgentAction, updateAgentAction } from "@/actions/agent.actions";
 import { createUserAction, updateUserAction } from "@/actions/user.actions";
 
 export function cn(...inputs: ClassValue[]) {
@@ -158,6 +158,38 @@ export const createUserWithImage = async (
     return {
       success: false,
       message: error instanceof Error ? error.message : "Failed to create user",
+    };
+  }
+};
+
+export const updateAgentWithImage = async (
+  prevState: ActionState,
+  payload: { formData: FormData; agentId: string }
+): Promise<{ success: boolean; message: string }> => {
+  try {
+    const formData = payload.formData;
+
+    const imageFile = formData.get("agentProfileUrl") as File;
+
+    let agentProfileUrl = "";
+
+    if (imageFile && imageFile instanceof File && imageFile.size > 0) {
+      const uploaded = await uploadFile(imageFile);
+      agentProfileUrl = uploaded.name;
+    }
+
+    payload.formData.append("agentProfileUrl", agentProfileUrl);
+
+    return await updateAgentAction(prevState, {
+      agentId: payload.agentId,
+      formData: payload.formData,
+    });
+  } catch (error) {
+    console.error("Error in updateAgentWithImage:", error);
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to create agent",
     };
   }
 };

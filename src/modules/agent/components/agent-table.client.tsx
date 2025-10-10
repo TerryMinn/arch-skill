@@ -13,9 +13,8 @@ import {
 import { flexRender } from "@tanstack/react-table";
 import { Pagination } from "@/components/shared/table/pagination.client";
 import UserTableLoader from "@/modules/user/components/user-table-loader.client";
-import useAgentQuery from "../hooks/use-agent-query";
-import EditAgentModel from "./model/edit-agent-model";
-import DeleteAgentModel from "./model/delete-agent-model";
+import AgentModelProvider from "./model/agent-model-provider";
+import { useAgentQuery } from "../hooks/use-agent-view-model";
 
 const AgentTable = () => {
   const { table, isLoading } = useAgentQuery();
@@ -26,8 +25,7 @@ const AgentTable = () => {
 
   return (
     <div className="w-full h-full">
-      <EditAgentModel />
-      <DeleteAgentModel />
+      <AgentModelProvider />
       <TableTool table={table} />
       <div className="rounded-lg border overflow-hidden">
         <Table className="min-w-full">
