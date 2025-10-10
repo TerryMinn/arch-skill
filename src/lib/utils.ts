@@ -1,4 +1,4 @@
-import { NavItem } from "@/types";
+import { NavItem, UrlsType } from "@/types";
 import { clsx, type ClassValue } from "clsx";
 import { ReadonlyURLSearchParams } from "next/navigation";
 import { twMerge } from "tailwind-merge";
@@ -27,13 +27,11 @@ export function getQueryParam(query: ReadonlyURLSearchParams) {
   return queryParams;
 }
 
-
-export function splitName(fullName : string) {
-
+export function splitName(fullName: string) {
   if (!fullName) {
     return {
       first_name: "",
-      last_name: ""
+      last_name: "",
     };
   }
 
@@ -52,6 +50,10 @@ export function splitName(fullName : string) {
 
   return {
     first_name: firstName,
-    last_name: lastName
+    last_name: lastName,
   };
 }
+
+export const findSpecificProviderUrl = (provider: string, urls: UrlsType) => {
+  return urls.find((el) => el.provider == provider);
+};

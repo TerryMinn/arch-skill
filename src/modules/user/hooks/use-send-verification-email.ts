@@ -27,7 +27,7 @@ const useSendVerificationEmail = ({ user, onOpenChange }: PropsType) => {
     }
   }, [state]);
 
-  const handleSend = async () => {
+  const onSubmit = async () => {
     try {
       startTransition(() => {
         formAction(user.email);
@@ -38,7 +38,7 @@ const useSendVerificationEmail = ({ user, onOpenChange }: PropsType) => {
     }
   };
 
-  return { handleSend, isPending };
+  return { onSubmit, isPending };
 };
 
 export default useSendVerificationEmail;

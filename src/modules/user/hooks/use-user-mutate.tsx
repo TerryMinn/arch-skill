@@ -103,38 +103,39 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
     }
   }, [state]);
 
-  const onAction = async (data: AddNewUserType) => {
+  const onSubmit = async (data: AddNewUserType) => {
     const previousData = queryClient.getQueryData(["user", {}]);
-    const form = new FormData();
-    queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
-      return {
-        ...preData,
-        data: [
-          {
-            ...data,
-            id: preData.data.length + 1,
-            name: data.first_name + " " + data.last_name,
-            createdAt: new Date(),
-            updatedAt: new Date(),
-          },
-          ...preData.data,
-        ],
-      };
-    });
-
-    for (const key in data) {
-      const value = data[key as keyof AddNewUserType];
-
-      if (value !== undefined && key !== "confirm") {
-        if (key === "image" && value instanceof File) {
-          form.append(key, value);
-        } else if (key !== "image") {
-          form.append(key, value.toString());
-        }
-      }
-    }
 
     try {
+      const form = new FormData();
+      queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
+        return {
+          ...preData,
+          data: [
+            {
+              ...data,
+              id: preData.data.length + 1,
+              name: data.first_name + " " + data.last_name,
+              createdAt: new Date(),
+              updatedAt: new Date(),
+            },
+            ...preData.data,
+          ],
+        };
+      });
+
+      for (const key in data) {
+        const value = data[key as keyof AddNewUserType];
+
+        if (value !== undefined && key !== "confirm") {
+          if (key === "image" && value instanceof File) {
+            form.append(key, value);
+          } else if (key !== "image") {
+            form.append(key, value.toString());
+          }
+        }
+      }
+
       startTransition(() => {
         formAction(form);
       });
@@ -145,7 +146,7 @@ const useUserMutate = ({ isOpen, onOpenChange }: UserMutateType) => {
     }
   };
 
-  return { formData, onAction, disable, isPending };
+  return { formData, onSubmit, disable, isPending };
 };
 
 export default useUserMutate;

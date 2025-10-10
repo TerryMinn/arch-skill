@@ -119,30 +119,31 @@ const useEditUserMutation = ({ onOpenChange, user }: UserMutateType) => {
 
   const onSubmit = async (data: UpdateUserType) => {
     const previousData = queryClient.getQueryData(["user", {}]);
-    const form = new FormData();
-    let previewImage: string = "";
-
-    if (data.image && data.image instanceof File) {
-      previewImage = URL.createObjectURL(data.image as File);
-    }
-
-    queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
-      return {
-        ...preData,
-        data: preData.data.map((ele) =>
-          ele.id == user.id
-            ? {
-                ...ele,
-                name: data.first_name + " " + data.last_name,
-                phone: data.phone,
-                image: previewImage || ele.image,
-              }
-            : ele
-        ),
-      };
-    });
 
     try {
+      const form = new FormData();
+      let previewImage: string = "";
+
+      if (data.image && data.image instanceof File) {
+        previewImage = URL.createObjectURL(data.image as File);
+      }
+
+      queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
+        return {
+          ...preData,
+          data: preData.data.map((ele) =>
+            ele.id == user.id
+              ? {
+                  ...ele,
+                  name: data.first_name + " " + data.last_name,
+                  phone: data.phone,
+                  image: previewImage || ele.image,
+                }
+              : ele
+          ),
+        };
+      });
+
       for (const key in data) {
         const value = data[key as keyof UpdateUserType];
 
@@ -163,9 +164,6 @@ const useEditUserMutation = ({ onOpenChange, user }: UserMutateType) => {
       queryClient.setQueryData(["user", query], previousData);
       console.log(error);
     }
-    // finally {
-    //   queryClient.invalidateQueries({ queryKey: ["user", query] });
-    // }
   };
 
   return { formData, onSubmit, disable, isPending };

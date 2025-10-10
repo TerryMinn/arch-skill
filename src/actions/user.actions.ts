@@ -2,6 +2,7 @@
 
 import { ResponseStatus } from "@/constants/status";
 import { auth } from "@/lib/auth";
+import { checkUserPermission } from "@/lib/check-permission";
 import db from "@/lib/db";
 import { ActionState, PaginationQuery } from "@/types";
 import {
@@ -31,7 +32,7 @@ export const getUsersAction = async ({
     },
   });
 
-  const [categories, total] = await Promise.all([
+  const [user, total] = await Promise.all([
     db.user.findMany({
       where: {
         AND: filters,
@@ -51,7 +52,7 @@ export const getUsersAction = async ({
   ]);
 
   const result = {
-    data: categories,
+    data: user,
     pagination: {
       currentPage: page,
       limit,
@@ -69,6 +70,12 @@ export const createUserAction = async (
   formData: FormData
 ) => {
   try {
+    const hasPermission = await checkUserPermission({ user: ["create"] });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to create the user");
+    }
+
     const payload = Object.fromEntries(formData);
 
     const validation = AddNewUserSchema.safeParse(payload);
@@ -171,6 +178,7 @@ export const updateUserAction = async (
     return {
       message: (e as Error).message,
       success: false,
+      data: null,
     };
   }
 };

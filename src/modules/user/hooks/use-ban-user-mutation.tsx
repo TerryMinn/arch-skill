@@ -54,18 +54,19 @@ const useBanUserMutation = ({ onOpenChange, user }: UserMutateType) => {
 
   const onSubmit = async (data: BanUserType) => {
     const previousData = queryClient.getQueryData(["user", {}]);
-    queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
-      return {
-        ...preData,
-        data: preData.data.map((ele) => {
-          return ele.id === user.id
-            ? { ...ele, banned: true, banReason: data.banReason }
-            : ele;
-        }),
-      };
-    });
 
     try {
+      queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
+        return {
+          ...preData,
+          data: preData.data.map((ele) => {
+            return ele.id === user.id
+              ? { ...ele, banned: true, banReason: data.banReason }
+              : ele;
+          }),
+        };
+      });
+
       startTransition(() => {
         formAction({ payload: data, userId: user.id });
       });

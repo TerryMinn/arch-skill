@@ -6,6 +6,7 @@ import {
   Edit,
   MoreHorizontal,
   Send,
+  ShoppingBag,
   Trash,
 } from "lucide-react";
 import {
@@ -32,6 +33,7 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
     setToUnban,
     setToDelete,
     setToEdit,
+    setToCreateAgent,
   } = useUserActionsStore();
 
   return [
@@ -176,6 +178,7 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                       <span>Ban</span>
                     </DropdownMenuItem>
                   )}
+
                   <DropdownMenuItem
                     data-test-id={"delete"}
                     onClick={() => setToDelete(info.row.original)}
@@ -202,6 +205,25 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                     </DropdownMenuGroup>
                   </>
                 )}
+
+                {info.row.original.emailVerified &&
+                  !info.row.original.banned &&
+                  !info.row.original.isAgent && (
+                    <>
+                      <DropdownMenuSeparator />
+
+                      <DropdownMenuLabel>Agent</DropdownMenuLabel>
+                      <DropdownMenuGroup>
+                        <DropdownMenuItem
+                          data-test-id={"set-agent"}
+                          onClick={() => setToCreateAgent(info.row.original)}
+                        >
+                          <ShoppingBag className="mr-2 h-4 w-4" />
+                          <span>Set Agent</span>
+                        </DropdownMenuItem>
+                      </DropdownMenuGroup>
+                    </>
+                  )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

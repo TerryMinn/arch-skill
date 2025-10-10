@@ -10,14 +10,14 @@ const UnbanUserModel = () => {
     setToUnban(null);
   };
 
-  const { handleUnban } = useUnbanUserMutation({
+  const { onSubmit } = useUnbanUserMutation({
     onOpenChange,
     user: toUnban as UserI,
   });
 
   return (
     <ConfirmDialog
-      onConfirm={handleUnban}
+      onConfirm={onSubmit}
       open={!!toUnban}
       onOpenChange={onOpenChange}
       description={`Are you sure you want to release the user ${toUnban?.name}?`}

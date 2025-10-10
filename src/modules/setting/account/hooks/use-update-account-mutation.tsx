@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { startTransition, useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AccountUpdateSchema, AccountUpdateType } from "@/types/user";
@@ -10,6 +10,7 @@ import { uploadFile } from "@/lib/storage";
 import { updateUserAction } from "@/actions/user.actions";
 import useToast from "@/hooks/use-toast";
 import { splitName } from "@/lib/utils";
+import { ActionState } from "@/types";
 
 const InitialValue = {
   first_name: "",
@@ -18,14 +19,55 @@ const InitialValue = {
   image: "",
 };
 
+const updateAccountWithImageUpload = async (
+  prevState: ActionState,
+  { userId, formData }: { userId: string; formData: FormData }
+): Promise<ActionState> => {
+  try {
+    const imageFile = formData.get("image") as File;
+
+    let imageUrl = "";
+
+    if (imageFile && imageFile instanceof File && imageFile.size > 0) {
+      const uploaded = await uploadFile(imageFile);
+      imageUrl = uploaded.name;
+    }
+
+    const userFormData = new FormData();
+
+    for (const [key, value] of formData.entries()) {
+      if (key !== "image") {
+        userFormData.append(key, value);
+      }
+    }
+
+    if (imageUrl) {
+      userFormData.append("image", imageUrl);
+    }
+
+    return await updateUserAction(prevState, {
+      userId,
+      formData: userFormData,
+    });
+  } catch (error) {
+    console.error("Error in updateUserWithImage:", error);
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Failed to update user",
+    };
+  }
+};
+
 export const useUpdateAccountMutation = () => {
   const { data: session, refetch } = authClient.useSession();
   const router = useRouter();
-  const [isPending, setIsPending] = useState(false);
-  const [state, formAction] = useActionState(updateUserAction, {
-    success: false,
-    message: "",
-  });
+  const [state, formAction, isPending] = useActionState(
+    updateAccountWithImageUpload,
+    {
+      success: false,
+      message: "",
+    }
+  );
 
   useToast({ state });
 
@@ -35,30 +77,6 @@ export const useUpdateAccountMutation = () => {
   });
 
   const { control, handleSubmit } = formData;
-
-  const onSubmit = async (data: AccountUpdateType) => {
-    setIsPending(true);
-
-    const form = new FormData();
-
-    for (const key in data) {
-      const value = data[key as keyof AccountUpdateType];
-      if (value instanceof File) {
-        if (value !== undefined) {
-          const uploaded = await uploadFile(data.image as File);
-          form.append(key, uploaded.name);
-        }
-      } else if (value !== undefined) {
-        if (key != "image") {
-          form.append(key, value.toString());
-        }
-      }
-    }
-
-    startTransition(() => {
-      formAction({ formData: form, userId: session?.user?.id as string });
-    });
-  };
 
   useEffect(() => {
     if (session?.user) {
@@ -71,22 +89,41 @@ export const useUpdateAccountMutation = () => {
   }, [session?.user, formData]);
 
   useEffect(() => {
-    if (state?.success) {
+    if (!isPending && state.message) {
       refetch();
-      formData.reset({
-        ...splitName(state.data?.name || ""),
-        phone: state.data?.phone,
-        image: state.data?.image || "",
-      });
-    } else if (state.success === false) {
-      formData.reset({
-        ...splitName(session?.user.name || ""),
-        phone: session?.user.phone,
-        image: session?.user.image || "",
-      });
+      if (state.success === false) {
+        formData.reset({
+          ...splitName(session?.user.name || ""),
+          phone: session?.user.phone,
+          image: session?.user.image || "",
+        });
+      }
     }
-    setIsPending(false);
   }, [state, router]);
+
+  const onSubmit = async (data: AccountUpdateType) => {
+    try {
+      const form = new FormData();
+
+      for (const key in data) {
+        const value = data[key as keyof AccountUpdateType];
+
+        if (value !== undefined) {
+          if (key === "image" && value instanceof File) {
+            form.append(key, value);
+          } else if (key !== "image") {
+            form.append(key, value.toString());
+          }
+        }
+      }
+
+      startTransition(() => {
+        formAction({ userId: session?.user?.id as string, formData: form });
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return { control, handleSubmit, onSubmit, formData, state, isPending };
 };

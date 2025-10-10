@@ -1,0 +1,248 @@
+"use server";
+
+import { ResponseStatus } from "@/constants/status";
+import { auth } from "@/lib/auth";
+import db from "@/lib/db";
+import { checkUserPermission } from "@/lib/check-permission";
+import { ActionState, PaginationQuery } from "@/types";
+import { CreateAgentSchema, CreateAgentType } from "@/types/agent";
+import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+
+export const getAgentsAction = async ({
+  limit = 10,
+  page = 1,
+  q = "",
+  sort_by = "createdAt",
+  sort_dir = "desc",
+}: PaginationQuery) => {
+  const skip = (page - 1) * limit || 0;
+
+  const filters = [];
+
+  filters.push({
+    name: {
+      contains: q,
+      mode: "insensitive" as const,
+    },
+  });
+
+  const [user, total] = await Promise.all([
+    db.agent.findMany({
+      where: {
+        AND: filters,
+      },
+      take: Number(limit),
+      skip: skip,
+      orderBy: {
+        [sort_by as string]: sort_dir,
+      },
+      include: { createdBy: true },
+    }),
+    db.agent.count({
+      where: {
+        AND: filters,
+      },
+    }),
+  ]);
+
+  const result = {
+    data: user,
+    pagination: {
+      currentPage: page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+      totalItems: total,
+    },
+    message: ResponseStatus.OK,
+  };
+
+  return result;
+};
+
+export const createAgentAction = async (
+  state: ActionState,
+  body: { userId: string; formData: FormData }
+) => {
+  try {
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
+    const hasPermission = await checkUserPermission({ agent: ["create"] });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to create the agent");
+    }
+
+    const user = await db.user.findUnique({
+      where: {
+        id: body.userId,
+      },
+    });
+
+    if (user?.banned || !user?.emailVerified) {
+      throw new Error("This user can't be set to the agent.");
+    }
+
+    const payload = Object.fromEntries(body.formData);
+
+    const validation = CreateAgentSchema.safeParse(payload);
+
+    if (!validation.success) {
+      return {
+        message: validation.error.issues[0].message,
+        success: false,
+      };
+    }
+    const createdAgent = await db.agent.create({
+      data: {
+        agentPhoneNumber: payload.agentPhoneNumber as string,
+        agentProfileUrl: payload.agentProfileUrl
+          ? `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.agentProfileUrl}`
+          : user.image || "https://github.com/shadcn.png",
+        bio: payload.bio as string,
+        companyName: payload.companyName as string,
+        experienceYears: Number(payload.experienceYears) as number,
+        urls: [
+          {
+            provider: "facebook",
+            url: payload.facebookUrl as string,
+          },
+        ],
+        idNumber: payload.idNumber as string,
+        license: payload.license as string,
+        name: payload.name as string,
+        userId: body.userId,
+        createdById: session?.user.id as string,
+      },
+    });
+
+    const res = await auth.api.adminUpdateUser({
+      body: {
+        userId: createdAgent.userId,
+        data: {
+          isAgent: true,
+        },
+      },
+      headers: await headers(),
+      asResponse: true,
+    });
+    if (res.status != 200) {
+      const errorData = await res.json();
+
+      throw new Error(errorData.message || `HTTP ${res.status}`);
+    }
+
+    revalidatePath("/dashboard/agents");
+    revalidatePath("/dashboard/users");
+
+    return {
+      success: true,
+      message: "Successfully created the agent",
+      data: createdAgent,
+    };
+  } catch (error) {
+    console.log({ error });
+    return {
+      success: false,
+      message: (error as Error).message || "Failed to create the agent",
+    };
+  }
+};
+
+export const updateAgentAction = async (
+  state: ActionState,
+  body: { agentId: string; formData: FormData }
+) => {
+  try {
+    const hasPermission = await checkUserPermission({ agent: ["update"] });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to update the agent");
+    }
+    const payload = Object.fromEntries(body.formData);
+
+    const validation = CreateAgentSchema.safeParse(payload);
+
+    if (!validation.success) {
+      return {
+        message: validation.error.issues[0].message,
+        success: false,
+      };
+    }
+
+    const updatedData: Partial<CreateAgentType> & {
+      experienceYears: number;
+      agentProfileUrl?: string;
+      urls: object[];
+    } = {
+      agentPhoneNumber: payload.agentPhoneNumber as string,
+
+      bio: payload.bio as string,
+      companyName: payload.companyName as string,
+      experienceYears: Number(payload.experienceYears) as number,
+      urls: [
+        {
+          provider: "facebook",
+          url: payload.facebookUrl as string,
+        },
+      ],
+      idNumber: payload.idNumber as string,
+      license: payload.license as string,
+      name: payload.name as string,
+    };
+
+    if (payload.agentProfileUrl) {
+      updatedData.agentProfileUrl = `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.agentProfileUrl}`;
+    }
+
+    const updatedAgent = await db.agent.update({
+      where: {
+        id: body.agentId,
+      },
+      data: updatedData,
+    });
+    revalidatePath("/dashboard/agents");
+
+    return {
+      success: true,
+      message: "Successfully updated the agent",
+      data: updatedAgent,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message || "Failed to update the agent",
+    };
+  }
+};
+
+export const deleteAgentAction = async (
+  state: ActionState,
+  agentId: string
+) => {
+  try {
+    const hasPermission = await checkUserPermission({ agent: ["delete"] });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to delete the agent");
+    }
+    await db.agent.delete({
+      where: {
+        id: agentId,
+      },
+    });
+
+    revalidatePath("/dashboard/agents");
+
+    return {
+      message: "Successfully deleted the agent",
+      success: true,
+    };
+  } catch (e) {
+    return {
+      message: (e as Error).message || "Failed to delete the agent",
+      success: false,
+    };
+  }
+};

@@ -27,17 +27,17 @@ const useDeleteUserMutation = ({ user, onOpenChange }: PropsType) => {
 
   useToast({ state });
 
-  const handleDelete = async () => {
+  const onSubmit = async () => {
     const previousData = queryClient.getQueryData(["user", {}]);
 
-    queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
-      return {
-        ...preData,
-        data: preData.data.filter((ele) => ele.id != user.id),
-      };
-    });
-
     try {
+      queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
+        return {
+          ...preData,
+          data: preData.data.filter((ele) => ele.id != user.id),
+        };
+      });
+
       startTransition(() => {
         formAction(user.id);
       });
@@ -50,7 +50,7 @@ const useDeleteUserMutation = ({ user, onOpenChange }: PropsType) => {
     }
   };
 
-  return { handleDelete };
+  return { onSubmit };
 };
 
 export default useDeleteUserMutation;

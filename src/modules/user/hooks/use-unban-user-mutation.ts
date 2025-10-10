@@ -27,25 +27,25 @@ const useUnbanUserMutation = ({ user, onOpenChange }: PropsType) => {
 
   useToast({ state });
 
-  const handleUnban = async () => {
+  const onSubmit = async () => {
     const previousData = queryClient.getQueryData(["user", {}]);
 
-    queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
-      return {
-        ...preData,
-        data: preData.data.map((ele) =>
-          ele.id == user.id
-            ? {
-                ...ele,
-                banned: false,
-                banReason: "",
-              }
-            : ele
-        ),
-      };
-    });
-
     try {
+      queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
+        return {
+          ...preData,
+          data: preData.data.map((ele) =>
+            ele.id == user.id
+              ? {
+                  ...ele,
+                  banned: false,
+                  banReason: "",
+                }
+              : ele
+          ),
+        };
+      });
+
       startTransition(() => {
         formAction(user.id);
       });
@@ -58,7 +58,7 @@ const useUnbanUserMutation = ({ user, onOpenChange }: PropsType) => {
     }
   };
 
-  return { handleUnban };
+  return { onSubmit };
 };
 
 export default useUnbanUserMutation;

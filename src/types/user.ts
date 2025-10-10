@@ -128,6 +128,7 @@ export interface UserI {
   updatedAt: Date;
   banned: boolean | null;
   banReason: string | null;
+  isAgent: boolean;
 }
 
 export interface ResponseUser {
