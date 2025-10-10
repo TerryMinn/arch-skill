@@ -1,9 +1,9 @@
 "use server";
 
 import { ResponseStatus } from "@/constants/status";
-import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth/auth";
 import db from "@/lib/db";
-import { checkUserPermission } from "@/lib/check-permission";
+import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
 import { ActionState, PaginationQuery } from "@/types";
 import { CreateAgentSchema, CreateAgentType } from "@/types/agent";
 import { revalidatePath } from "next/cache";

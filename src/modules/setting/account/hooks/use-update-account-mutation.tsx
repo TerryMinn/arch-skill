@@ -5,7 +5,7 @@ import { startTransition, useActionState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AccountUpdateSchema, AccountUpdateType } from "@/types/user";
-import { authClient } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth/auth-client";
 import { uploadFile } from "@/lib/storage";
 import { updateUserAction } from "@/actions/user.actions";
 import useToast from "@/hooks/use-toast";

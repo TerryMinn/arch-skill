@@ -1,4 +1,4 @@
-import { auth } from "../src/lib/auth";
+import { auth } from "../src/lib/auth/auth";
 import { PrismaClient } from "../src/generated/prisma";
 
 const prisma = new PrismaClient();

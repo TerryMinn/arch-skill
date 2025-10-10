@@ -3,10 +3,10 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins";
-import { PrismaClient } from "../generated/prisma";
-import { sendEmail } from "./email";
-import verifyEmailTemplate from "./mail-templates";
-import { userRole, adminRole, ac } from "./permissions";
+import { PrismaClient } from "../../generated/prisma/client";
+import { sendEmail } from "../mails/email";
+import verifyEmailTemplate from "../mails/mail-templates";
+import { userRole, adminRole, ac } from "./permissions/permissions";
 
 const prisma = new PrismaClient();
 

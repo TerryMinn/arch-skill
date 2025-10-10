@@ -1,8 +1,8 @@
 "use server";
 
 import { ResponseStatus } from "@/constants/status";
-import { auth } from "@/lib/auth";
-import { checkUserPermission } from "@/lib/check-permission";
+import { auth } from "@/lib/auth/auth";
+import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
 import { ActionState, PaginationQuery } from "@/types";
 import {

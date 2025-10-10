@@ -1,6 +1,6 @@
 "use server";
 
-import { auth } from "./auth";
+import { auth } from "../auth";
 import { headers } from "next/headers";
 
 export const checkUserPermission = async (permission: object) => {

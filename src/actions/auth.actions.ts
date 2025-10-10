@@ -1,6 +1,6 @@
 "use server";
 import "server-only";
-import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth/auth";
 import { ActionState } from "@/types";
 
 export const loginAction = async (
