@@ -1,7 +1,10 @@
-import { NavItem, UrlsType } from "@/types";
+import { ActionState, NavItem, UrlsType } from "@/types";
 import { clsx, type ClassValue } from "clsx";
 import { ReadonlyURLSearchParams } from "next/navigation";
 import { twMerge } from "tailwind-merge";
+import { uploadFile } from "./storage";
+import { createAgentAction } from "@/actions/agent.actions";
+import { createUserAction, updateUserAction } from "@/actions/user.actions";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -13,12 +16,6 @@ export function checkIsActive(href: string, item: NavItem) {
   return href === url.pathname;
 }
 
-/**
- * Converts URL search parameters to a plain object of key-value pairs.
- *
- * @param query - The URL search parameters to extract.
- * @returns An object where each key is a query parameter name and each value is its corresponding string value.
- */
 export function getQueryParam(query: ReadonlyURLSearchParams) {
   const queryParams: { [key: string]: string } = {};
   for (const [key, value] of query.entries()) {
@@ -56,4 +53,111 @@ export function splitName(fullName: string) {
 
 export const findSpecificProviderUrl = (provider: string, urls: UrlsType) => {
   return urls.find((el) => el.provider == provider);
+};
+
+export const createAgentWithImage = async (
+  prevState: ActionState,
+  payload: { formData: FormData; userId: string }
+): Promise<{ success: boolean; message: string }> => {
+  try {
+    const formData = payload.formData;
+
+    const imageFile = formData.get("agentProfileUrl") as File;
+
+    let agentProfileUrl = "";
+
+    if (imageFile && imageFile instanceof File && imageFile.size > 0) {
+      const uploaded = await uploadFile(imageFile);
+      agentProfileUrl = uploaded.name;
+    }
+
+    payload.formData.append("agentProfileUrl", agentProfileUrl);
+
+    return await createAgentAction(prevState, {
+      userId: payload.userId,
+      formData: payload.formData,
+    });
+  } catch (error) {
+    console.error("Error in createAgentWithImage:", error);
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to create agent",
+    };
+  }
+};
+
+export const updateUserWithImage = async (
+  prevState: { success: boolean; message: string },
+  { userId, formData }: { userId: string; formData: FormData }
+): Promise<{ success: boolean; message: string }> => {
+  try {
+    const imageFile = formData.get("image") as File;
+
+    let imageUrl = "";
+
+    if (imageFile && imageFile instanceof File && imageFile.size > 0) {
+      const uploaded = await uploadFile(imageFile);
+      imageUrl = uploaded.name;
+    }
+
+    const userFormData = new FormData();
+
+    for (const [key, value] of formData.entries()) {
+      if (key !== "image") {
+        userFormData.append(key, value);
+      }
+    }
+
+    if (imageUrl) {
+      userFormData.append("image", imageUrl);
+    }
+
+    return await updateUserAction(prevState, {
+      userId,
+      formData: userFormData,
+    });
+  } catch (error) {
+    console.error("Error in updateUserWithImage:", error);
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Failed to update user",
+    };
+  }
+};
+
+export const createUserWithImage = async (
+  prevState: ActionState,
+  formData: FormData
+): Promise<{ success: boolean; message: string }> => {
+  try {
+    const imageFile = formData.get("image") as File;
+
+    let imageUrl = "";
+
+    if (imageFile && imageFile instanceof File && imageFile.size > 0) {
+      const uploaded = await uploadFile(imageFile);
+      imageUrl = uploaded.name;
+    }
+
+    const userFormData = new FormData();
+
+    for (const [key, value] of formData.entries()) {
+      if (key !== "image") {
+        userFormData.append(key, value);
+      }
+    }
+
+    if (imageUrl) {
+      userFormData.append("image", imageUrl);
+    }
+
+    return await createUserAction(prevState, userFormData);
+  } catch (error) {
+    console.error("Error in createWithImage:", error);
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Failed to create user",
+    };
+  }
 };

@@ -18,13 +18,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-// import { useCategoryStore } from "@/modules/category/store/useCategoryStore";
 import { UserI } from "@/types/user";
 
 import { Button } from "@/components/ui/button";
 import ColumnHeader from "@/components/shared/table/column-header.client";
 import { UserAvatar } from "../components/user-avatar.client";
-import { useUserActionsStore } from "./use-user-actions-store";
+import { useUserActionsStore } from "../stores/use-user-actions-store";
 
 export const useUserColumn: () => ColumnDef<UserI>[] = () => {
   const {

@@ -1,7 +1,7 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { UserI } from "@/types/user";
-import useUnbanUserMutation from "../../hooks/use-unban-user-mutation";
-import { useUserActionsStore } from "../../hooks/use-user-actions-store";
+import { useUserActionsStore } from "../../stores/use-user-actions-store";
+import { useUnbanUserMutation } from "../../hooks/use-user-view-model";
 
 const UnbanUserModel = () => {
   const { toUnban, setToUnban } = useUserActionsStore();

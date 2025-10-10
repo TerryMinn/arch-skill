@@ -6,10 +6,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import useUserMutate from "../../hooks/use-user-mutate";
 import { Form } from "@/components/ui/form";
 import InputController from "@/components/shared/form/Input-controller";
 import { Button } from "@/components/ui/button";
+import { useUserMutate } from "../../hooks/use-user-view-model";
 
 type AddUserModelProps = {
   isOpen: boolean;
@@ -21,6 +21,7 @@ const AddUserModel = ({ isOpen, onOpenChange }: AddUserModelProps) => {
     isOpen,
     onOpenChange,
   });
+
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>

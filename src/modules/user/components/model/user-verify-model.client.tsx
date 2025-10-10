@@ -1,7 +1,7 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { UserI } from "@/types/user";
-import useSendVerificationEmail from "../../hooks/use-send-verification-email";
-import { useUserActionsStore } from "../../hooks/use-user-actions-store";
+import { useUserActionsStore } from "../../stores/use-user-actions-store";
+import { useSendVerificationEmail } from "../../hooks/use-user-view-model";
 
 const UserVerifyModel = () => {
   const { setToSendVerification, toSendVerification } = useUserActionsStore();

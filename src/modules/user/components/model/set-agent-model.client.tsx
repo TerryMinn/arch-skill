@@ -9,9 +9,9 @@ import {
 import { Form } from "@/components/ui/form";
 import InputController from "@/components/shared/form/Input-controller";
 import { Button } from "@/components/ui/button";
-import { useUserActionsStore } from "../../hooks/use-user-actions-store";
-import useSetAgentMutation from "../../hooks/use-set-agent-mutation";
+import { useUserActionsStore } from "../../stores/use-user-actions-store";
 import { UserI } from "@/types/user";
+import { useSetAgentMutation } from "../../hooks/use-user-view-model";
 
 const SetAgentModel = () => {
   const { setToCreateAgent, toCreateAgent } = useUserActionsStore();

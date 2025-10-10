@@ -1,7 +1,7 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { UserI } from "@/types/user";
-import { useUserActionsStore } from "../../hooks/use-user-actions-store";
-import useDeleteUserMutation from "../../hooks/use-delete-user-mutation";
+import { useUserActionsStore } from "../../stores/use-user-actions-store";
+import { useDeleteUserMutation } from "../../hooks/use-user-view-model";
 
 const DeleteUserModel = () => {
   const { setToDelete, toDelete } = useUserActionsStore();

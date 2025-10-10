@@ -10,8 +10,8 @@ import { Form } from "@/components/ui/form";
 import InputController from "@/components/shared/form/Input-controller";
 import { Button } from "@/components/ui/button";
 import { UserI } from "@/types/user";
-import useBanUserMutation from "../../hooks/use-ban-user-mutation";
-import { useUserActionsStore } from "../../hooks/use-user-actions-store";
+import { useUserActionsStore } from "../../stores/use-user-actions-store";
+import { useBanUserMutation } from "../../hooks/use-user-view-model";
 
 const BanUserModel = () => {
   const { setToBan, toBan } = useUserActionsStore();
@@ -24,6 +24,7 @@ const BanUserModel = () => {
     onOpenChange,
     user: toBan as UserI,
   });
+
   return (
     <Dialog open={!!toBan} onOpenChange={onOpenChange}>
       <DialogContent>

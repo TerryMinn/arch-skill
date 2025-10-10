@@ -2,7 +2,6 @@
 
 import TableTool from "@/components/shared/table/table-tool.client";
 import React from "react";
-import useUserQuery from "../hooks/use-user-query";
 import {
   Table,
   TableBody,
@@ -14,12 +13,8 @@ import {
 import { flexRender } from "@tanstack/react-table";
 import { Pagination } from "@/components/shared/table/pagination.client";
 import UserTableLoader from "./user-table-loader.client";
-import UserVerifyModel from "./model/user-verify-model";
-import BanUserModel from "./model/ban-user-model";
-import UnbanUserModel from "./model/unban-user-model";
-import DeleteUserModel from "./model/delete-user-model";
-import EditUserModel from "./model/edit-user-model";
-import SetAgentModel from "./model/set-agent-model";
+import UserModelProvider from "./model/user-mode-provider.client";
+import { useUserQuery } from "../hooks/use-user-view-model";
 
 const UserTable = () => {
   const { table, isLoading } = useUserQuery();
@@ -30,12 +25,7 @@ const UserTable = () => {
 
   return (
     <div className="w-full h-full">
-      <UnbanUserModel />
-      <UserVerifyModel />
-      <BanUserModel />
-      <DeleteUserModel />
-      <EditUserModel />
-      <SetAgentModel />
+      <UserModelProvider />
       <TableTool table={table} />
       <div className="rounded-lg border overflow-hidden">
         <Table>
