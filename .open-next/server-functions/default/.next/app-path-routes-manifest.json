@@ -4,9 +4,9 @@
   "/_not-found/page": "/_not-found",
   "/page": "/",
   "/dashboard/agents/page": "/dashboard/agents",
+  "/dashboard/users/page": "/dashboard/users",
   "/dashboard/help-center/page": "/dashboard/help-center",
   "/dashboard/page": "/dashboard",
-  "/dashboard/users/page": "/dashboard/users",
-  "/dashboard/settings/account/page": "/dashboard/settings/account",
-  "/dashboard/settings/appearance/page": "/dashboard/settings/appearance"
+  "/dashboard/settings/appearance/page": "/dashboard/settings/appearance",
+  "/dashboard/settings/account/page": "/dashboard/settings/account"
 }

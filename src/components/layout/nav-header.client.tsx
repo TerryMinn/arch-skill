@@ -5,7 +5,9 @@ import { CrownIcon } from "lucide-react";
 import { authClient } from "@/lib/auth/auth-client";
 
 const NavHeader = () => {
-  const { isPending, data: session } = authClient.useSession();
+  const { isPending, data: session, error } = authClient.useSession();
+
+  console.log(error);
 
   return (
     <SidebarMenu>
