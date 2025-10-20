@@ -193,3 +193,10 @@ export const updateAgentWithImage = async (
     };
   }
 };
+
+export const getOrdinalSuffix = (floor: number) => {
+  if (floor === 1) return "st";
+  if (floor === 2) return "nd";
+  if (floor === 3) return "rd";
+  return "th";
+};

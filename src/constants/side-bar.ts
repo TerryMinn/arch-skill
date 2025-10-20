@@ -44,12 +44,12 @@ export const NavItems: NavGroupType[] = [
         items: [
           {
             title: "Listing",
-            url: "/dashboard/listing",
+            url: "/dashboard/properties",
             icon: ListCheckIcon,
           },
           {
             title: "Pending",
-            url: "/dashboard/pending",
+            url: "/dashboard/properties/pending",
             icon: CircleDotIcon,
           },
         ],
