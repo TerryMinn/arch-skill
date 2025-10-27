@@ -29,8 +29,8 @@ const updateAccountWithImageUpload = async (
     let imageUrl = "";
 
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
-      const uploaded = await uploadFile(imageFile);
-      imageUrl = uploaded.name;
+      const uploaded = await uploadFile(imageFile, "user");
+      imageUrl = uploaded;
     }
 
     const userFormData = new FormData();

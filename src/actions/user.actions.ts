@@ -95,7 +95,7 @@ export const createUserAction = async (
         name: payload.first_name + " " + payload.last_name,
         data: {
           image: payload.image
-            ? `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`
+            ? payload.image
             : "https://github.com/shadcn.png",
           phone: payload.phone as string,
         },
@@ -148,7 +148,7 @@ export const updateUserAction = async (
     };
 
     if (payload.image) {
-      bodyPayload.image = `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.image}`;
+      bodyPayload.image = payload.image as string;
     }
 
     const res = await auth.api.adminUpdateUser({

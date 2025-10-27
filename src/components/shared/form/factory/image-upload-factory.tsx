@@ -1,5 +1,7 @@
 "use client";
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   FormControl,
   FormDescription,
@@ -7,39 +9,57 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
-import { InputType } from "../Input-controller";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { ControllerRenderProps, FieldValues } from "react-hook-form";
+import { InputType } from "../Input-controller";
 
 const ImageUploadFactory = ({ control, name, label, des }: InputType) => {
   const [preview, setPreview] = useState<string>(
     "https://github.com/shadcn.png"
   );
+  const [error, setError] = useState<string>("");
 
   const handlePickImage = (
     field: ControllerRenderProps<FieldValues, string>
   ) => {
+    setError(""); // Clear previous errors
+
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = "image/*";
+    input.accept = "image/png, image/jpeg, image/jpg";
     input.click();
 
     input.addEventListener("change", (event) => {
       const file = (event.target as HTMLInputElement).files?.[0];
-      if (file) {
-        field.onChange(file);
-        // preview
-        const reader = new FileReader();
-        reader.onload = () => {
-          setPreview(reader.result as string);
-        };
-        reader.readAsDataURL(file);
-        //
-      } else {
+
+      if (!file) {
         console.log("No image selected.");
+        return;
       }
+
+      // Validate file type
+      const allowedTypes = ["image/png", "image/jpeg", "image/jpg"];
+      if (!allowedTypes.includes(file.type)) {
+        setError("Please select a valid image file (PNG, JPG, or JPEG)");
+        return;
+      }
+
+      // Validate file size (15MB = 15 * 1024 * 1024 bytes)
+      const maxSize = 15 * 1024 * 1024; // 15MB in bytes
+      if (file.size > maxSize) {
+        setError("File size must be less than 15MB");
+        return;
+      }
+
+      // If validation passes
+      field.onChange(file);
+
+      // Create preview
+      const reader = new FileReader();
+      reader.onload = () => {
+        setPreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
     });
   };
 
@@ -58,13 +78,16 @@ const ImageUploadFactory = ({ control, name, label, des }: InputType) => {
 
         return (
           <FormItem>
-            {/* <FormLabel>{label}</FormLabel> */}
             <FormControl>
-              <div className="flex justify-center items-center flex-col gap-3  w-fit">
+              <div className="flex justify-center items-center flex-col gap-3 w-fit">
                 <Avatar className="size-24">
                   <AvatarImage src={previewUrl} />
                   <AvatarFallback>
-                    {preview.split("/").pop()?.split(".")[0][0].toUpperCase()}
+                    {preview
+                      .split("/")
+                      .pop()
+                      ?.split(".")[0]?.[0]
+                      ?.toUpperCase() ?? "U"}
                   </AvatarFallback>
                 </Avatar>
                 <Button
@@ -75,8 +98,15 @@ const ImageUploadFactory = ({ control, name, label, des }: InputType) => {
                   {label}
                 </Button>
                 <p className="text-muted-foreground text-[12px]">
-                  JPG, PNG or GIF (max 5MB)
+                  JPG, JPEG or PNG (max 15MB)
                 </p>
+
+                {/* Display validation error */}
+                {error && (
+                  <p className="text-destructive text-[12px] font-medium">
+                    {error}
+                  </p>
+                )}
               </div>
             </FormControl>
             {des && <FormDescription>{des}</FormDescription>}

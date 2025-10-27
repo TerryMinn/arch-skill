@@ -67,8 +67,8 @@ export const createAgentWithImage = async (
     let agentProfileUrl = "";
 
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
-      const uploaded = await uploadFile(imageFile);
-      agentProfileUrl = uploaded.name;
+      const uploaded = await uploadFile(imageFile, "agent");
+      agentProfileUrl = uploaded;
     }
 
     payload.formData.append("agentProfileUrl", agentProfileUrl);
@@ -97,8 +97,8 @@ export const updateUserWithImage = async (
     let imageUrl = "";
 
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
-      const uploaded = await uploadFile(imageFile);
-      imageUrl = uploaded.name;
+      const uploaded = await uploadFile(imageFile, "user");
+      imageUrl = uploaded;
     }
 
     const userFormData = new FormData();
@@ -136,8 +136,8 @@ export const createUserWithImage = async (
     let imageUrl = "";
 
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
-      const uploaded = await uploadFile(imageFile);
-      imageUrl = uploaded.name;
+      const uploaded = await uploadFile(imageFile, "user");
+      imageUrl = uploaded;
     }
 
     const userFormData = new FormData();
@@ -174,8 +174,8 @@ export const updateAgentWithImage = async (
     let agentProfileUrl = "";
 
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
-      const uploaded = await uploadFile(imageFile);
-      agentProfileUrl = uploaded.name;
+      const uploaded = await uploadFile(imageFile, "agent");
+      agentProfileUrl = uploaded;
     }
 
     payload.formData.append("agentProfileUrl", agentProfileUrl);

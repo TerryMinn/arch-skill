@@ -98,7 +98,7 @@ export const createAgentAction = async (
       data: {
         agentPhoneNumber: payload.agentPhoneNumber as string,
         agentProfileUrl: payload.agentProfileUrl
-          ? `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.agentProfileUrl}`
+          ? (payload.agentProfileUrl as string)
           : user.image || "https://github.com/shadcn.png",
         bio: payload.bio as string,
         companyName: payload.companyName as string,
@@ -193,7 +193,7 @@ export const updateAgentAction = async (
     };
 
     if (payload.agentProfileUrl) {
-      updatedData.agentProfileUrl = `${process.env.OBJ_API_URL}/${process.env.OBJ_BUCKET}/user/${payload.agentProfileUrl}`;
+      updatedData.agentProfileUrl = payload.agentProfileUrl as string;
     }
 
     const updatedAgent = await db.agent.update({
