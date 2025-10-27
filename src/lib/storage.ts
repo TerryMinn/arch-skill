@@ -1,20 +1,29 @@
-"use server";
+"use client";
 
-export async function uploadFile(file: File) {
-  const formData = new FormData();
-  formData.append("file", file);
+export const uploadFile = async (file: File, category = "all") => {
+  try {
+    const data = new FormData();
+    data.append("file", file);
+    data.append("category", category);
 
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_OBJ_API}${process.env.NEXT_PUBLIC_OBJ_BUCKET}/user/${file.name}`,
-    {
+    const res = await fetch("/api/upload", {
       method: "POST",
-      body: formData,
+      body: data,
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json();
+      console.error("Upload failed:", errorData);
+      throw new Error(
+        errorData.message || `Upload failed with status: ${res.status}`
+      );
     }
-  );
 
-  if (!res.ok) {
-    throw new Error("Upload failed");
+    const result = await res.json();
+
+    return result.url;
+  } catch (error) {
+    console.error("Upload process failed:", error);
+    throw error;
   }
-
-  return await res.json(); // SeaweedFS will return file info
-}
+};

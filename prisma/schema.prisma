@@ -15,6 +15,12 @@ enum PriceRange {
   ABOVE_200000
 }
 
+enum PropertyStatus {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
 enum AreaType {
   CONDO
   APARTMENT
@@ -312,6 +318,8 @@ model Properties {
   nearByPlace      String
   socialLinks      String[]
   isPublish        Boolean
+  
+  status PropertyStatus @default(PENDING)
 
   createdById String
   createdBy   User   @relation("PropertyCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)

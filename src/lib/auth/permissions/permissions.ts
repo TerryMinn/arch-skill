@@ -3,17 +3,20 @@ import { createAccessControl } from "better-auth/plugins/access";
 
 export const statement = {
   ...defaultStatements,
-  agent: ["create", "update", "delete"], // <-- Permissions available for created roles
+  agent: ["create", "update", "delete"],
+  property: ["change-status"],
 } as const;
 
 export const ac = createAccessControl(statement);
 
 export const adminRole = ac.newRole({
   agent: ["create", "update", "delete"],
+  property: ["change-status"],
   ...adminAc.statements,
 });
 
 export const userRole = ac.newRole({
   user: ["list"],
   agent: [],
+  property: [],
 });

@@ -67,8 +67,8 @@ export const createAgentWithImage = async (
     let agentProfileUrl = "";
 
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
-      const uploaded = await uploadFile(imageFile);
-      agentProfileUrl = uploaded.name;
+      const uploaded = await uploadFile(imageFile, "agent");
+      agentProfileUrl = uploaded;
     }
 
     payload.formData.append("agentProfileUrl", agentProfileUrl);
@@ -97,8 +97,8 @@ export const updateUserWithImage = async (
     let imageUrl = "";
 
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
-      const uploaded = await uploadFile(imageFile);
-      imageUrl = uploaded.name;
+      const uploaded = await uploadFile(imageFile, "user");
+      imageUrl = uploaded;
     }
 
     const userFormData = new FormData();
@@ -136,8 +136,8 @@ export const createUserWithImage = async (
     let imageUrl = "";
 
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
-      const uploaded = await uploadFile(imageFile);
-      imageUrl = uploaded.name;
+      const uploaded = await uploadFile(imageFile, "user");
+      imageUrl = uploaded;
     }
 
     const userFormData = new FormData();
@@ -174,8 +174,8 @@ export const updateAgentWithImage = async (
     let agentProfileUrl = "";
 
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
-      const uploaded = await uploadFile(imageFile);
-      agentProfileUrl = uploaded.name;
+      const uploaded = await uploadFile(imageFile, "agent");
+      agentProfileUrl = uploaded;
     }
 
     payload.formData.append("agentProfileUrl", agentProfileUrl);
@@ -192,4 +192,11 @@ export const updateAgentWithImage = async (
         error instanceof Error ? error.message : "Failed to create agent",
     };
   }
+};
+
+export const getOrdinalSuffix = (floor: number) => {
+  if (floor === 1) return "st";
+  if (floor === 2) return "nd";
+  if (floor === 3) return "rd";
+  return "th";
 };
