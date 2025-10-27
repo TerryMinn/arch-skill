@@ -15,9 +15,9 @@ import { startTransition, useActionState, useState } from "react";
 import { usePropertyColumns } from "./use-property-column";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  approvePropertyMutation,
+  approvePropertyAction,
   getPropertiesAction,
-  rejectPropertyMutation,
+  rejectPropertyAction,
 } from "@/actions/property.actions";
 import { Properties } from "@/generated/prisma";
 import useToast from "@/hooks/use-toast";
@@ -84,7 +84,7 @@ export const usePropertyQuery = ({
   return { table, isLoading };
 };
 
-export const useApprovePropertyMutation = ({
+export const useApprovePropertyMutate = ({
   property,
   onOpenChange,
 }: PropsType) => {
@@ -93,7 +93,7 @@ export const useApprovePropertyMutation = ({
   const queryParams = useSearchParams();
   const query = getQueryParam(queryParams) as PaginationQuery;
 
-  const [state, formAction] = useActionState(approvePropertyMutation, {
+  const [state, formAction] = useActionState(approvePropertyAction, {
     success: false,
     message: "",
   });
@@ -133,7 +133,7 @@ export const useApprovePropertyMutation = ({
   return { onSubmit };
 };
 
-export const useRejectPropertyMutation = ({
+export const useRejectPropertyMutate = ({
   property,
   onOpenChange,
 }: PropsType) => {
@@ -142,7 +142,7 @@ export const useRejectPropertyMutation = ({
   const queryParams = useSearchParams();
   const query = getQueryParam(queryParams) as PaginationQuery;
 
-  const [state, formAction] = useActionState(rejectPropertyMutation, {
+  const [state, formAction] = useActionState(rejectPropertyAction, {
     success: false,
     message: "",
   });

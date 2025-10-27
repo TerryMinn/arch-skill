@@ -1,7 +1,7 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { Properties } from "@/generated/prisma";
 import { usePropertyStore } from "../../stores/use-property-store";
-import { useApprovePropertyMutation } from "../../hooks/use-property-view-model";
+import { useApprovePropertyMutate } from "../../hooks/use-property-view-model";
 
 const ApprovePropertyModel = () => {
   const { toApprove, setToApprove } = usePropertyStore();
@@ -10,7 +10,7 @@ const ApprovePropertyModel = () => {
     setToApprove(null);
   };
 
-  const { onSubmit } = useApprovePropertyMutation({
+  const { onSubmit } = useApprovePropertyMutate({
     onOpenChange,
     property: toApprove as Properties,
   });

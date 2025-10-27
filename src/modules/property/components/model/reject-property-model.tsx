@@ -1,7 +1,7 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { Properties } from "@/generated/prisma";
 import { usePropertyStore } from "../../stores/use-property-store";
-import { useRejectPropertyMutation } from "../../hooks/use-property-view-model";
+import { useRejectPropertyMutate } from "../../hooks/use-property-view-model";
 
 const RejectPropertyModel = () => {
   const { toReject, setToReject } = usePropertyStore();
@@ -10,7 +10,7 @@ const RejectPropertyModel = () => {
     setToReject(null);
   };
 
-  const { onSubmit } = useRejectPropertyMutation({
+  const { onSubmit } = useRejectPropertyMutate({
     onOpenChange,
     property: toReject as Properties,
   });

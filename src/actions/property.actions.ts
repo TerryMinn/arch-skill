@@ -30,7 +30,12 @@ export const getPropertiesAction = async (
   const [properties, total] = await Promise.all([
     db.properties.findMany({
       where: {
-        AND: [...filters, isOnlyPending ? { status: "PENDING" } : {}],
+        AND: [
+          ...filters,
+          isOnlyPending
+            ? { status: "PENDING" }
+            : { NOT: { status: "PENDING" } },
+        ],
       },
       take: Number(limit),
       skip: skip,
@@ -41,7 +46,12 @@ export const getPropertiesAction = async (
     }),
     db.properties.count({
       where: {
-        AND: [...filters, isOnlyPending ? { status: "PENDING" } : {}],
+        AND: [
+          ...filters,
+          isOnlyPending
+            ? { status: "PENDING" }
+            : { NOT: { status: "PENDING" } },
+        ],
       },
     }),
   ]);
@@ -60,7 +70,7 @@ export const getPropertiesAction = async (
   return result;
 };
 
-export const approvePropertyMutation = async (
+export const approvePropertyAction = async (
   state: ActionState,
   propertyId: string
 ) => {
@@ -96,7 +106,7 @@ export const approvePropertyMutation = async (
   }
 };
 
-export const rejectPropertyMutation = async (
+export const rejectPropertyAction = async (
   state: ActionState,
   propertyId: string
 ) => {

@@ -8,7 +8,11 @@ import React from "react";
 import { getPropertiesAction } from "@/actions/property.actions";
 import PropertyTable from "./property-table.client";
 
-const PropertyList = async ({ isOnlyPending }: { isOnlyPending?: boolean }) => {
+const PropertyList = async ({
+  isOnlyPending = false,
+}: {
+  isOnlyPending?: boolean;
+}) => {
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
