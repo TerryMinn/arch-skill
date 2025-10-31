@@ -7,8 +7,6 @@ import { authClient } from "@/lib/auth/auth-client";
 const NavHeader = () => {
   const { isPending, data: session, error } = authClient.useSession();
 
-  console.log(error);
-
   return (
     <SidebarMenu>
       <SidebarMenuItem>
