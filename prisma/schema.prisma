@@ -8,6 +8,323 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model User {
+  id                String          @id
+  name              String
+  email             String          @unique
+  emailVerified     Boolean
+  image             String?
+  createdAt         DateTime
+  updatedAt         DateTime
+  phone             String          @unique
+  banExpires        DateTime?
+  banReason         String?
+  banned            Boolean?        @default(false)
+  isAgent           Boolean         @default(false)
+  role              String?
+  createdProperties Properties[]    @relation("PropertyCreaterRelation")
+  accounts          Account[]
+  createdAgents     Agent[]         @relation("AgentCreaterRelation")
+  agent             Agent?          @relation("AgentUserRelation")
+  savedProperty     SavedProperty[]
+  sessions          Session[]
+  transactions      Transactions[]
+
+  @@index([createdAt])
+  @@index([updatedAt])
+  @@map("user")
+}
+
+model Session {
+  id             String   @id
+  expiresAt      DateTime
+  token          String   @unique
+  createdAt      DateTime
+  updatedAt      DateTime
+  ipAddress      String?
+  userAgent      String?
+  userId         String
+  impersonatedBy String?
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime
+  updatedAt             DateTime
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([providerId])
+  @@map("account")
+}
+
+model Verification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime?
+  updatedAt  DateTime?
+
+  @@index([identifier])
+  @@index([expiresAt])
+  @@map("verification")
+}
+
+model Agent {
+  id                 String               @id @default(uuid())
+  name               String
+  userId             String               @unique
+  createdById        String
+  agentPhoneNumber   String
+  license            String
+  idNumber           String
+  companyName        String
+  experienceYears    Int
+  agentProfileUrl    String
+  urls               Json
+  bio                String
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  AgentPropertyTypes AgentPropertyTypes[]
+  AgentRegions       AgentRegions[]
+  createdBy          User                 @relation("AgentCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
+  user               User                 @relation("AgentUserRelation", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@index([updatedAt])
+  @@index([companyName])
+  @@map("agents")
+}
+
+model PropertyType {
+  id                 String               @id @default(uuid())
+  name               String
+  slug               String
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  Properties         Properties[]
+  AgentPropertyTypes AgentPropertyTypes[]
+
+  @@index([slug])
+  @@map("property_types")
+}
+
+model Region {
+  id                 String            @id @default(uuid())
+  name               String
+  slug               String
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  parentId           String?
+  RegionalProperties PropertyRegions[] @relation("Region")
+  CityProperties     PropertyRegions[] @relation("City")
+  AgentRegions       AgentRegions[]
+  parent             Region?           @relation("RegionHierarchy", fields: [parentId], references: [id])
+  children           Region[]          @relation("RegionHierarchy")
+
+  @@index([slug])
+  @@index([parentId])
+  @@map("regions")
+}
+
+model AgentRegions {
+  id        String   @id @default(uuid())
+  agentId   String
+  regionId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  agent     Agent    @relation(fields: [agentId], references: [id])
+  region    Region   @relation(fields: [regionId], references: [id])
+
+  @@index([agentId])
+  @@index([regionId])
+  @@map("agent_regions")
+}
+
+model AgentPropertyTypes {
+  id             String       @id @default(uuid())
+  agentId        String
+  propertyTypeId String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  agent          Agent        @relation(fields: [agentId], references: [id])
+  propertyType   PropertyType @relation(fields: [propertyTypeId], references: [id])
+
+  @@index([agentId])
+  @@index([propertyTypeId])
+  @@map("agent_property_types")
+}
+
+model PropertyRegions {
+  id           String      @id @default(uuid())
+  regionId     String
+  townShipId   String
+  googleMapUrl String
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  properties   Properties?
+  region       Region      @relation("Region", fields: [regionId], references: [id])
+  townShip     Region      @relation("City", fields: [townShipId], references: [id])
+
+  @@index([regionId])
+  @@index([townShipId])
+}
+
+model PaymentPlan {
+  id            String           @id @default(uuid())
+  percentage    BigInt
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  propertyPrice PropertyPrices[]
+}
+
+model PropertyPrices {
+  id            String      @id @default(uuid())
+  isNegotiable  Boolean
+  priceRange    PriceRange
+  price         BigInt
+  pricePerFt    BigInt?
+  pricePerArca  BigInt?
+  paymentPlanId String
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  property      Properties?
+  paymentPlan   PaymentPlan @relation(fields: [paymentPlanId], references: [id])
+
+  @@index([price])
+  @@index([priceRange])
+  @@index([paymentPlanId])
+}
+
+model PropertyImages {
+  id         String     @id @default(uuid())
+  imageUrl   String
+  isCover    Boolean
+  order      Int
+  propertyId String
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  property   Properties @relation(fields: [propertyId], references: [id])
+
+  @@index([propertyId])
+  @@index([isCover])
+}
+
+model Properties {
+  id                  String                 @id @default(uuid())
+  propertyTypeId      String
+  propertyPriceId     String                 @unique
+  propertyRegionId    String                 @unique
+  propertyVideo       String?
+  title               String
+  description         String
+  areaType            AreaType
+  furnish             FurnishType
+  bedRooms            BedAndBathRooms
+  bathRooms           BedAndBathRooms
+  floorLevel          Int
+  ownerShip           OwnerShip
+  sellerName          String
+  contactNo           String
+  email               String
+  contactTime         DateTime
+  facilities          String[]
+  nearByPlace         String
+  socialLinks         String[]
+  isPublish           Boolean
+  status              PropertyStatus         @default(PENDING)
+  type                PropertyOrderType      @default(SALE)
+  createdById         String
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+  createdBy           User                   @relation("PropertyCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
+  propertyPrice       PropertyPrices         @relation(fields: [propertyPriceId], references: [id])
+  propertyRegion      PropertyRegions        @relation(fields: [propertyRegionId], references: [id])
+  propertyType        PropertyType           @relation(fields: [propertyTypeId], references: [id])
+  propertyImages      PropertyImages[]
+  propertyTransaction PropertyTransacations?
+  savedProperty       SavedProperty[]
+
+  @@index([propertyTypeId])
+  @@index([createdById])
+  @@index([isPublish])
+  @@index([areaType])
+  @@index([createdAt])
+  @@index([updatedAt])
+}
+
+model SavedProperty {
+  id         String     @id @default(uuid())
+  saveUserId String
+  propertyId String
+  createdAt  DateTime   @default(now())
+  property   Properties @relation(fields: [propertyId], references: [id])
+  user       User       @relation(fields: [saveUserId], references: [id])
+
+  @@index([saveUserId])
+  @@index([propertyId])
+  @@map("saved_properties")
+}
+
+model Transactions {
+  id                  String                 @id @default(uuid())
+  createdBy           String
+  amount              BigInt
+  transactionId       String
+  phoneNumber         String
+  customerName        String
+  documentUrl         String
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+  paymentSystemId     String
+  propertyTransaction PropertyTransacations?
+  user                User                   @relation(fields: [createdBy], references: [id])
+  PaymentSystem       PaymentSystem          @relation(fields: [paymentSystemId], references: [id])
+
+  @@index([createdBy])
+  @@map("transactions")
+}
+
+model PropertyTransacations {
+  id            String          @id @default(uuid())
+  propertyId    String          @unique
+  plan          PaymentPlanType
+  transactionId String          @unique
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  property      Properties      @relation(fields: [propertyId], references: [id])
+  transaction   Transactions    @relation(fields: [transactionId], references: [id])
+
+  @@index([propertyId])
+  @@map("property_transacations")
+}
+
+model PaymentSystem {
+  id            String         @id
+  name          String
+  qr            String
+  accountNumber String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime
+  transactions  Transactions[]
+}
+
 enum PriceRange {
   BELOW_50000
   B_50000_100000
@@ -57,355 +374,4 @@ enum PropertyOrderType {
 enum PaymentPlanType {
   NORMAL
   PREMIUM
-}
-
-enum PaymentSystemType {
-  KPAY
-  WAVE_PAY
-}
-
-model User {
-  id                String       @id
-  name              String
-  email             String       @unique
-  emailVerified     Boolean
-  image             String?
-  createdAt         DateTime
-  updatedAt         DateTime
-  phone             String       @unique
-  accounts          Account[]
-  sessions          Session[]
-  agent             Agent?       @relation("AgentUserRelation")
-  createdAgents     Agent[]      @relation("AgentCreaterRelation")
-  createdProperties Properties[] @relation("PropertyCreaterRelation")
-
-  isAgent       Boolean         @default(false)
-  role          String?
-  banned        Boolean?        @default(false)
-  banReason     String?
-  banExpires    DateTime?
-  savedProperty SavedProperty[]
-  transactions  Transactions[]
-
-  @@index([createdAt])
-  @@index([updatedAt])
-  @@map("user")
-}
-
-model Session {
-  id        String   @id
-  expiresAt DateTime
-  token     String   @unique
-  createdAt DateTime
-  updatedAt DateTime
-  ipAddress String?
-  userAgent String?
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  impersonatedBy String?
-
-  @@index([userId])
-  @@index([expiresAt])
-  @@map("session")
-}
-
-model Account {
-  id                    String    @id
-  accountId             String
-  providerId            String
-  userId                String
-  accessToken           String?
-  refreshToken          String?
-  idToken               String?
-  accessTokenExpiresAt  DateTime?
-  refreshTokenExpiresAt DateTime?
-  scope                 String?
-  password              String?
-  createdAt             DateTime
-  updatedAt             DateTime
-  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
-  @@index([providerId])
-  @@map("account")
-}
-
-model Verification {
-  id         String    @id
-  identifier String
-  value      String
-  expiresAt  DateTime
-  createdAt  DateTime?
-  updatedAt  DateTime?
-
-  @@index([identifier])
-  @@index([expiresAt])
-  @@map("verification")
-}
-
-model Agent {
-  id     String @id @default(uuid())
-  name   String
-  userId String @unique
-  user   User   @relation("AgentUserRelation", fields: [userId], references: [id], onDelete: Cascade)
-
-  createdById String
-  createdBy   User   @relation("AgentCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
-
-  agentPhoneNumber   String
-  license            String
-  idNumber           String
-  companyName        String
-  experienceYears    Int
-  agentProfileUrl    String
-  urls               Json
-  bio                String
-  createdAt          DateTime             @default(now())
-  updatedAt          DateTime             @updatedAt
-  AgentRegions       AgentRegions[]
-  AgentPropertyTypes AgentPropertyTypes[]
-
-  @@index([createdAt])
-  @@index([updatedAt])
-  @@index([companyName])
-  @@map("agents")
-}
-
-model PropertyType {
-  id                 String               @id @default(uuid())
-  name               String
-  slug               String
-  createdAt          DateTime             @default(now())
-  updatedAt          DateTime             @updatedAt
-  AgentPropertyTypes AgentPropertyTypes[]
-  Properties         Properties[]
-
-  @@index([slug])
-  @@map("property_types")
-}
-
-model Region {
-  id                 String            @id @default(uuid())
-  name               String
-  slug               String
-  createdAt          DateTime          @default(now())
-  updatedAt          DateTime          @updatedAt
-  parentId           String?
-  parent             Region?           @relation("RegionHierarchy", fields: [parentId], references: [id])
-  children           Region[]          @relation("RegionHierarchy")
-  AgentRegions       AgentRegions[]
-  RegionalProperties PropertyRegions[] @relation("Region")
-  CityProperties     PropertyRegions[] @relation("City")
-
-  @@index([slug])
-  @@index([parentId])
-  @@map("regions")
-}
-
-model AgentRegions {
-  id       String @id @default(uuid())
-  agentId  String
-  regionId String
-  agent    Agent  @relation(fields: [agentId], references: [id])
-  region   Region @relation(fields: [regionId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([agentId])
-  @@index([regionId])
-  @@map("agent_regions")
-}
-
-model AgentPropertyTypes {
-  id             String @id @default(uuid())
-  agentId        String
-  propertyTypeId String
-
-  agent        Agent        @relation(fields: [agentId], references: [id])
-  propertyType PropertyType @relation(fields: [propertyTypeId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([agentId])
-  @@index([propertyTypeId])
-  @@map("agent_property_types")
-}
-
-model PropertyRegions {
-  id String @id @default(uuid())
-
-  regionId String
-  region   Region @relation("Region", fields: [regionId], references: [id])
-
-  townShipId String
-  townShip   Region @relation("City", fields: [townShipId], references: [id])
-
-  properties Properties?
-
-  googleMapUrl String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-
-  @@index([regionId])
-  @@index([townShipId])
-}
-
-model PaymentPlan {
-  id String @id @default(uuid())
-
-  percentage BigInt
-  propertyPrice PropertyPrices[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model PropertyPrices {
-  id String @id @default(uuid())
-
-  property     Properties?
-  isNegotiable Boolean
-  priceRange   PriceRange
-
-  price BigInt
-
-  pricePerFt   BigInt?
-  pricePerArca BigInt?
-
-  paymentPlanId String
-  paymentPlan   PaymentPlan @relation(fields: [paymentPlanId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([price])
-  @@index([priceRange])
-  @@index([paymentPlanId])
-}
-
-model PropertyImages {
-  id String @id @default(uuid())
-
-  imageUrl String
-  isCover  Boolean
-  order    Int
-
-  propertyId String
-  property   Properties @relation(fields: [propertyId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([propertyId])
-  @@index([isCover])
-}
-
-model Properties {
-  id String @id @default(uuid())
-
-  propertyTypeId String
-  propertyType   PropertyType @relation(fields: [propertyTypeId], references: [id])
-
-  propertyPriceId String         @unique
-  propertyPrice   PropertyPrices @relation(fields: [propertyPriceId], references: [id])
-
-  propertyRegionId String          @unique
-  propertyRegion   PropertyRegions @relation(fields: [propertyRegionId], references: [id])
-
-  propertyImages PropertyImages[]
-
-  propertyVideo String?
-  title         String
-  description   String
-  areaType      AreaType
-  furnish       FurnishType
-  bedRooms      BedAndBathRooms
-  bathRooms     BedAndBathRooms
-  floorLevel    Int
-  ownerShip     OwnerShip
-  sellerName    String
-  contactNo     String
-  email         String
-  contactTime   DateTime
-  facilities    String[]
-  nearByPlace   String
-  socialLinks   String[]
-  isPublish     Boolean
-
-  status PropertyStatus    @default(PENDING)
-  type   PropertyOrderType @default(SALE)
-
-  createdById String
-  createdBy   User   @relation("PropertyCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
-
-  createdAt              DateTime                 @default(now())
-  updatedAt              DateTime                 @updatedAt
-  savedProperty          SavedProperty[]
-  propertyTransaction    PropertyTransacations?
-
-  @@index([propertyTypeId])
-  @@index([createdById])
-  @@index([isPublish])
-  @@index([areaType])
-  @@index([createdAt])
-  @@index([updatedAt])
-}
-
-model SavedProperty {
-  id String @id @default(uuid())
-
-  saveUserId String
-  user       User   @relation(fields: [saveUserId], references: [id])
-
-  propertyId String
-  property   Properties @relation(fields: [propertyId], references: [id])
-
-  createdAt DateTime @default(now())
-
-  @@index([saveUserId])
-  @@index([propertyId])
-  @@map("saved_properties")
-}
-
-model Transactions {
-  id String @id @default(uuid())
-
-  createdBy String
-  user      User   @relation(fields: [createdBy], references: [id])
-
-  paymentSystem PaymentSystemType
-  amount        BigInt
-  transactionId String
-  phoneNumber   String
-  customerName  String
-  documentUrl   String
-
-  propertyTransaction PropertyTransacations?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([createdBy])
-  @@map("transactions")
-}
-
-model PropertyTransacations {
-  id String @id @default(uuid())
-
-  propertyId String @unique
-  property   Properties @relation(fields: [propertyId], references: [id])
-
-  plan PaymentPlanType
-
-  transactionId String @unique
-  transaction   Transactions @relation(fields: [transactionId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([propertyId])
-  @@map("property_transacations")
 }
