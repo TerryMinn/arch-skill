@@ -8,67 +8,27 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum PriceRange {
-  BELOW_50000
-  B_50000_100000
-  B_100000_200000
-  ABOVE_200000
-}
-
-enum PropertyStatus {
-  APPROVED
-  PENDING
-  REJECTED
-}
-
-enum AreaType {
-  CONDO
-  APARTMENT
-  DETACHED_HOUSE
-  LAND
-  OFFICE
-}
-
-enum FurnishType {
-  FURNISHED
-  SEMI_FURNISHED
-  UNFURNISHED
-}
-
-enum BedAndBathRooms {
-  ONE
-  TWO
-  THREE
-  FOUR
-  ABOVE_FIVE
-}
-
-enum OwnerShip {
-  FREEHOLD
-  LEASEHOLD
-  GOVERNMENT_GRANT
-}
-
 model User {
-  id                String       @id
+  id                String          @id
   name              String
-  email             String       @unique
+  email             String          @unique
   emailVerified     Boolean
   image             String?
   createdAt         DateTime
   updatedAt         DateTime
-  phone             String       @unique
+  phone             String          @unique
+  banExpires        DateTime?
+  banReason         String?
+  banned            Boolean?        @default(false)
+  isAgent           Boolean         @default(false)
+  role              String?
+  createdProperties Properties[]    @relation("PropertyCreaterRelation")
   accounts          Account[]
+  createdAgents     Agent[]         @relation("AgentCreaterRelation")
+  agent             Agent?          @relation("AgentUserRelation")
+  savedProperty     SavedProperty[]
   sessions          Session[]
-  agent             Agent?       @relation("AgentUserRelation")
-  createdAgents     Agent[]      @relation("AgentCreaterRelation")
-  createdProperties Properties[] @relation("PropertyCreaterRelation")
-
-  isAgent    Boolean   @default(false)
-  role       String?
-  banned     Boolean?  @default(false)
-  banReason  String?
-  banExpires DateTime?
+  transactions      transactions[]
 
   @@index([createdAt])
   @@index([updatedAt])
@@ -76,17 +36,16 @@ model User {
 }
 
 model Session {
-  id        String   @id
-  expiresAt DateTime
-  token     String   @unique
-  createdAt DateTime
-  updatedAt DateTime
-  ipAddress String?
-  userAgent String?
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
+  id             String   @id
+  expiresAt      DateTime
+  token          String   @unique
+  createdAt      DateTime
+  updatedAt      DateTime
+  ipAddress      String?
+  userAgent      String?
+  userId         String
   impersonatedBy String?
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@index([expiresAt])
@@ -128,14 +87,10 @@ model Verification {
 }
 
 model Agent {
-  id     String @id @default(uuid())
-  name   String
-  userId String @unique
-  user   User   @relation("AgentUserRelation", fields: [userId], references: [id], onDelete: Cascade)
-
-  createdById String
-  createdBy   User   @relation("AgentCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
-
+  id                 String               @id @default(uuid())
+  name               String
+  userId             String               @unique
+  createdById        String
   agentPhoneNumber   String
   license            String
   idNumber           String
@@ -146,8 +101,10 @@ model Agent {
   bio                String
   createdAt          DateTime             @default(now())
   updatedAt          DateTime             @updatedAt
-  AgentRegions       AgentRegions[]
   AgentPropertyTypes AgentPropertyTypes[]
+  AgentRegions       AgentRegions[]
+  createdBy          User                 @relation("AgentCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
+  user               User                 @relation("AgentUserRelation", fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([createdAt])
   @@index([updatedAt])
@@ -161,8 +118,8 @@ model PropertyType {
   slug               String
   createdAt          DateTime             @default(now())
   updatedAt          DateTime             @updatedAt
-  AgentPropertyTypes AgentPropertyTypes[]
   Properties         Properties[]
+  AgentPropertyTypes AgentPropertyTypes[]
 
   @@index([slug])
   @@map("property_types")
@@ -175,11 +132,11 @@ model Region {
   createdAt          DateTime          @default(now())
   updatedAt          DateTime          @updatedAt
   parentId           String?
-  parent             Region?           @relation("RegionHierarchy", fields: [parentId], references: [id])
-  children           Region[]          @relation("RegionHierarchy")
-  AgentRegions       AgentRegions[]
   RegionalProperties PropertyRegions[] @relation("Region")
   CityProperties     PropertyRegions[] @relation("City")
+  AgentRegions       AgentRegions[]
+  parent             Region?           @relation("RegionHierarchy", fields: [parentId], references: [id])
+  children           Region[]          @relation("RegionHierarchy")
 
   @@index([slug])
   @@index([parentId])
@@ -187,14 +144,13 @@ model Region {
 }
 
 model AgentRegions {
-  id       String @id @default(uuid())
-  agentId  String
-  regionId String
-  agent    Agent  @relation(fields: [agentId], references: [id])
-  region   Region @relation(fields: [regionId], references: [id])
-
+  id        String   @id @default(uuid())
+  agentId   String
+  regionId  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  agent     Agent    @relation(fields: [agentId], references: [id])
+  region    Region   @relation(fields: [regionId], references: [id])
 
   @@index([agentId])
   @@index([regionId])
@@ -202,15 +158,13 @@ model AgentRegions {
 }
 
 model AgentPropertyTypes {
-  id             String @id @default(uuid())
+  id             String       @id @default(uuid())
   agentId        String
   propertyTypeId String
-
-  agent        Agent        @relation(fields: [agentId], references: [id])
-  propertyType PropertyType @relation(fields: [propertyTypeId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  agent          Agent        @relation(fields: [agentId], references: [id])
+  propertyType   PropertyType @relation(fields: [propertyTypeId], references: [id])
 
   @@index([agentId])
   @@index([propertyTypeId])
@@ -218,52 +172,40 @@ model AgentPropertyTypes {
 }
 
 model PropertyRegions {
-  id String @id @default(uuid())
-
-  regionId String
-  region   Region @relation("Region", fields: [regionId], references: [id])
-
-  townShipId String
-  townShip   Region @relation("City", fields: [townShipId], references: [id])
-
-  properties Properties?
-
+  id           String      @id @default(uuid())
+  regionId     String
+  townShipId   String
   googleMapUrl String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  properties   Properties?
+  region       Region      @relation("Region", fields: [regionId], references: [id])
+  townShip     Region      @relation("City", fields: [townShipId], references: [id])
 
   @@index([regionId])
   @@index([townShipId])
 }
 
 model PaymentPlan {
-  id String @id @default(uuid())
-
-  percentage BigInt
-
+  id            String           @id @default(uuid())
+  percentage    BigInt
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
   propertyPrice PropertyPrices[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 }
 
 model PropertyPrices {
-  id String @id @default(uuid())
-
-  property     Properties?
-  isNegotiable Boolean
-  priceRange   PriceRange
-
-  price        BigInt
-
-  pricePerFt   BigInt?
-  pricePerArca BigInt?
-
+  id            String      @id @default(uuid())
+  isNegotiable  Boolean
+  priceRange    PriceRange
+  price         BigInt
+  pricePerFt    BigInt?
+  pricePerArca  BigInt?
   paymentPlanId String
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  property      Properties?
   paymentPlan   PaymentPlan @relation(fields: [paymentPlanId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 
   @@index([price])
   @@index([priceRange])
@@ -271,61 +213,53 @@ model PropertyPrices {
 }
 
 model PropertyImages {
-  id String @id @default(uuid())
-
-  imageUrl String
-  isCover  Boolean
-  order    Int
-
+  id         String     @id @default(uuid())
+  imageUrl   String
+  isCover    Boolean
+  order      Int
   propertyId String
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
   property   Properties @relation(fields: [propertyId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 
   @@index([propertyId])
   @@index([isCover])
 }
 
 model Properties {
-  id String @id @default(uuid())
-
-  propertyTypeId String
-  propertyType   PropertyType @relation(fields: [propertyTypeId], references: [id])
-
-  propertyPriceId String         @unique
-  propertyPrice   PropertyPrices @relation(fields: [propertyPriceId], references: [id])
-
-  propertyRegionId String          @unique
-  propertyRegion   PropertyRegions @relation(fields: [propertyRegionId], references: [id])
-
-  propertyImages  PropertyImages[]
-
-  propertyVideo    String?
-  title            String
-  description      String
-  areaType         AreaType
-  furnish          FurnishType
-  bedRooms         BedAndBathRooms
-  bathRooms        BedAndBathRooms
-  floorLevel       Int
-  ownerShip        OwnerShip
-  sellerName       String
-  contactNo        String
-  email            String
-  contactTime      DateTime
-  facilities       String[]
-  nearByPlace      String
-  socialLinks      String[]
-  isPublish        Boolean
-  
-  status PropertyStatus @default(PENDING)
-
-  createdById String
-  createdBy   User   @relation("PropertyCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                     String                   @id @default(uuid())
+  propertyTypeId         String
+  propertyPriceId        String                   @unique
+  propertyRegionId       String                   @unique
+  propertyVideo          String?
+  title                  String
+  description            String
+  areaType               AreaType
+  furnish                FurnishType
+  bedRooms               BedAndBathRooms
+  bathRooms              BedAndBathRooms
+  floorLevel             Int
+  ownerShip              OwnerShip
+  sellerName             String
+  contactNo              String
+  email                  String
+  contactTime            DateTime
+  facilities             String[]
+  nearByPlace            String
+  socialLinks            String[]
+  isPublish              Boolean
+  status                 PropertyStatus           @default(PENDING)
+  type                   PropertyOrderType        @default(SALE)
+  createdById            String
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+  createdBy              User                     @relation("PropertyCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
+  propertyPrice          PropertyPrices           @relation(fields: [propertyPriceId], references: [id])
+  propertyRegion         PropertyRegions          @relation(fields: [propertyRegionId], references: [id])
+  propertyType           PropertyType             @relation(fields: [propertyTypeId], references: [id])
+  propertyImages         PropertyImages[]
+  property_transacations property_transacations[]
+  savedProperty          SavedProperty[]
 
   @@index([propertyTypeId])
   @@index([createdById])
@@ -333,4 +267,103 @@ model Properties {
   @@index([areaType])
   @@index([createdAt])
   @@index([updatedAt])
+}
+
+model SavedProperty {
+  id         String     @id @default(uuid())
+  saveUserId String
+  propertyId String
+  createdAt  DateTime   @default(now())
+  property   Properties @relation(fields: [propertyId], references: [id])
+  user       User       @relation(fields: [saveUserId], references: [id])
+
+  @@index([saveUserId])
+  @@index([propertyId])
+  @@map("saved_properties")
+}
+
+model transactions {
+  id                     String                  @id @default(uuid())
+  createdBy              String
+  paymentSystem          PaymentSystemType
+  amount                 BigInt
+  transactionId          String
+  phoneNumber            String
+  customerName           String
+  documentUrl            String
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  property_transacations property_transacations?
+  user                   User                    @relation(fields: [createdBy], references: [id])
+
+  @@index([createdBy])
+}
+
+model property_transacations {
+  id            String          @id @default(uuid())
+  propertyId    String
+  plan          PaymentPlanType
+  transactionId String          @unique
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  property      Properties      @relation(fields: [propertyId], references: [id])
+  transaction   transactions    @relation(fields: [transactionId], references: [id])
+
+  @@index([propertyId])
+}
+
+enum PriceRange {
+  BELOW_50000
+  B_50000_100000
+  B_100000_200000
+  ABOVE_200000
+}
+
+enum PropertyStatus {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+enum AreaType {
+  CONDO
+  APARTMENT
+  DETACHED_HOUSE
+  LAND
+  OFFICE
+}
+
+enum FurnishType {
+  FURNISHED
+  SEMI_FURNISHED
+  UNFURNISHED
+}
+
+enum BedAndBathRooms {
+  ONE
+  TWO
+  THREE
+  FOUR
+  ABOVE_FIVE
+}
+
+enum OwnerShip {
+  FREEHOLD
+  LEASEHOLD
+  GOVERNMENT_GRANT
+}
+
+enum PropertyOrderType {
+  RENT
+  SALE
+}
+
+enum PaymentPlanType {
+  NORMAL
+  PREMIUM
+}
+
+enum PaymentSystemType {
+  KPAY
+  WAVE_PAY
 }
