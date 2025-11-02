@@ -118,35 +118,10 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
       ),
       header: ({ column }) => <ColumnHeader column={column} title="Bio" />,
     },
-
-    {
-      accessorKey: "createdBy",
-      cell: (info) => {
-        const createdBy = info.getValue() as UserI;
-        return (
-          <div className="flex items-center gap-2 w-56 ">
-            <UserAvatar user={createdBy} />
-            <div>
-              <div className="flex items-center gap-2">
-                <p>{createdBy.name}</p>
-              </div>
-              <p className="text-[12px] text-muted-foreground">
-                {createdBy.email}
-              </p>
-            </div>
-          </div>
-        );
-      },
-      header: ({ column }) => (
-        <ColumnHeader column={column} title="Created By" />
-      ),
-    },
-
     {
       accessorKey: "urls",
       cell: (info) => {
         const urls = (info.getValue() as UrlsType) || [];
-
         return (
           <div className="w-56 line-clamp-1 text-wrap">
             {findSpecificProviderUrl("facebook", urls)?.url}
@@ -159,30 +134,42 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
     },
 
     {
-      accessorKey: "createdAt",
+      accessorKey: "createdBy",
       cell: (info) => {
-        const date = info.row.original.createdAt;
+        const createdBy = info.getValue() as UserI;
+        const createdAt = info.row.original.createdAt;
+
         return (
-          <div className="flex items-center gap-2 w-56">
-            <p className="text-[12px] text-muted-foreground">
-              {date!.toLocaleString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-                hour: "numeric",
-                minute: "2-digit",
-                hour12: true,
-              })}
-            </p>
+          <div className="flex items-center gap-2 w-64">
+            <UserAvatar user={createdBy} />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <p className="font-medium text-sm truncate">{createdBy.name}</p>
+              </div>
+              {/*<p className="text-[12px] text-muted-foreground truncate">
+                {createdBy.email}
+              </p>*/}
+              <p className="text-[11px] text-muted-foreground mt-0.5">
+                {createdAt
+                  ? new Date(createdAt).toLocaleString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                      hour: "numeric",
+                      minute: "2-digit",
+                      hour12: true,
+                    })
+                  : "N/A"}
+              </p>
+            </div>
           </div>
         );
       },
       header: ({ column }) => (
-        <ColumnHeader column={column} title="created At" />
+        <ColumnHeader column={column} title="Created By" />
       ),
-      enableSorting: false,
-      enableHiding: true,
     },
+
     {
       accessorKey: "id",
       cell: (info) => {
