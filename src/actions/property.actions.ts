@@ -42,7 +42,20 @@ export const getPropertiesAction = async (
       orderBy: {
         [sort_by as string]: sort_dir,
       },
-      include: { createdBy: true, propertyType: true, propertyPrice: true },
+      include: {
+        createdBy: true,
+        propertyType: true,
+        propertyPrice: true,
+        propertyTransaction: {
+          include: {
+            transaction: {
+              include: {
+                paymentSystem: true,
+              },
+            },
+          },
+        },
+      },
     }),
     db.properties.count({
       where: {

@@ -1,4 +1,9 @@
-import { Properties } from "@/generated/prisma";
+import {
+  PaymentSystem,
+  Properties,
+  PropertyTransacations,
+  Transactions,
+} from "@/generated/prisma";
 
 export interface ResponseProperty {
   data: Properties[];
@@ -8,4 +13,16 @@ export interface ResponseProperty {
     totalPages: number;
     totalItems: number;
   };
+}
+
+export interface CustomTransactions extends Transactions {
+  paymentSystem: PaymentSystem;
+}
+
+export interface CustomPropertyTransacationsType extends PropertyTransacations {
+  transaction: CustomTransactions;
+}
+
+export interface CustomPropertyType extends Properties {
+  propertyTransaction: CustomPropertyTransacationsType;
 }

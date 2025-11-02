@@ -15,6 +15,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
@@ -30,9 +31,11 @@ import {
   BED_BATH_ROOMS,
   FURNISH_TYPE,
 } from "@/constants/properties";
+import { CustomPropertyType } from "@/types/property";
+import StatusBadge from "../components/status-badge";
 
 export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
-  const { setToApprove, setToReject } = usePropertyStore();
+  const { setToApprove, setToReject, setToViewPayment } = usePropertyStore();
 
   return [
     {
@@ -151,19 +154,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
         const status = row.original.status;
         return (
           <div className="w-24 line-clamp-1 text-wrap">
-            {status === "APPROVED" ? (
-              <div className="bg-green-300/20 text-[12px] font-semibold px-2 py-1 text-green-600 w-fit rounded-full">
-                Approved
-              </div>
-            ) : status === "PENDING" ? (
-              <div className="bg-yellow-300/20 text-[12px] font-semibold px-2 py-1 text-yellow-600 w-fit rounded-full">
-                Pending
-              </div>
-            ) : (
-              <div className="bg-red-300/20 text-[12px] font-semibold px-2 py-1 text-red-600 w-fit rounded-full">
-                Rejected
-              </div>
-            )}
+            <StatusBadge status={status as string} />
           </div>
         );
       },
@@ -270,6 +261,19 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                 )}
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>Payment</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem
+                    data-test-id={"payment-view"}
+                    onClick={() =>
+                      setToViewPayment(row.original as CustomPropertyType)
+                    }
+                  >
+                    <Wand className="mr-2 h-4 w-4" />
+                    <span>View</span>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
