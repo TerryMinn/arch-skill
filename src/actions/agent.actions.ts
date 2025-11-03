@@ -37,7 +37,7 @@ export const getAgentsAction = async ({
       orderBy: {
         [sort_by as string]: sort_dir,
       },
-      include: { createdBy: true },
+      include: { createdBy: true, user: true },
     }),
     db.agent.count({
       where: {
@@ -62,7 +62,7 @@ export const getAgentsAction = async ({
 
 export const createAgentAction = async (
   state: ActionState,
-  body: { userId: string; formData: FormData }
+  body: { userId: string; formData: FormData },
 ) => {
   try {
     const session = await auth.api.getSession({
@@ -152,7 +152,7 @@ export const createAgentAction = async (
 
 export const updateAgentAction = async (
   state: ActionState,
-  body: { agentId: string; formData: FormData }
+  body: { agentId: string; formData: FormData },
 ) => {
   try {
     const hasPermission = await checkUserPermission({ agent: ["update"] });
@@ -219,7 +219,7 @@ export const updateAgentAction = async (
 
 export const deleteAgentAction = async (
   state: ActionState,
-  agentId: string
+  agentId: string,
 ) => {
   try {
     const hasPermission = await checkUserPermission({ agent: ["delete"] });
@@ -243,6 +243,78 @@ export const deleteAgentAction = async (
     return {
       message: (e as Error).message || "Failed to delete the agent",
       success: false,
+    };
+  }
+};
+
+export const approveAgentAction = async (
+  state: ActionState,
+  agentId: string,
+) => {
+  try {
+    const hasPermission = await checkUserPermission({
+      property: ["approve"],
+    });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to approve the agent");
+    }
+
+    const updatedAgent = await db.agent.update({
+      where: {
+        id: agentId,
+      },
+      data: {
+        approvalStatus: "APPROVED",
+      },
+    });
+    revalidatePath("/dashboard/agents");
+
+    return {
+      success: true,
+      message: "Successfully approved the agent",
+      data: updatedAgent,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message || "Failed to approve the agent",
+    };
+  }
+};
+
+export const rejectAgentAction = async (
+  state: ActionState,
+  agentId: string,
+) => {
+  try {
+    const hasPermission = await checkUserPermission({
+      property: ["reject"],
+    });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to reject the agent");
+    }
+
+    const updatedAgent = await db.agent.update({
+      where: {
+        id: agentId,
+      },
+      data: {
+        approvalStatus: "REJECTED",
+      },
+    });
+    revalidatePath("/dashboard/agents");
+
+    return {
+      success: true,
+      message: "Successfully rejected the agent",
+      data: updatedAgent,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message || "Failed to reject the agent",
     };
   }
 };

@@ -1,4 +1,4 @@
-import { Agent } from "@/generated/prisma";
+import { Agent, User } from "@/generated/prisma";
 import * as z from "zod";
 
 export const CreateAgentSchema = z.object({
@@ -65,8 +65,10 @@ export const CreateAgentSchema = z.object({
 
 export type CreateAgentType = z.infer<typeof CreateAgentSchema>;
 
+export type AgentWithUser = Agent & { user: User };
+
 export interface ResponseAgent {
-  data: Agent[];
+  data: AgentWithUser[];
   pagination: {
     currentPage: number;
     limit: number;

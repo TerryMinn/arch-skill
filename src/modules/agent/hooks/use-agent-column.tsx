@@ -1,12 +1,13 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Edit, MoreHorizontal, Trash } from "lucide-react";
+import { Ban, Edit, Eye, MoreHorizontal, Trash, Wand } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
@@ -19,9 +20,11 @@ import { UrlsType } from "@/types";
 import { findSpecificProviderUrl } from "@/lib/utils";
 import { UserI } from "@/types/user";
 import { UserAvatar } from "@/modules/user/components/user-avatar.client";
+import StatusBadge from "@/components/shared/status-badge";
 
 export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
-  const { setToDelete, setToEdit } = useAgentStore();
+  const { setToDelete, setToEdit, setToApprove, setToReject, setToViewDetail } =
+    useAgentStore();
 
   return [
     {
@@ -74,6 +77,18 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
       header: ({ column }) => (
         <ColumnHeader column={column} title="Company Name" />
       ),
+    },
+    {
+      accessorKey: "approvalStatus",
+      cell: ({ row }) => {
+        const status = row.original.approvalStatus;
+        return (
+          <div className="w-24 line-clamp-1 text-wrap">
+            <StatusBadge status={status as string} />
+          </div>
+        );
+      },
+      header: ({ column }) => <ColumnHeader column={column} title="Status" />,
     },
     {
       accessorKey: "license",
@@ -173,6 +188,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
     {
       accessorKey: "id",
       cell: (info) => {
+        const { row } = info;
         return (
           <div className="flex justify-end">
             <DropdownMenu>
@@ -204,6 +220,44 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
                   >
                     <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-red-800" />
                     <span className="text-red-600">Delete</span>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+
+                <DropdownMenuLabel>Status</DropdownMenuLabel>
+                {(row.original.approvalStatus == "PENDING" ||
+                  row.original.approvalStatus == "REJECTED") && (
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem
+                      data-test-id={"approvalStatus"}
+                      onClick={() => setToApprove(row.original)}
+                    >
+                      <Wand className="mr-2 h-4 w-4" />
+                      <span>Approve</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                )}
+                {(row.original.approvalStatus == "PENDING" ||
+                  row.original.approvalStatus == "APPROVED") && (
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem
+                      data-test-id={"reject"}
+                      onClick={() => setToReject(row.original)}
+                    >
+                      <Ban className="mr-2 h-4 w-4" />
+                      <span>Reject</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                )}
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>Detail Information</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem
+                    data-test-id={"information-view"}
+                    onClick={() => setToViewDetail(row.original)}
+                  >
+                    <Eye className="mr-2 h-4 w-4" />
+                    <span>View</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>

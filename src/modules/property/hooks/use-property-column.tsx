@@ -33,7 +33,7 @@ import {
   FURNISH_TYPE,
 } from "@/constants/properties";
 import { CustomPropertyType } from "@/types/property";
-import StatusBadge from "../components/status-badge";
+import StatusBadge from "../../../components/shared/status-badge";
 
 export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
   const { setToApprove, setToReject, setToViewPayment } = usePropertyStore();
