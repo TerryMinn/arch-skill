@@ -59,11 +59,6 @@ enum PaymentPlanType {
   PREMIUM
 }
 
-enum PaymentSystemType {
-  KPAY
-  WAVE_PAY
-}
-
 model User {
   id                String       @id
   name              String
@@ -256,7 +251,7 @@ model PropertyRegions {
 model PaymentPlan {
   id String @id @default(uuid())
 
-  percentage BigInt
+  percentage    BigInt
   propertyPrice PropertyPrices[]
 
   createdAt DateTime @default(now())
@@ -341,10 +336,10 @@ model Properties {
   createdById String
   createdBy   User   @relation("PropertyCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
 
-  createdAt              DateTime                 @default(now())
-  updatedAt              DateTime                 @updatedAt
-  savedProperty          SavedProperty[]
-  propertyTransaction    PropertyTransacations?
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+  savedProperty       SavedProperty[]
+  propertyTransaction PropertyTransacations?
 
   @@index([propertyTypeId])
   @@index([createdById])
@@ -370,13 +365,27 @@ model SavedProperty {
   @@map("saved_properties")
 }
 
+model PaymentSystem {
+  id String @id @default(uuid())
+
+  name          String
+  qr            String
+  accountNumber String
+
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  Transactions Transactions[]
+}
+
 model Transactions {
   id String @id @default(uuid())
 
   createdBy String
   user      User   @relation(fields: [createdBy], references: [id])
 
-  paymentSystem PaymentSystemType
+  paymentSystemId String
+  paymentSystem   PaymentSystem @relation(fields: [paymentSystemId], references: [id])
+
   amount        BigInt
   transactionId String
   phoneNumber   String
@@ -395,12 +404,12 @@ model Transactions {
 model PropertyTransacations {
   id String @id @default(uuid())
 
-  propertyId String @unique
+  propertyId String     @unique
   property   Properties @relation(fields: [propertyId], references: [id])
 
   plan PaymentPlanType
 
-  transactionId String @unique
+  transactionId String       @unique
   transaction   Transactions @relation(fields: [transactionId], references: [id])
 
   createdAt DateTime @default(now())

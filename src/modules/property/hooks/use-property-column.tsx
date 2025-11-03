@@ -8,6 +8,7 @@ import {
   Clock,
   Wand,
   Ban,
+  Eye,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -15,6 +16,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
@@ -30,9 +32,11 @@ import {
   BED_BATH_ROOMS,
   FURNISH_TYPE,
 } from "@/constants/properties";
+import { CustomPropertyType } from "@/types/property";
+import StatusBadge from "../components/status-badge";
 
 export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
-  const { setToApprove, setToReject } = usePropertyStore();
+  const { setToApprove, setToReject, setToViewPayment } = usePropertyStore();
 
   return [
     {
@@ -151,19 +155,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
         const status = row.original.status;
         return (
           <div className="w-24 line-clamp-1 text-wrap">
-            {status === "APPROVED" ? (
-              <div className="bg-green-300/20 text-[12px] font-semibold px-2 py-1 text-green-600 w-fit rounded-full">
-                Approved
-              </div>
-            ) : status === "PENDING" ? (
-              <div className="bg-yellow-300/20 text-[12px] font-semibold px-2 py-1 text-yellow-600 w-fit rounded-full">
-                Pending
-              </div>
-            ) : (
-              <div className="bg-red-300/20 text-[12px] font-semibold px-2 py-1 text-red-600 w-fit rounded-full">
-                Rejected
-              </div>
-            )}
+            <StatusBadge status={status as string} />
           </div>
         );
       },
@@ -185,15 +177,29 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
       accessorKey: "createdBy",
       cell: (info) => {
         const createdBy = info.getValue() as UserI;
+        const createdAt = info.row.original.createdAt;
+
         return (
-          <div className="flex items-center gap-2 w-56">
+          <div className="flex items-center gap-2 w-64">
             <UserAvatar user={createdBy} />
-            <div>
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <p className="text-sm">{createdBy.name}</p>
+                <p className="font-medium text-sm truncate">{createdBy.name}</p>
               </div>
-              <p className="text-[12px] text-muted-foreground">
+              {/*<p className="text-[12px] text-muted-foreground truncate">
                 {createdBy.email}
+              </p>*/}
+              <p className="text-[11px] text-muted-foreground mt-0.5">
+                {createdAt
+                  ? new Date(createdAt).toLocaleString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                      hour: "numeric",
+                      minute: "2-digit",
+                      hour12: true,
+                    })
+                  : "N/A"}
               </p>
             </div>
           </div>
@@ -202,31 +208,6 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
       header: ({ column }) => (
         <ColumnHeader column={column} title="Created By" />
       ),
-    },
-    {
-      accessorKey: "createdAt",
-      cell: ({ row }) => {
-        const date = row.original.createdAt;
-        return (
-          <div className="flex items-center gap-2 w-56">
-            <p className="text-[12px] text-muted-foreground">
-              {date.toLocaleString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-                hour: "numeric",
-                minute: "2-digit",
-                hour12: true,
-              })}
-            </p>
-          </div>
-        );
-      },
-      header: ({ column }) => (
-        <ColumnHeader column={column} title="Created At" />
-      ),
-      enableSorting: true,
-      enableHiding: true,
     },
     {
       accessorKey: "id",
@@ -270,6 +251,19 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                 )}
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>Payment</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem
+                    data-test-id={"payment-view"}
+                    onClick={() =>
+                      setToViewPayment(row.original as CustomPropertyType)
+                    }
+                  >
+                    <Eye className="mr-2 h-4 w-4" />
+                    <span>View</span>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
