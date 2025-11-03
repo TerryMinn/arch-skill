@@ -101,6 +101,7 @@ model Agent {
   bio                String
   createdAt          DateTime             @default(now())
   updatedAt          DateTime             @updatedAt
+  approvalStatus     AgentApprovalStatus  @default(PENDING)
   AgentPropertyTypes AgentPropertyTypes[]
   AgentRegions       AgentRegions[]
   createdBy          User                 @relation("AgentCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
@@ -295,7 +296,7 @@ model Transactions {
   paymentSystemId     String
   propertyTransaction PropertyTransacations?
   user                User                   @relation(fields: [createdBy], references: [id])
-  PaymentSystem       PaymentSystem          @relation(fields: [paymentSystemId], references: [id])
+  paymentSystem       PaymentSystem          @relation(fields: [paymentSystemId], references: [id])
 
   @@index([createdBy])
   @@map("transactions")
@@ -374,4 +375,10 @@ enum PropertyOrderType {
 enum PaymentPlanType {
   NORMAL
   PREMIUM
+}
+
+enum AgentApprovalStatus {
+  APPROVED
+  PENDING
+  REJECTED
 }
