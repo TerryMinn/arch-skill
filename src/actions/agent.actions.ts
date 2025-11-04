@@ -8,6 +8,9 @@ import { ActionState, PaginationQuery } from "@/types";
 import { CreateAgentSchema, CreateAgentType } from "@/types/agent";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
+import { sendEmail } from "@/lib/mails/email";
+import agentApprovalTemplate from "@/lib/mails/agent-approval-template";
+import agentRejectionTemplate from "@/lib/mails/agent-rejection-template";
 
 export const getAgentsAction = async ({
   limit = 10,
@@ -37,7 +40,7 @@ export const getAgentsAction = async ({
       orderBy: {
         [sort_by as string]: sort_dir,
       },
-      include: { createdBy: true },
+      include: { createdBy: true, user: true },
     }),
     db.agent.count({
       where: {
@@ -62,7 +65,7 @@ export const getAgentsAction = async ({
 
 export const createAgentAction = async (
   state: ActionState,
-  body: { userId: string; formData: FormData }
+  body: { userId: string; formData: FormData },
 ) => {
   try {
     const session = await auth.api.getSession({
@@ -114,6 +117,7 @@ export const createAgentAction = async (
         name: payload.name as string,
         userId: body.userId,
         createdById: session?.user.id as string,
+        approvalStatus: "APPROVED",
       },
     });
 
@@ -152,7 +156,7 @@ export const createAgentAction = async (
 
 export const updateAgentAction = async (
   state: ActionState,
-  body: { agentId: string; formData: FormData }
+  body: { agentId: string; formData: FormData },
 ) => {
   try {
     const hasPermission = await checkUserPermission({ agent: ["update"] });
@@ -219,7 +223,7 @@ export const updateAgentAction = async (
 
 export const deleteAgentAction = async (
   state: ActionState,
-  agentId: string
+  agentId: string,
 ) => {
   try {
     const hasPermission = await checkUserPermission({ agent: ["delete"] });
@@ -243,6 +247,114 @@ export const deleteAgentAction = async (
     return {
       message: (e as Error).message || "Failed to delete the agent",
       success: false,
+    };
+  }
+};
+
+export const approveAgentAction = async (
+  state: ActionState,
+  agentId: string,
+) => {
+  try {
+    const hasPermission = await checkUserPermission({
+      property: ["approve"],
+    });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to approve the agent");
+    }
+
+    const result = await db.$transaction(async (tx) => {
+      const updatedAgent = await tx.agent.update({
+        where: {
+          id: agentId,
+        },
+        data: {
+          approvalStatus: "APPROVED",
+        },
+        include: {
+          user: true,
+        },
+      });
+
+      const emailRes = await sendEmail({
+        content: await agentApprovalTemplate(updatedAgent.name),
+        subject: "Update on Your Agent Application - Hinthar Property",
+        to: updatedAgent.user.email,
+      });
+
+      if (!emailRes.ok) {
+        throw new Error("Failed to send approval email");
+      }
+
+      return updatedAgent;
+    });
+
+    revalidatePath("/dashboard/agents");
+
+    return {
+      success: true,
+      message: "Successfully approved the agent",
+      data: result,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message || "Failed to approve the agent",
+    };
+  }
+};
+
+export const rejectAgentAction = async (
+  state: ActionState,
+  agentId: string,
+) => {
+  try {
+    const hasPermission = await checkUserPermission({
+      property: ["reject"],
+    });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to reject the agent");
+    }
+
+    const result = await db.$transaction(async (tx) => {
+      const updatedAgent = await tx.agent.update({
+        where: {
+          id: agentId,
+        },
+        data: {
+          approvalStatus: "REJECTED",
+        },
+        include: {
+          user: true,
+        },
+      });
+
+      const emailRes = await sendEmail({
+        content: await agentRejectionTemplate(updatedAgent.name),
+        subject: "Update on Your Agent Application - Hinthar Property",
+        to: updatedAgent.user.email,
+      });
+
+      if (!emailRes.ok) {
+        throw new Error("Failed to send rejection email");
+      }
+
+      return updatedAgent;
+    });
+
+    revalidatePath("/dashboard/agents");
+
+    return {
+      success: true,
+      message: "Successfully rejected the agent",
+      data: result,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message || "Failed to reject the agent",
     };
   }
 };

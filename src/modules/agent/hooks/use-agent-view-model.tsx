@@ -18,7 +18,12 @@ import {
 } from "@/lib/utils";
 import { PaginationQuery, UrlsType } from "@/types";
 import { useAgentColumn } from "./use-agent-column";
-import { deleteAgentAction, getAgentsAction } from "@/actions/agent.actions";
+import {
+  approveAgentAction,
+  deleteAgentAction,
+  getAgentsAction,
+  rejectAgentAction,
+} from "@/actions/agent.actions";
 import useToast from "@/hooks/use-toast";
 import {
   CreateAgentSchema,
@@ -211,7 +216,7 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
                     },
                   ],
                 }
-              : ele
+              : ele,
           ),
         };
       });
@@ -239,4 +244,90 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
   };
 
   return { formData, onSubmit, disable, isPending };
+};
+
+export const useApproveAgentMutate = ({ agent, onOpenChange }: PropsType) => {
+  const queryClient = useQueryClient();
+
+  const queryParams = useSearchParams();
+  const query = getQueryParam(queryParams) as PaginationQuery;
+
+  const [state, formAction] = useActionState(approveAgentAction, {
+    success: false,
+    message: "",
+  });
+
+  useToast({ state });
+
+  const onSubmit = async () => {
+    const previousData = queryClient.getQueryData(["agent", {}]);
+
+    try {
+      queryClient.setQueryData(["agent", query], (preData: ResponseAgent) => {
+        return {
+          ...preData,
+          data: preData.data.map((ele) => {
+            return ele.id == agent.id
+              ? { ...ele, approvalStatus: "APPROVED" }
+              : ele;
+          }),
+        };
+      });
+
+      startTransition(() => {
+        formAction(agent.id);
+      });
+      onOpenChange();
+    } catch (error) {
+      console.log("Error:", error);
+      queryClient.setQueryData(["agent", query], previousData);
+    } finally {
+      queryClient.invalidateQueries({ queryKey: ["agent", query] });
+    }
+  };
+
+  return { onSubmit };
+};
+
+export const useRejectAgentMutate = ({ agent, onOpenChange }: PropsType) => {
+  const queryClient = useQueryClient();
+
+  const queryParams = useSearchParams();
+  const query = getQueryParam(queryParams) as PaginationQuery;
+
+  const [state, formAction] = useActionState(rejectAgentAction, {
+    success: false,
+    message: "",
+  });
+
+  useToast({ state });
+
+  const onSubmit = async () => {
+    const previousData = queryClient.getQueryData(["agent", {}]);
+
+    try {
+      queryClient.setQueryData(["agent", query], (preData: ResponseAgent) => {
+        return {
+          ...preData,
+          data: preData.data.map((ele) => {
+            return ele.id == agent.id
+              ? { ...ele, approvalStatus: "REJECTED" }
+              : ele;
+          }),
+        };
+      });
+
+      startTransition(() => {
+        formAction(agent.id);
+      });
+      onOpenChange();
+    } catch (error) {
+      console.log("Error:", error);
+      queryClient.setQueryData(["agent", query], previousData);
+    } finally {
+      queryClient.invalidateQueries({ queryKey: ["agent", query] });
+    }
+  };
+
+  return { onSubmit };
 };

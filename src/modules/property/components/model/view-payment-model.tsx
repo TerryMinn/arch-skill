@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePropertyStore } from "../../stores/use-property-store";
-import StatusBadge from "../status-badge";
 import {
   useApprovePropertyMutate,
   useRejectPropertyMutate,
@@ -16,6 +15,7 @@ import lgThumbnail from "lightgallery/plugins/thumbnail";
 import lgZoom from "lightgallery/plugins/zoom";
 import { InitDetail } from "lightgallery/lg-events";
 import { LightGallery as LG } from "lightgallery/lightgallery";
+import StatusBadge from "@/components/shared/status-badge";
 
 export default function ViewPaymentModel() {
   const { toViewPayment, setToViewPayment } = usePropertyStore();
