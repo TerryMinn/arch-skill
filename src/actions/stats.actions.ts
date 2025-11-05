@@ -216,13 +216,11 @@ export const getActivePropertyStatsAction = async () => {
   }
 };
 
-export async function getMonthlyRevenueAction() {
+export async function getMonthlyRevenueAction(year: number) {
   try {
-    const currentYear = new Date().getFullYear();
-
     const monthlyPromises = Array.from({ length: 12 }, async (_, i) => {
-      const monthStart = new Date(currentYear, i, 1);
-      const monthEnd = new Date(currentYear, i + 1, 1);
+      const monthStart = new Date(year, i, 1);
+      const monthEnd = new Date(year, i + 1, 1);
 
       const monthlySum = await db.transactions.aggregate({
         where: {

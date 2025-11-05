@@ -6,13 +6,32 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "./theme-switch.client";
 import AdminSearch from "../shared/admin-search";
+import Link from "next/link";
+import { SearchLinks } from "../shared/search-links";
 
 interface HeaderProps extends React.HTMLAttributes<HTMLElement> {
   fixed?: boolean;
   ref?: React.Ref<HTMLElement>;
 }
 
-const DashboardNav = ["Overview", "Product", " Settings", "Customer"];
+const DashboardNav = [
+  {
+    label: "Overview",
+    href: "/dashboard",
+  },
+  {
+    label: "Users",
+    href: "/dashboard/users",
+  },
+  {
+    label: "Properties",
+    href: "/dashboard/properties",
+  },
+  {
+    label: "Settings",
+    href: "/dashboard/settings/account",
+  },
+];
 
 const SideBarHeader = ({ className, fixed, ...props }: HeaderProps) => {
   const [offset, setOffset] = useState<number>(0);
@@ -37,7 +56,7 @@ const SideBarHeader = ({ className, fixed, ...props }: HeaderProps) => {
         "flex items-center gap-3 bg-background p-4 sm:gap-4",
         fixed && "header-fixed peer/header fixed z-50 w-[inherit] rounded-md",
         offset > 10 && fixed ? "shadow" : "shadow-none",
-        className
+        className,
       )}
       {...props}
     >
@@ -51,14 +70,15 @@ const SideBarHeader = ({ className, fixed, ...props }: HeaderProps) => {
         {isDashoard && (
           <div className="space-x-7 flex justify-center items-center">
             {DashboardNav.map((item, index) => (
-              <span
+              <Link
                 key={index}
+                href={item.href}
                 className={cn(
-                  "text-[14px] first:text-black first:dark:text-foreground font-medium text-neutral-500"
+                  "text-[14px] first:text-black first:dark:text-foreground font-medium text-neutral-500",
                 )}
               >
-                {item}
-              </span>
+                {item.label}
+              </Link>
             ))}
           </div>
         )}
@@ -68,11 +88,7 @@ const SideBarHeader = ({ className, fixed, ...props }: HeaderProps) => {
             isDashoard ? "justify-start" : "justify-between flex-1"
           }`}
         >
-          <AdminSearch
-            className="hidden lg:flex"
-            placeholder="Search..."
-            type="text"
-          />
+          <SearchLinks />
           <ThemeSwitch />
         </div>
       </div>

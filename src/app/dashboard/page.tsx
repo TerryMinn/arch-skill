@@ -3,14 +3,12 @@ import SectionHeader from "@/components/shared/section-header.server";
 import React, { Suspense } from "react";
 
 import GeneralStats from "@/modules/dashboard/components/general-stats.server";
-import {
-  OverViewRevenueCard,
-  OverViewRevenueCardSkeleton,
-} from "@/modules/dashboard/components/overview-revenue-card.server";
+import { OverViewRevenueCardSkeleton } from "@/modules/dashboard/components/overview-revenue-card.client";
 import {
   RecentPropertiesCard,
   RecentPropertiesCardSkeleton,
 } from "@/modules/dashboard/components/recent-properties-card.server";
+import OverViewRevenueServerCard from "@/modules/dashboard/components/overview-revenue-server-card.server";
 const Dashboard = () => {
   return (
     <div className="w-full h-full">
@@ -23,7 +21,7 @@ const Dashboard = () => {
         <GeneralStats />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
           <Suspense fallback={<OverViewRevenueCardSkeleton />}>
-            <OverViewRevenueCard />
+            <OverViewRevenueServerCard />
           </Suspense>
           <Suspense fallback={<RecentPropertiesCardSkeleton />}>
             <RecentPropertiesCard />

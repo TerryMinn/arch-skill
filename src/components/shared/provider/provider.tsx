@@ -10,6 +10,7 @@ import { ThemeProvider } from "./theme.provider";
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "sonner";
 import { CommingSoonProvider } from "./comming-soon.provider";
+import { SearchLinksProvider } from "./search-links.provider";
 
 type ProviderProps = {
   children: React.ReactNode;
@@ -43,10 +44,11 @@ const Provider = ({ children }: ProviderProps) => {
       <ReactQueryDevtools initialIsOpen={false} />
       <CommingSoonProvider>
         <ThemeProvider>
-          <NextTopLoader color="gray" />
-
-          {children}
-          <Toaster closeButton />
+          <SearchLinksProvider>
+            <NextTopLoader color="gray" />
+            {children}
+            <Toaster closeButton />
+          </SearchLinksProvider>
         </ThemeProvider>
       </CommingSoonProvider>
     </QueryClientProvider>
