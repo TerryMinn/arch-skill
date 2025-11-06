@@ -1,5 +1,6 @@
 "use server";
 
+import { UserHeaders } from "@/constants/csv";
 import { ResponseStatus } from "@/constants/status";
 import { auth } from "@/lib/auth/auth";
 import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
@@ -293,3 +294,51 @@ export const deleteUserAction = async (state: ActionState, userId: string) => {
     };
   }
 };
+
+export async function exportUsersCSVAction() {
+  try {
+    const users = await db.user.findMany({
+      include: {
+        agent: true,
+        transactions: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    const rows = users.map((user) => [
+      user.id,
+      `"${user.name.replace(/"/g, '""')}"`,
+      user.email,
+      user.phone,
+      user.emailVerified ? "Yes" : "No",
+      user.role || "N/A",
+      user.isAgent ? "Yes" : "No",
+      user.banned ? "Yes" : "No",
+      user.banReason ? `"${user.banReason.replace(/"/g, '""')}"` : "N/A",
+      user.banExpires ? new Date(user.banExpires).toLocaleDateString() : "N/A",
+      new Date(user.createdAt).toLocaleDateString(),
+      new Date(user.updatedAt).toLocaleDateString(),
+
+      user.transactions.length,
+      user.agent?.approvalStatus || "N/A",
+    ]);
+
+    const csvData = [
+      UserHeaders.join(","),
+      ...rows.map((row) => row.join(",")),
+    ].join("\n");
+    return {
+      success: true,
+      data: {
+        csvData,
+        filename: `users-export-${new Date().toISOString().split("T")[0]}.csv`,
+      },
+      message: "Successfully exported csv.",
+    };
+  } catch (error) {
+    console.error("Export error:", error);
+    return { success: false, message: "Failed to export users" };
+  }
+}
