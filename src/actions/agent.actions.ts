@@ -1,16 +1,17 @@
 "use server";
 
+import { AgentHeaders } from "@/constants/csv";
 import { ResponseStatus } from "@/constants/status";
 import { auth } from "@/lib/auth/auth";
-import db from "@/lib/db";
 import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
+import db from "@/lib/db";
+import agentApprovalTemplate from "@/lib/mails/agent-approval-template";
+import agentRejectionTemplate from "@/lib/mails/agent-rejection-template";
+import { sendEmail } from "@/lib/mails/email";
 import { ActionState, PaginationQuery } from "@/types";
 import { CreateAgentSchema, CreateAgentType } from "@/types/agent";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
-import { sendEmail } from "@/lib/mails/email";
-import agentApprovalTemplate from "@/lib/mails/agent-approval-template";
-import agentRejectionTemplate from "@/lib/mails/agent-rejection-template";
 
 export const getAgentsAction = async ({
   limit = 10,
@@ -65,7 +66,7 @@ export const getAgentsAction = async ({
 
 export const createAgentAction = async (
   state: ActionState,
-  body: { userId: string; formData: FormData },
+  body: { userId: string; formData: FormData }
 ) => {
   try {
     const session = await auth.api.getSession({
@@ -156,7 +157,7 @@ export const createAgentAction = async (
 
 export const updateAgentAction = async (
   state: ActionState,
-  body: { agentId: string; formData: FormData },
+  body: { agentId: string; formData: FormData }
 ) => {
   try {
     const hasPermission = await checkUserPermission({ agent: ["update"] });
@@ -223,7 +224,7 @@ export const updateAgentAction = async (
 
 export const deleteAgentAction = async (
   state: ActionState,
-  agentId: string,
+  agentId: string
 ) => {
   try {
     const hasPermission = await checkUserPermission({ agent: ["delete"] });
@@ -253,7 +254,7 @@ export const deleteAgentAction = async (
 
 export const approveAgentAction = async (
   state: ActionState,
-  agentId: string,
+  agentId: string
 ) => {
   try {
     const hasPermission = await checkUserPermission({
@@ -307,7 +308,7 @@ export const approveAgentAction = async (
 
 export const rejectAgentAction = async (
   state: ActionState,
-  agentId: string,
+  agentId: string
 ) => {
   try {
     const hasPermission = await checkUserPermission({
@@ -358,3 +359,94 @@ export const rejectAgentAction = async (
     };
   }
 };
+
+export async function exportAgentsCSVAction() {
+  try {
+    const agents = await db.agent.findMany({
+      include: {
+        createdBy: {
+          select: {
+            name: true,
+            email: true,
+          },
+        },
+        AgentPropertyTypes: {
+          include: {
+            propertyType: {
+              select: {
+                name: true,
+                slug: true,
+              },
+            },
+          },
+        },
+        AgentRegions: {
+          include: {
+            region: {
+              select: {
+                name: true,
+                slug: true,
+                parent: {
+                  select: {
+                    name: true,
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    const rows = agents.map((agent) => {
+      return [
+        agent.id,
+        `"${(agent.name || "").replace(/"/g, '""')}"`,
+        `"${(agent.companyName || "").replace(/"/g, '""')}"`,
+        `"${(agent.license || "").replace(/"/g, '""')}"`,
+        `"${(agent.idNumber || "").replace(/"/g, '""')}"`,
+        agent.agentPhoneNumber || "",
+        agent.experienceYears?.toString() || "0",
+        agent.approvalStatus || "",
+        `"${(agent.bio || "").replace(/"/g, '""').replace(/\n/g, " ").replace(/\r/g, " ")}"`,
+        `"${
+          agent.AgentPropertyTypes?.map((apt) => apt.propertyType.name).join(
+            "; "
+          ) || ""
+        }"`,
+        `"${agent.AgentRegions?.map((ar) => ar.region.name).join("; ") || ""}"`,
+        `"${
+          agent.AgentRegions?.map((ar) => ar.region.parent?.name).join("; ") ||
+          ""
+        }"`,
+        `"${(agent.createdBy?.name || "").replace(/"/g, '""')}"`,
+        agent.createdBy?.email || "",
+        new Date(agent.createdAt).toISOString().split("T")[0],
+        new Date(agent.updatedAt).toISOString().split("T")[0],
+        agent.agentProfileUrl || "",
+      ];
+    });
+
+    const csvContent = [
+      AgentHeaders.join(","),
+      ...rows.map((row) => row.join(",")),
+    ].join("\r\n");
+
+    const csvData = "\uFEFF" + csvContent;
+
+    return {
+      success: true,
+      data: {
+        csvData,
+        filename: `agents-export-${new Date().toISOString().split("T")[0]}.csv`,
+      },
+      message: "Successfully exported csv.",
+    };
+  } catch (error) {
+    console.error("Agent export error:", error);
+    return { success: false, message: "Failed to export agents" };
+  }
+}

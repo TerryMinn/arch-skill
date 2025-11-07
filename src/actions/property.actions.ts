@@ -1,5 +1,6 @@
 "use server";
 
+import { PropertyHeaders } from "@/constants/csv";
 import { ResponseStatus } from "@/constants/status";
 import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
@@ -154,3 +155,86 @@ export const rejectPropertyAction = async (
     };
   }
 };
+
+export async function exportPropertiesAction(isPending: boolean) {
+  try {
+    const properties = await db.properties.findMany({
+      where: {
+        status: isPending
+          ? "PENDING"
+          : {
+              not: "PENDING",
+            },
+      },
+      include: {
+        createdBy: {
+          select: {
+            name: true,
+            email: true,
+            phone: true,
+          },
+        },
+        propertyType: true,
+        propertyPrice: {
+          include: {
+            paymentPlan: true,
+          },
+        },
+        propertyRegion: {
+          include: {
+            region: true,
+            townShip: true,
+          },
+        },
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    const rows = properties.map((property) => {
+      return [
+        property.id,
+        `"${(property.title || "").replace(/"/g, '""')}"`,
+        property.propertyType?.name || "",
+        property.status || "",
+        property.type || "",
+        property.propertyPrice?.price?.toString() || "0",
+        "MMK", // Assuming currency is MMK
+        property.propertyPrice?.priceRange || "",
+        property.propertyPrice?.isNegotiable ? "Yes" : "No",
+        property.propertyRegion?.region?.name || "",
+        property.propertyRegion?.townShip?.name || "",
+        property.areaType || "",
+        property.furnish || "",
+        property.bedRooms || "",
+        property.bathRooms || "",
+        property.floorLevel?.toString() || "",
+        property.ownerShip || "",
+        `"${(property.sellerName || "").replace(/"/g, '""')}"`,
+        property.contactNo || "",
+        property.email || "",
+        property.isPublish ? "Yes" : "No",
+        `"${(property.createdBy?.name || "").replace(/"/g, '""')}"`,
+        new Date(property.createdAt).toISOString().split("T")[0],
+      ];
+    });
+
+    const csvData = [
+      PropertyHeaders.join(","),
+      ...rows.map((row) => row.join(",")),
+    ].join("\r\n");
+
+    return {
+      success: true,
+      data: {
+        csvData,
+        filename: `properties-export-${new Date().toISOString().split("T")[0]}.csv`,
+      },
+      message: "Successfully exported csv.",
+    };
+  } catch (error) {
+    console.error("Property export error:", error);
+    return { success: false, message: "Failed to export properties" };
+  }
+}
