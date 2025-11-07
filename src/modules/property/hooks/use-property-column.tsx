@@ -69,7 +69,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
             <p className="font-medium">{row.original.title}</p>
           </div>
           <p className="text-[12px] text-muted-foreground capitalize">
-            {AREA_TYPE[row.original.areaType].toLowerCase()} •{" "}
+            {/* {AREA_TYPE[row.original.areaType].toLowerCase()} •{" "} */}
             {FURNISH_TYPE[row.original.furnish].toLowerCase()}
           </p>
         </div>

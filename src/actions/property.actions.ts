@@ -205,7 +205,6 @@ export async function exportPropertiesAction(isPending: boolean) {
         property.propertyPrice?.isNegotiable ? "Yes" : "No",
         property.propertyRegion?.region?.name || "",
         property.propertyRegion?.townShip?.name || "",
-        property.areaType || "",
         property.furnish || "",
         property.bedRooms || "",
         property.bathRooms || "",

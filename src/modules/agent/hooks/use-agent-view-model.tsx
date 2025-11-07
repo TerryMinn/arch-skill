@@ -175,9 +175,20 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
     if (agent) {
       formData.reset({
         confirm: false,
-        ...agent,
-        facebookUrl: findSpecificProviderUrl("facebook", agent.urls as UrlsType)
-          ?.url,
+        name: agent.name || "",
+        agentPhoneNumber: agent.agentPhoneNumber || "",
+        license: agent.license || "",
+        idNumber: agent.idNumber || "",
+        companyName: agent.companyName ?? "",
+        experienceYears:
+          agent.experienceYears !== undefined && agent.experienceYears !== null
+            ? String(agent.experienceYears)
+            : "",
+        facebookUrl:
+          findSpecificProviderUrl("facebook", agent.urls as UrlsType)?.url ??
+          "",
+        bio: agent.bio ?? "",
+        agentProfileUrl: (agent.agentProfileUrl as string) || undefined,
       });
     }
   }, [agent, formData]);
@@ -216,7 +227,7 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
                     },
                   ],
                 }
-              : ele,
+              : ele
           ),
         };
       });

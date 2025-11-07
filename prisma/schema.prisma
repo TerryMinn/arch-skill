@@ -26,6 +26,7 @@ model User {
   accounts          Account[]
   createdAgents     Agent[]         @relation("AgentCreaterRelation")
   agent             Agent?          @relation("AgentUserRelation")
+  comments          comments[]
   savedProperty     SavedProperty[]
   sessions          Session[]
   transactions      Transactions[]
@@ -94,7 +95,7 @@ model Agent {
   agentPhoneNumber   String
   license            String
   idNumber           String
-  companyName        String
+  companyName        String?
   experienceYears    Int
   agentProfileUrl    String
   urls               Json
@@ -102,6 +103,7 @@ model Agent {
   createdAt          DateTime             @default(now())
   updatedAt          DateTime             @updatedAt
   approvalStatus     AgentApprovalStatus  @default(PENDING)
+  companyLogo        String?
   AgentPropertyTypes AgentPropertyTypes[]
   AgentRegions       AgentRegions[]
   createdBy          User                 @relation("AgentCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
@@ -198,13 +200,13 @@ model PaymentPlan {
 model PropertyPrices {
   id            String      @id @default(uuid())
   isNegotiable  Boolean
-  priceRange    PriceRange
   price         BigInt
   pricePerFt    BigInt?
   pricePerArca  BigInt?
   paymentPlanId String
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
+  priceRange    String
   property      Properties?
   paymentPlan   PaymentPlan @relation(fields: [paymentPlanId], references: [id])
 
@@ -235,7 +237,6 @@ model Properties {
   propertyVideo       String?
   title               String
   description         String
-  areaType            AreaType
   furnish             FurnishType
   bedRooms            BedAndBathRooms
   bathRooms           BedAndBathRooms
@@ -246,7 +247,7 @@ model Properties {
   email               String
   contactTime         DateTime
   facilities          String[]
-  nearByPlace         String
+  nearByPlace         String?
   socialLinks         String[]
   isPublish           Boolean
   status              PropertyStatus         @default(PENDING)
@@ -254,18 +255,22 @@ model Properties {
   createdById         String
   createdAt           DateTime               @default(now())
   updatedAt           DateTime               @updatedAt
+  advertiser          Advertiser
+  hostelType          HostelType?
+  length              Float
+  width               Float
   createdBy           User                   @relation("PropertyCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
   propertyPrice       PropertyPrices         @relation(fields: [propertyPriceId], references: [id])
   propertyRegion      PropertyRegions        @relation(fields: [propertyRegionId], references: [id])
   propertyType        PropertyType           @relation(fields: [propertyTypeId], references: [id])
   propertyImages      PropertyImages[]
+  comments            comments[]
   propertyTransaction PropertyTransacations?
   savedProperty       SavedProperty[]
 
   @@index([propertyTypeId])
   @@index([createdById])
   @@index([isPublish])
-  @@index([areaType])
   @@index([createdAt])
   @@index([updatedAt])
 }
@@ -326,25 +331,24 @@ model PaymentSystem {
   transactions  Transactions[]
 }
 
-enum PriceRange {
-  BELOW_50000
-  B_50000_100000
-  B_100000_200000
-  ABOVE_200000
+model comments {
+  id         String     @id
+  userId     String
+  propertyId String
+  content    String
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime
+  Properties Properties @relation(fields: [propertyId], references: [id])
+  user       User       @relation(fields: [userId], references: [id])
+
+  @@index([propertyId])
+  @@index([userId])
 }
 
 enum PropertyStatus {
   APPROVED
   PENDING
   REJECTED
-}
-
-enum AreaType {
-  CONDO
-  APARTMENT
-  DETACHED_HOUSE
-  LAND
-  OFFICE
 }
 
 enum FurnishType {
@@ -381,4 +385,16 @@ enum AgentApprovalStatus {
   APPROVED
   PENDING
   REJECTED
+}
+
+enum Advertiser {
+  OWNER
+  AGENT
+}
+
+enum HostelType {
+  MALE
+  FEMALE
+  MARRIED
+  ALL
 }
