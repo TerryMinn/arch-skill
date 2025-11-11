@@ -1,0 +1,17 @@
+[
+  { "name": "Yangon", "slug": "yangon" },
+  { "name": "Mandalay", "slug": "mandalay" },
+  { "name": "Ayeyarwady", "slug": "ayeyarwady" },
+  { "name": "Bago", "slug": "bago" },
+  { "name": "Magway", "slug": "magway" },
+  { "name": "Sagaing", "slug": "sagaing" },
+  { "name": "Tanintharyi", "slug": "tanintharyi" },
+  { "name": "Naypyidaw", "slug": "naypyidaw" },
+  { "name": "Kachin", "slug": "kachin" },
+  { "name": "Kayah", "slug": "kayah" },
+  { "name": "Kayin", "slug": "kayin" },
+  { "name": "Chin", "slug": "chin" },
+  { "name": "Mon", "slug": "mon" },
+  { "name": "Rakhine", "slug": "rakhine" },
+  { "name": "Shan", "slug": "shan" }
+]

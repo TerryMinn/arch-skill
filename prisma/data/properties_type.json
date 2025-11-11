@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Apartment",
+    "slug": "apartment"
+  },
+  {
+    "name": "Condominium",
+    "slug": "condominium"
+  },
+  {
+    "name": "Hostel",
+    "slug": "hostel"
+  }
+]

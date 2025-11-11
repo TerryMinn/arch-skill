@@ -1,5 +1,10 @@
 import { auth } from "../src/lib/auth/auth";
-import { PrismaClient } from "../src/generated/prisma";
+import { PaymentPlanType, PrismaClient } from "../src/generated/prisma";
+import { regionFactorys } from "./factorys/region.factory";
+import { cityFactorys } from "./factorys/city.factory";
+import { PropertiesFactorys } from "./factorys/properties-type.factory";
+import { paymentPlanFactory } from "./factorys/payment-plan.factory";
+import { PaymentSystemFactory } from "./factorys/payment-system.factory";
 
 const prisma = new PrismaClient();
 
@@ -28,13 +33,19 @@ async function seed() {
   console.log("- Phone:", process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE);
 
   try {
+    // Seed regions
+    await regionFactorys(prisma);
+    await cityFactorys(prisma);
+    await PropertiesFactorys(prisma);
+    await paymentPlanFactory(prisma);
+    await PaymentSystemFactory(prisma);
+
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({
       where: {
         email: process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL || "",
       },
     });
-
     if (existingUser) {
       console.log("User already exists with email:", existingUser.email);
       // Check if phone is also the same
@@ -49,7 +60,6 @@ async function seed() {
         return;
       }
     }
-
     console.log("Attempting to create super admin user directly...");
     const res = await auth.api.signUpEmail({
       body: {
@@ -59,12 +69,10 @@ async function seed() {
         phone: process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE || "",
       },
     });
-
     if (!res) {
       console.log("Error during signup: No response received");
       return;
     }
-
     console.log("ADMIN SEEDING SUCCESSFUL");
     console.log("Created user:", res.user);
   } catch (error) {
