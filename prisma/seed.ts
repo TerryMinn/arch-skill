@@ -37,7 +37,6 @@ async function seed() {
     await cityFactorys(prisma);
     await PropertiesFactorys(prisma);
     await paymentPlanFactory(prisma);
-    // await PaymentSystemFactory(prisma);
 
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({
