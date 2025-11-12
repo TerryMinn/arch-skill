@@ -22,10 +22,14 @@ export const CreateAgentSchema = z.object({
     .string()
     .min(1, "ID number is required")
     .max(50, "ID number is too long"),
-  companyName: z
-    .string()
-    .min(2, "Company name must be at least 2 characters")
-    .nonempty("Company name is required"),
+  companyName: z.string().optional(),
+  companyLogo: z
+    .union([
+      z.string().optional(),
+      z.undefined(),
+      z.file({ error: "Please upload a valid image." }).optional(),
+    ])
+    .optional(),
   experienceYears: z.union([
     z
       .string()

@@ -1,6 +1,7 @@
 import { NavGroupType } from "@/types";
 import {
   CircleDotIcon,
+  DollarSign,
   HelpCircleIcon,
   HomeIcon,
   LayoutDashboardIcon,
@@ -54,8 +55,14 @@ export const NavItems: NavGroupType[] = [
           },
         ],
       },
+      {
+        title: "Payment Systems",
+        url: "/dashboard/payment-systems",
+        icon: DollarSign,
+      },
     ],
   },
+
   {
     title: "Other",
     items: [

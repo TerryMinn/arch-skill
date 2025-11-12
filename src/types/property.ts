@@ -2,6 +2,7 @@ import {
   PaymentSystem,
   Properties,
   PropertyTransacations,
+  PropertyType,
   Transactions,
 } from "@/generated/prisma";
 
@@ -25,4 +26,8 @@ export interface CustomPropertyTransacationsType extends PropertyTransacations {
 
 export interface CustomPropertyType extends Properties {
   propertyTransaction: CustomPropertyTransacationsType;
+}
+
+export interface PropertyWithPropertyType extends Properties {
+  propertyType: PropertyType;
 }

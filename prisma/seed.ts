@@ -1,10 +1,9 @@
+import { PrismaClient } from "../src/generated/prisma";
 import { auth } from "../src/lib/auth/auth";
-import { PaymentPlanType, PrismaClient } from "../src/generated/prisma";
-import { regionFactorys } from "./factorys/region.factory";
 import { cityFactorys } from "./factorys/city.factory";
-import { PropertiesFactorys } from "./factorys/properties-type.factory";
 import { paymentPlanFactory } from "./factorys/payment-plan.factory";
-import { PaymentSystemFactory } from "./factorys/payment-system.factory";
+import { PropertiesFactorys } from "./factorys/properties-type.factory";
+import { regionFactorys } from "./factorys/region.factory";
 
 const prisma = new PrismaClient();
 
@@ -38,7 +37,7 @@ async function seed() {
     await cityFactorys(prisma);
     await PropertiesFactorys(prisma);
     await paymentPlanFactory(prisma);
-    await PaymentSystemFactory(prisma);
+    // await PaymentSystemFactory(prisma);
 
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({

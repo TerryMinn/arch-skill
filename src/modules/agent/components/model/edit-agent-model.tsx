@@ -1,4 +1,6 @@
-import React from "react";
+import { CustomFileInput } from "@/components/shared/form/custom-file-input";
+import InputController from "@/components/shared/form/Input-controller";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -7,11 +9,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import InputController from "@/components/shared/form/Input-controller";
-import { Button } from "@/components/ui/button";
-import { useAgentStore } from "../../stores/use-agent-store";
 import { Agent } from "@/generated/prisma";
 import { useEditAgentMutation } from "../../hooks/use-agent-view-model";
+import { useAgentStore } from "../../stores/use-agent-store";
 
 const EditAgentModel = () => {
   const { setToEdit, toEdit } = useAgentStore();
@@ -105,6 +105,13 @@ const EditAgentModel = () => {
                 placeholder="https://facebook.com/username"
                 label="Facebook Profile Url"
                 horz={true}
+              />
+
+              <CustomFileInput
+                form={formData}
+                name="companyLogo"
+                label="Company Logo"
+                description="Upload Company Logo Here"
               />
 
               <InputController

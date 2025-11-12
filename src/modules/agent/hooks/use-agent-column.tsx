@@ -1,6 +1,4 @@
-import { ColumnDef } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Ban, Edit, Eye, MoreHorizontal, Trash, Wand } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,17 +8,20 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ColumnDef } from "@tanstack/react-table";
+import { Ban, Edit, Eye, MoreHorizontal, Trash, Wand } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import ColumnHeader from "@/components/shared/table/column-header.client";
-import { Agent } from "@/generated/prisma";
-import { useAgentStore } from "../stores/use-agent-store";
-import { AgentAvatar } from "../components/agent-avatar.client";
-import { UrlsType } from "@/types";
-import { findSpecificProviderUrl } from "@/lib/utils";
-import { UserI } from "@/types/user";
-import { UserAvatar } from "@/modules/user/components/user-avatar.client";
 import StatusBadge from "@/components/shared/status-badge";
+import ColumnHeader from "@/components/shared/table/column-header.client";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Agent } from "@/generated/prisma";
+import { findSpecificProviderUrl } from "@/lib/utils";
+import { UserAvatar } from "@/modules/user/components/user-avatar.client";
+import { UrlsType } from "@/types";
+import { UserI } from "@/types/user";
+import { AgentAvatar } from "../components/agent-avatar.client";
+import { useAgentStore } from "../stores/use-agent-store";
 
 export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
   const { setToDelete, setToEdit, setToApprove, setToReject, setToViewDetail } =
@@ -71,7 +72,19 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
       accessorKey: "companyName",
       cell: (info) => (
         <div className="w-56 line-clamp-1 text-wrap">
-          {String(info.getValue())}
+          {info.getValue() ? (
+            <div className="flex items-center gap-x-2">
+              <Avatar>
+                <AvatarImage src={info.row.original.companyLogo!} />
+                <AvatarFallback className="rounded-lg flex items-center justify-center">
+                  {String(info.getValue()).substring(0, 2)}{" "}
+                </AvatarFallback>
+              </Avatar>
+              <p>{String(info.getValue())}</p>
+            </div>
+          ) : (
+            "N/A"
+          )}
         </div>
       ),
       header: ({ column }) => (

@@ -11,10 +11,9 @@ import useToast from "@/hooks/use-toast";
 import {
   createAgentWithImage,
   createUserWithImage,
-  getQueryParam,
-  splitName,
   updateUserWithImage,
-} from "@/lib/utils";
+} from "@/lib/action-with-upload";
+import { getQueryParam, splitName } from "@/lib/utils";
 import { PaginationQuery } from "@/types";
 import { CreateAgentSchema, CreateAgentType } from "@/types/agent";
 import {
@@ -329,13 +328,18 @@ export const useSetAgentMutation = ({
         const value = data[key as keyof CreateAgentType];
 
         if (value !== undefined && key !== "confirm") {
-          if (key === "agentProfileUrl" && value instanceof File) {
+          if (
+            (key === "agentProfileUrl" && value instanceof File) ||
+            (key === "companyLogo" && value instanceof File)
+          ) {
             form.append(key, value);
-          } else if (key !== "agentProfileUrl") {
+          } else if (key !== "agentProfileUrl" && key !== "companyLogo") {
             form.append(key, value.toString());
           }
         }
       }
+
+      console.log({ data });
 
       startTransition(() => {
         formAction({ userId: user.id, formData: form });

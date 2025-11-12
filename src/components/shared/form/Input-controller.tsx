@@ -1,9 +1,9 @@
 "use client";
 
 import { Control, FieldValues } from "react-hook-form";
-import { Input, Password, CheckBox, Textarea, Select } from "./factory";
-import ImageUploadFactory from "./factory/image-upload-factory";
+import { CheckBox, Input, Password, Select, Textarea } from "./factory";
 import CommandInputFactory from "./factory/command-input-factory";
+import ImageUploadFactory from "./factory/image-upload-factory";
 
 export type InputType<T extends FieldValues = FieldValues> = {
   type?:
@@ -28,6 +28,7 @@ export type InputType<T extends FieldValues = FieldValues> = {
   labelClassName?: string;
   onCreate?: (value: string) => void;
   pending?: boolean;
+  imagePlaceHolder?: string;
 };
 
 const InputController = <T extends FieldValues>({

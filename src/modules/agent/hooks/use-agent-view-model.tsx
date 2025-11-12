@@ -1,3 +1,20 @@
+import {
+  approveAgentAction,
+  deleteAgentAction,
+  getAgentsAction,
+  rejectAgentAction,
+} from "@/actions/agent.actions";
+import { Agent } from "@/generated/prisma";
+import useToast from "@/hooks/use-toast";
+import { updateAgentWithImage } from "@/lib/action-with-upload";
+import { findSpecificProviderUrl, getQueryParam } from "@/lib/utils";
+import { PaginationQuery, UrlsType } from "@/types";
+import {
+  CreateAgentSchema,
+  CreateAgentType,
+  ResponseAgent,
+} from "@/types/agent";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ColumnFiltersState,
@@ -9,30 +26,10 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table";
-import { startTransition, useActionState, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import {
-  findSpecificProviderUrl,
-  getQueryParam,
-  updateAgentWithImage,
-} from "@/lib/utils";
-import { PaginationQuery, UrlsType } from "@/types";
-import { useAgentColumn } from "./use-agent-column";
-import {
-  approveAgentAction,
-  deleteAgentAction,
-  getAgentsAction,
-  rejectAgentAction,
-} from "@/actions/agent.actions";
-import useToast from "@/hooks/use-toast";
-import {
-  CreateAgentSchema,
-  CreateAgentType,
-  ResponseAgent,
-} from "@/types/agent";
-import { Agent } from "@/generated/prisma";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useAgentColumn } from "./use-agent-column";
 
 type PropsType = {
   agent: Agent;
@@ -189,6 +186,7 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
           "",
         bio: agent.bio ?? "",
         agentProfileUrl: (agent.agentProfileUrl as string) || undefined,
+        companyLogo: (agent.companyLogo as string) || undefined,
       });
     }
   }, [agent, formData]);
@@ -206,9 +204,14 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
       const form = new FormData();
 
       let previewImage: string = "";
+      let previewCompanyLogo: string = "";
 
       if (data.agentProfileUrl && data.agentProfileUrl instanceof File) {
         previewImage = URL.createObjectURL(data.agentProfileUrl as File);
+      }
+
+      if (data.companyLogo && data.companyLogo instanceof File) {
+        previewCompanyLogo = URL.createObjectURL(data.companyLogo as File);
       }
 
       queryClient.setQueryData(["agent", query], (preData: ResponseAgent) => {
@@ -220,6 +223,7 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
                   ...ele,
                   ...data,
                   agentProfileUrl: previewImage || ele.agentProfileUrl,
+                  companyLogo: previewCompanyLogo || ele.companyLogo,
                   urls: [
                     {
                       provider: "facebook",
@@ -236,9 +240,12 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
         const value = data[key as keyof CreateAgentType];
 
         if (value !== undefined && key !== "confirm") {
-          if (key === "agentProfileUrl" && value instanceof File) {
+          if (
+            (key === "agentProfileUrl" && value instanceof File) ||
+            (key === "companyLogo" && value instanceof File)
+          ) {
             form.append(key, value);
-          } else if (key !== "agentProfileUrl") {
+          } else if (key !== "agentProfileUrl" && key !== "companyLogo") {
             form.append(key, value.toString());
           }
         }
