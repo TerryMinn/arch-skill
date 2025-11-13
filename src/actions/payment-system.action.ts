@@ -41,6 +41,9 @@ export const getPaymentSystemAction = async ({
       orderBy: {
         [sort_by as string]: sort_dir,
       },
+      include: {
+        createdBy: true,
+      },
     }),
     db.paymentSystem.count({
       where: {
@@ -119,6 +122,10 @@ export const createPaymentSystemAction = async (
     const session = await auth.api.getSession({
       headers: await headers(),
     });
+
+    if (!session?.user) {
+      throw new Error("Unauthorized");
+    }
 
     const hasPermission = await checkUserPermission({
       paymentSystem: ["create"],

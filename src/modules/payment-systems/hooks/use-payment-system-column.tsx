@@ -13,6 +13,8 @@ import { Edit, MoreHorizontal, Trash } from "lucide-react";
 import ColumnHeader from "@/components/shared/table/column-header.client";
 import { Button } from "@/components/ui/button";
 import { PaymentSystem } from "@/generated/prisma";
+import { UserAvatar } from "@/modules/user/components/user-avatar.client";
+import { UserI } from "@/types/user";
 import { usePaymentSystemStore } from "../stores/use-payment-system-store";
 
 export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
@@ -45,11 +47,6 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
       accessorKey: "name",
       cell: ({ row }) => (
         <div className="flex items-center gap-2 w-56">
-          <div className="flex-shrink-0 w-8 h-8 bg-muted rounded-full flex items-center justify-center">
-            <span className="text-sm font-medium">
-              {row.original.name.charAt(0).toUpperCase()}
-            </span>
-          </div>
           <div>
             <div className="flex items-center gap-2">
               <p className="font-medium">{row.original.name}</p>
@@ -96,34 +93,39 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
       header: ({ column }) => <ColumnHeader column={column} title="QR Code" />,
     },
     {
-      accessorKey: "createdAt",
+      accessorKey: "createdBy",
       cell: (info) => {
-        const createdAt = info.getValue() as Date;
+        const createdBy = info.getValue() as UserI;
+        const createdAt = info.row.original.createdAt;
+
         return (
-          <div className="w-40">
-            <p className="text-sm">
-              {createdAt
-                ? new Date(createdAt).toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })
-                : "N/A"}
-            </p>
-            <p className="text-[11px] text-muted-foreground">
-              {createdAt
-                ? new Date(createdAt).toLocaleTimeString("en-US", {
-                    hour: "numeric",
-                    minute: "2-digit",
-                    hour12: true,
-                  })
-                : ""}
-            </p>
+          <div className="flex items-center gap-2 w-64">
+            <UserAvatar user={createdBy} />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <p className="font-medium text-sm truncate">
+                  {createdBy?.name}
+                </p>
+              </div>
+
+              <p className="text-[11px] text-muted-foreground mt-0.5">
+                {createdAt
+                  ? new Date(createdAt).toLocaleString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                      hour: "numeric",
+                      minute: "2-digit",
+                      hour12: true,
+                    })
+                  : "N/A"}
+              </p>
+            </div>
           </div>
         );
       },
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Created Date" />
+        <ColumnHeader column={column} title="Created By" />
       ),
     },
     {

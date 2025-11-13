@@ -1,21 +1,21 @@
+import { Properties } from "@/generated/prisma";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { usePropertyStore } from "../../stores/use-property-store";
 import {
   useApprovePropertyMutate,
   useRejectPropertyMutate,
 } from "../../hooks/use-property-view-model";
-import { Properties } from "@/generated/prisma";
+import { usePropertyStore } from "../../stores/use-property-store";
 
-import LightGallery from "lightgallery/react";
-import "lightgallery/css/lightgallery.css";
-import "lightgallery/css/lg-zoom.css";
+import StatusBadge from "@/components/shared/status-badge";
 import "lightgallery/css/lg-thumbnail.css";
-import lgThumbnail from "lightgallery/plugins/thumbnail";
-import lgZoom from "lightgallery/plugins/zoom";
+import "lightgallery/css/lg-zoom.css";
+import "lightgallery/css/lightgallery.css";
 import { InitDetail } from "lightgallery/lg-events";
 import { LightGallery as LG } from "lightgallery/lightgallery";
-import StatusBadge from "@/components/shared/status-badge";
+import lgThumbnail from "lightgallery/plugins/thumbnail";
+import lgZoom from "lightgallery/plugins/zoom";
+import LightGallery from "lightgallery/react";
 
 export default function ViewPaymentModel() {
   const { toViewPayment, setToViewPayment } = usePropertyStore();
@@ -204,7 +204,7 @@ export default function ViewPaymentModel() {
                           {toViewPayment?.propertyTransaction?.transaction
                             ?.createdAt
                             ? new Date(
-                                toViewPayment.propertyTransaction.transaction.createdAt,
+                                toViewPayment.propertyTransaction.transaction.createdAt
                               ).toLocaleString("en-US", {
                                 month: "short",
                                 day: "numeric",
@@ -244,21 +244,23 @@ export default function ViewPaymentModel() {
       </AnimatePresence>
 
       {/* LightGallery */}
-      <LightGallery
-        onInit={onInit}
-        speed={500}
-        plugins={[lgZoom, lgThumbnail]}
-        dynamic={true}
-        download={true}
-        zoom={true}
-        dynamicEl={[
-          {
-            src: toViewPayment?.propertyTransaction.transaction.documentUrl,
-            thumb: toViewPayment?.propertyTransaction.transaction.documentUrl,
-            subHtml: `<h4>Payment Slip</h4><p>Transaction ID: ${toViewPayment?.propertyTransaction?.transaction?.transactionId || "N/A"}</p>`,
-          },
-        ]}
-      />
+      {!!toViewPayment?.propertyTransaction.transaction.documentUrl && (
+        <LightGallery
+          onInit={onInit}
+          speed={500}
+          plugins={[lgZoom, lgThumbnail]}
+          dynamic={true}
+          download={true}
+          zoom={true}
+          dynamicEl={[
+            {
+              src: toViewPayment?.propertyTransaction.transaction.documentUrl,
+              thumb: toViewPayment?.propertyTransaction.transaction.documentUrl,
+              subHtml: `<h4>Payment Slip</h4><p>Transaction ID: ${toViewPayment?.propertyTransaction?.transaction?.transactionId || "N/A"}</p>`,
+            },
+          ]}
+        />
+      )}
     </>
   );
 }

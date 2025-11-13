@@ -174,9 +174,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
               <div className="flex items-center gap-2">
                 <p className="font-medium text-sm truncate">{createdBy.name}</p>
               </div>
-              {/*<p className="text-[12px] text-muted-foreground truncate">
-                {createdBy.email}
-              </p>*/}
+
               <p className="text-[11px] text-muted-foreground mt-0.5">
                 {createdAt
                   ? new Date(createdAt).toLocaleString("en-US", {

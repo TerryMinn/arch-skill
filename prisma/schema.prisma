@@ -340,7 +340,7 @@ model PropertyTransacations {
 }
 
 model PaymentSystem {
-  id            String         @id @default(uuid())
+  id            String @id @default(uuid())
   name          String
   qr            String
   accountNumber String

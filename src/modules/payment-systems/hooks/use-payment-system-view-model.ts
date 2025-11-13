@@ -8,6 +8,7 @@ import {
   createPaymentSystemWithImage,
   updatePaymentSystemWithImage,
 } from "@/lib/action-with-upload";
+import { authClient } from "@/lib/auth/auth-client";
 import { getQueryParam } from "@/lib/utils";
 import { PaginationQuery } from "@/types";
 import {
@@ -95,6 +96,8 @@ export const usePaymentSystemMutate = ({
   isOpen,
   onOpenChange,
 }: Omit<PropsType, "paymentSystem">) => {
+  const { data: session } = authClient.useSession();
+
   const initalValue: AddNewPaymentSystemType = {
     accountNumber: "",
     name: "",
@@ -162,6 +165,7 @@ export const usePaymentSystemMutate = ({
                 createdAt: new Date(),
                 updatedAt: new Date(),
                 qr: URL.createObjectURL(data.qr as File),
+                createdBy: session?.user,
               },
               ...preData.data,
             ],

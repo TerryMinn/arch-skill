@@ -12,20 +12,20 @@ export function UserAvatar({ user }: UserAvatarProps) {
   const [imageUrl, setImageUrl] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    if (user.image) {
+    if (user?.image) {
       if (
-        typeof user.image === "object" &&
-        user.image &&
-        "name" in user.image
+        typeof user?.image === "object" &&
+        user?.image &&
+        "name" in user?.image
       ) {
         const url = URL.createObjectURL(user.image);
         setImageUrl(url);
         return () => URL.revokeObjectURL(url);
       } else {
-        setImageUrl(user.image);
+        setImageUrl(user?.image);
       }
     }
-  }, [user.image]);
+  }, [user?.image]);
 
   return (
     <Avatar>
@@ -35,9 +35,9 @@ export function UserAvatar({ user }: UserAvatarProps) {
             ? imageUrl
             : "https://avatars.githubusercontent.com/u/124599?v=4"
         }
-        alt={user.name!}
+        alt={user?.name!}
       />
-      <AvatarFallback className="rounded-lg">{user.name}</AvatarFallback>
+      <AvatarFallback className="rounded-lg">{user?.name}</AvatarFallback>
     </Avatar>
   );
 }
