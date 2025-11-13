@@ -6,6 +6,7 @@ import { UseFormReturn } from "react-hook-form";
 interface CustomFileInputProps {
   name: string;
   label?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   form: UseFormReturn<any>;
   description?: string;
 }

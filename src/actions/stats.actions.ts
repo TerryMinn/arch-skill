@@ -23,14 +23,23 @@ export const getRevenueStatsAction = async () => {
 
     const [totalRevenueData, currentMonthRevenueData, lastMonthRevenueData] =
       await Promise.all([
-        db.transactions.aggregate({ _sum: { amount: true } }),
         db.transactions.aggregate({
           _sum: { amount: true },
-          where: { createdAt: { gte: startOfThisMonth, lte: now } },
+          where: { propertyTransaction: { property: { status: "APPROVED" } } },
         }),
         db.transactions.aggregate({
           _sum: { amount: true },
-          where: { createdAt: { gte: startOfLastMonth, lte: endOfLastMonth } },
+          where: {
+            propertyTransaction: { property: { status: "APPROVED" } },
+            createdAt: { gte: startOfThisMonth, lte: now },
+          },
+        }),
+        db.transactions.aggregate({
+          _sum: { amount: true },
+          where: {
+            propertyTransaction: { property: { status: "APPROVED" } },
+            createdAt: { gte: startOfLastMonth, lte: endOfLastMonth },
+          },
         }),
       ]);
 
