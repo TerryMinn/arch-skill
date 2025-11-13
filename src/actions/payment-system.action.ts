@@ -2,6 +2,7 @@
 
 import { ResponseStatus } from "@/constants/status";
 import { PaymentSystem } from "@/generated/prisma";
+import { auth } from "@/lib/auth/auth";
 import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
 import { ActionState, PaginationQuery } from "@/types";
@@ -10,6 +11,7 @@ import {
   UpdatePaymentSystemSchema,
 } from "@/types/payment-system";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 
 export const getPaymentSystemAction = async ({
   limit = 10,
@@ -114,6 +116,10 @@ export const createPaymentSystemAction = async (
   formData: FormData
 ) => {
   try {
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
+
     const hasPermission = await checkUserPermission({
       paymentSystem: ["create"],
     });
@@ -141,6 +147,7 @@ export const createPaymentSystemAction = async (
         name: payload.name,
         qr: payload.qr,
         updatedAt: new Date(),
+        createdById: session?.user.id as string,
       },
     });
 
