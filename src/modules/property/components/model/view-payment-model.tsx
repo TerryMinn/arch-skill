@@ -8,6 +8,7 @@ import {
 import { usePropertyStore } from "../../stores/use-property-store";
 
 import StatusBadge from "@/components/shared/status-badge";
+import { PropertyListingType } from "@/types/property";
 import "lightgallery/css/lg-thumbnail.css";
 import "lightgallery/css/lg-zoom.css";
 import "lightgallery/css/lightgallery.css";
@@ -17,7 +18,11 @@ import lgThumbnail from "lightgallery/plugins/thumbnail";
 import lgZoom from "lightgallery/plugins/zoom";
 import LightGallery from "lightgallery/react";
 
-export default function ViewPaymentModel() {
+export default function ViewPaymentModel({
+  listType,
+}: {
+  listType: PropertyListingType;
+}) {
   const { toViewPayment, setToViewPayment } = usePropertyStore();
   const lightGalleryRef = useRef<LG | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -67,11 +72,13 @@ export default function ViewPaymentModel() {
   const { onSubmit: onApprove } = useApprovePropertyMutate({
     onOpenChange: () => setToViewPayment(null),
     property: toViewPayment as Properties,
+    listType,
   });
 
   const { onSubmit: onReject } = useRejectPropertyMutate({
     onOpenChange: () => setToViewPayment(null),
     property: toViewPayment as Properties,
+    listType,
   });
 
   return (

@@ -16,7 +16,7 @@ const Properties = () => {
         <PropertyMutate isPending={true} />
       </SectionHeader>
       <Suspense fallback={<UserTableLoader />}>
-        <PropertyList isOnlyPending={true} />
+        <PropertyList listType={"PENDING"} />
       </Suspense>
     </div>
   );
