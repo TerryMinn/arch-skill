@@ -1,4 +1,4 @@
-import { Agent, User } from "@/generated/prisma";
+import {Agent, User} from "@/generated/prisma";
 import * as z from "zod";
 
 export const CreateAgentSchema = z.object({
@@ -6,26 +6,25 @@ export const CreateAgentSchema = z.object({
     .string()
     .min(4, "Name must be at least 2 characters")
     .nonempty("Name is required"),
-  agentPhoneNumber: z
-    .string()
-    .nonempty("Phone number is required")
-    .regex(/^\d{11}$/, {
-      message: "Invalid phone number",
-    }),
+    agentPhoneNumber: z.string().min(3).max(15).nonempty("Phone number is required"),
   license: z
     .string()
     .nonempty("License is required")
-    .regex(/^\d{11}$/, {
+      .regex(/^\d{11}$/, {
       message: "Invalid phone number",
     }),
   idNumber: z
     .string()
     .min(1, "ID number is required")
     .max(50, "ID number is too long"),
-  companyName: z
-    .string()
-    .min(2, "Company name must be at least 2 characters")
-    .nonempty("Company name is required"),
+  companyName: z.string().optional(),
+  companyLogo: z
+    .union([
+      z.string().optional(),
+      z.undefined(),
+      z.file({ error: "Please upload a valid image." }).optional(),
+    ])
+    .optional(),
   experienceYears: z.union([
     z
       .string()

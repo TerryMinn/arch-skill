@@ -4,18 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2924cf85-3b72-45c5-88fd-68bcf539c6f9" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/constants/setting-side-bar.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/actions/user.actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/user.actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/dashboard/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/dashboard/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/dashboard/settings/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/dashboard/settings/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/dashboard/users/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/dashboard/users/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/side-bar.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/side-bar.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/user/components/user-list.server.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/user/components/user-list.server.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/user/components/user-table.client.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/user/components/user-table.client.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/index.ts" afterDir="false" />
-    </list>
+    <list default="true" id="2924cf85-3b72-45c5-88fd-68bcf539c6f9" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -45,7 +34,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feat/payment-system-crud&quot;,
     &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
     &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
@@ -115,5 +104,13 @@
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
   </component>
 </project>

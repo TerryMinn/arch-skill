@@ -1,24 +1,24 @@
+import { getPropertiesAction } from "@/actions/property.actions";
 import { cn } from "@/lib/utils";
+import { PropertyListingType } from "@/types/property";
 import {
   dehydrate,
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import React from "react";
-import { getPropertiesAction } from "@/actions/property.actions";
 import PropertyTable from "./property-table.client";
 
 const PropertyList = async ({
-  isOnlyPending = false,
+  listType,
 }: {
-  isOnlyPending?: boolean;
+  listType: PropertyListingType;
 }) => {
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: ["property", {}],
+    queryKey: ["property", listType, {}],
     queryFn: async () => {
-      const res = await getPropertiesAction({}, isOnlyPending);
+      const res = await getPropertiesAction({}, listType == "PENDING");
       return res;
     },
   });
@@ -26,7 +26,7 @@ const PropertyList = async ({
   return (
     <div className={cn("flex items-center gap-3 bg-background px-4 sm:gap-4 ")}>
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <PropertyTable isOnlyPending={isOnlyPending} />
+        <PropertyTable listType={listType} />
       </HydrationBoundary>
     </div>
   );

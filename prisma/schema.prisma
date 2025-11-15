@@ -9,27 +9,28 @@ datasource db {
 }
 
 model User {
-  id                String          @id
-  name              String
-  email             String          @unique
-  emailVerified     Boolean
-  image             String?
-  createdAt         DateTime
-  updatedAt         DateTime
-  phone             String          @unique
-  banExpires        DateTime?
-  banReason         String?
-  banned            Boolean?        @default(false)
-  isAgent           Boolean         @default(false)
-  role              String?
-  createdProperties Properties[]    @relation("PropertyCreaterRelation")
-  accounts          Account[]
-  createdAgents     Agent[]         @relation("AgentCreaterRelation")
-  agent             Agent?          @relation("AgentUserRelation")
-  savedProperty     SavedProperty[]
-  sessions          Session[]
-  transactions      Transactions[]
-  Comment           Comment[]
+  id                    String          @id
+  name                  String
+  email                 String          @unique
+  emailVerified         Boolean
+  image                 String?
+  createdAt             DateTime
+  updatedAt             DateTime
+  phone                 String          @unique
+  banExpires            DateTime?
+  banReason             String?
+  banned                Boolean?        @default(false)
+  isAgent               Boolean         @default(false)
+  role                  String?
+  createdProperties     Properties[]    @relation("PropertyCreaterRelation")
+  accounts              Account[]
+  createdAgents         Agent[]         @relation("AgentCreaterRelation")
+  agent                 Agent?          @relation("AgentUserRelation")
+  createdPaymentSystems PaymentSystem[] @relation("PaymentSystemCreaterRelation")
+  savedProperty         SavedProperty[]
+  sessions              Session[]
+  transactions          Transactions[]
+  Comment               Comment[]
 
   @@index([createdAt])
   @@index([updatedAt])
@@ -91,6 +92,8 @@ model Agent {
   id                 String               @id @default(uuid())
   name               String
   userId             String               @unique
+  slug               String
+  code               String               @unique
   createdById        String
   agentPhoneNumber   String
   license            String
@@ -234,6 +237,8 @@ model Properties {
   propertyTypeId      String
   propertyPriceId     String                 @unique
   propertyRegionId    String                 @unique
+  slug                String
+  code                String                 @unique
   propertyVideo       String?
   title               String
   description         String
@@ -281,11 +286,10 @@ model Comment {
   propertyId String
   content    String
   createdAt  DateTime   @default(now())
-  isNew Boolean @default(true)
+  isNew      Boolean    @default(true)
   updatedAt  DateTime   @updatedAt
   user       User       @relation(fields: [userId], references: [id])
   property   Properties @relation(fields: [propertyId], references: [id])
-  
 
   @@index([userId])
   @@index([propertyId])
@@ -339,13 +343,16 @@ model PropertyTransacations {
 }
 
 model PaymentSystem {
-  id            String         @id @default(uuid())
+  id            String @id @default(uuid())
   name          String
   qr            String
   accountNumber String
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime
-  transactions  Transactions[]
+  createdById   String
+
+  createdBy    User           @relation("PaymentSystemCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime
+  transactions Transactions[]
 }
 
 enum Advertiser {

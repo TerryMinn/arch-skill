@@ -1,17 +1,17 @@
 "use server";
 
-import { AgentHeaders } from "@/constants/csv";
-import { ResponseStatus } from "@/constants/status";
-import { auth } from "@/lib/auth/auth";
-import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
+import {AgentHeaders} from "@/constants/csv";
+import {ResponseStatus} from "@/constants/status";
+import {auth} from "@/lib/auth/auth";
+import {checkUserPermission} from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
 import agentApprovalTemplate from "@/lib/mails/agent-approval-template";
 import agentRejectionTemplate from "@/lib/mails/agent-rejection-template";
-import { sendEmail } from "@/lib/mails/email";
-import { ActionState, PaginationQuery } from "@/types";
-import { CreateAgentSchema, CreateAgentType } from "@/types/agent";
-import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
+import {ActionState, PaginationQuery} from "@/types";
+import {CreateAgentSchema, CreateAgentType} from "@/types/agent";
+import {revalidatePath} from "next/cache";
+import {headers} from "next/headers";
+import {sendEmail} from "./email.actions";
 
 export const getAgentsAction = async ({
   limit = 10,
@@ -98,14 +98,16 @@ export const createAgentAction = async (
         success: false,
       };
     }
+
     const createdAgent = await db.agent.create({
       data: {
-        agentPhoneNumber: payload.agentPhoneNumber as string,
+          agentPhoneNumber: payload.agentPhoneNumber as string,
         agentProfileUrl: payload.agentProfileUrl
           ? (payload.agentProfileUrl as string)
           : user.image || "https://github.com/shadcn.png",
         bio: payload.bio as string,
-        companyName: payload.companyName as string,
+        companyName: (payload.companyName as string) || "",
+        companyLogo: (payload.companyLogo as string) || "",
         experienceYears: Number(payload.experienceYears) as number,
         urls: [
           {
@@ -117,26 +119,27 @@ export const createAgentAction = async (
         license: payload.license as string,
         name: payload.name as string,
         userId: body.userId,
-        createdById: session?.user.id as string,
-        approvalStatus: "APPROVED",
+          createdById: session?.user.id as string,
+          approvalStatus: "APPROVED",
+          slug: user.name
+              .toLowerCase()
+              .replace(/ /g, "-")
+              .replace(/[^\w-]+/g, ""),
+          code: `agent-${Math.random()
+              .toString(5)
+              .substring(2, 8)
+              .toUpperCase()}`,
       },
     });
 
-    const res = await auth.api.adminUpdateUser({
-      body: {
-        userId: createdAgent.userId,
-        data: {
-          isAgent: true,
-        },
+    await db.user.update({
+      where: {
+        id: body.userId,
       },
-      headers: await headers(),
-      asResponse: true,
+      data: {
+        isAgent: true,
+      },
     });
-    if (res.status != 200) {
-      const errorData = await res.json();
-
-      throw new Error(errorData.message || `HTTP ${res.status}`);
-    }
 
     revalidatePath("/dashboard/agents");
     revalidatePath("/dashboard/users");
@@ -179,6 +182,7 @@ export const updateAgentAction = async (
     const updatedData: Partial<CreateAgentType> & {
       experienceYears: number;
       agentProfileUrl?: string;
+      companyLogo?: string;
       urls: object[];
     } = {
       agentPhoneNumber: payload.agentPhoneNumber as string,
@@ -199,6 +203,10 @@ export const updateAgentAction = async (
 
     if (payload.agentProfileUrl) {
       updatedData.agentProfileUrl = payload.agentProfileUrl as string;
+    }
+
+    if (payload.companyLogo) {
+      updatedData.companyLogo = payload.companyLogo as string;
     }
 
     const updatedAgent = await db.agent.update({
@@ -279,12 +287,12 @@ export const approveAgentAction = async (
       });
 
       const emailRes = await sendEmail({
-        content: await agentApprovalTemplate(updatedAgent.name),
+        text: await agentApprovalTemplate(updatedAgent.name),
         subject: "Update on Your Agent Application - Hinthar Property",
         to: updatedAgent.user.email,
       });
 
-      if (!emailRes.ok) {
+      if (!emailRes.success) {
         throw new Error("Failed to send approval email");
       }
 
@@ -333,12 +341,12 @@ export const rejectAgentAction = async (
       });
 
       const emailRes = await sendEmail({
-        content: await agentRejectionTemplate(updatedAgent.name),
+        text: await agentRejectionTemplate(updatedAgent.name),
         subject: "Update on Your Agent Application - Hinthar Property",
         to: updatedAgent.user.email,
       });
 
-      if (!emailRes.ok) {
+      if (!emailRes.success) {
         throw new Error("Failed to send rejection email");
       }
 

@@ -1,7 +1,7 @@
 "use client";
 
+import { Pagination } from "@/components/shared/table/pagination.client";
 import TableTool from "@/components/shared/table/table-tool.client";
-import React from "react";
 import {
   Table,
   TableBody,
@@ -10,15 +10,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { flexRender } from "@tanstack/react-table";
-import { Pagination } from "@/components/shared/table/pagination.client";
 import UserTableLoader from "@/modules/user/components/user-table-loader.client";
+import { PropertyListingType } from "@/types/property";
+import { flexRender } from "@tanstack/react-table";
 import { usePropertyQuery } from "../hooks/use-property-view-model";
 import PropertyModelProvider from "./property-model-provider";
 
-const PropertyTable = ({ isOnlyPending }: { isOnlyPending?: boolean }) => {
+const PropertyTable = ({ listType }: { listType: PropertyListingType }) => {
   const { table, isLoading } = usePropertyQuery({
-    isOnlyPending,
+    listType,
   });
 
   if (isLoading) {
@@ -27,7 +27,7 @@ const PropertyTable = ({ isOnlyPending }: { isOnlyPending?: boolean }) => {
 
   return (
     <div className="w-full h-full">
-      <PropertyModelProvider />
+      <PropertyModelProvider listType={listType} />
       <TableTool table={table} />
       <div className="rounded-lg border overflow-hidden">
         <Table className="min-w-full">

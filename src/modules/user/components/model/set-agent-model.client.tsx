@@ -1,4 +1,6 @@
-import React from "react";
+import { CustomFileInput } from "@/components/shared/form/custom-file-input";
+import InputController from "@/components/shared/form/Input-controller";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -7,11 +9,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import InputController from "@/components/shared/form/Input-controller";
-import { Button } from "@/components/ui/button";
-import { useUserActionsStore } from "../../stores/use-user-actions-store";
 import { UserI } from "@/types/user";
 import { useSetAgentMutation } from "../../hooks/use-user-view-model";
+import { useUserActionsStore } from "../../stores/use-user-actions-store";
 
 const SetAgentModel = () => {
   const { setToCreateAgent, toCreateAgent } = useUserActionsStore();
@@ -105,6 +105,13 @@ const SetAgentModel = () => {
                 placeholder="https://facebook.com/username"
                 label="Facebook Profile Url"
                 horz={true}
+              />
+
+              <CustomFileInput
+                form={formData}
+                name="companyLogo"
+                label="Company Logo"
+                description="Upload Company Logo Here"
               />
 
               <InputController

@@ -1,15 +1,7 @@
-import { ColumnDef } from "@tanstack/react-table";
+import ColumnHeader from "@/components/shared/table/column-header.client";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  MoreHorizontal,
-  Bath,
-  Bed,
-  Phone,
-  Clock,
-  Wand,
-  Ban,
-  Eye,
-} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,21 +11,25 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import ColumnHeader from "@/components/shared/table/column-header.client";
-import { Badge } from "@/components/ui/badge";
+import { BED_BATH_ROOMS, FURNISH_TYPE } from "@/constants/properties";
 import { Properties, PropertyType } from "@/generated/prisma";
-import { UserI } from "@/types/user";
-import { UserAvatar } from "@/modules/user/components/user-avatar.client";
-import { usePropertyStore } from "../stores/use-property-store";
 import { getOrdinalSuffix } from "@/lib/utils";
+import { UserAvatar } from "@/modules/user/components/user-avatar.client";
+import { CustomPropertyType, PropertyWithPropertyType } from "@/types/property";
+import { UserI } from "@/types/user";
+import { ColumnDef } from "@tanstack/react-table";
 import {
-  AREA_TYPE,
-  BED_BATH_ROOMS,
-  FURNISH_TYPE,
-} from "@/constants/properties";
-import { CustomPropertyType } from "@/types/property";
+  Ban,
+  Bath,
+  Bed,
+  Clock,
+  Eye,
+  MoreHorizontal,
+  Phone,
+  Wand,
+} from "lucide-react";
 import StatusBadge from "../../../components/shared/status-badge";
+import { usePropertyStore } from "../stores/use-property-store";
 
 export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
   const { setToApprove, setToReject, setToViewPayment } = usePropertyStore();
@@ -69,7 +65,6 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
             <p className="font-medium">{row.original.title}</p>
           </div>
           <p className="text-[12px] text-muted-foreground capitalize">
-            {/* {AREA_TYPE[row.original.areaType].toLowerCase()} •{" "} */}
             {FURNISH_TYPE[row.original.furnish].toLowerCase()}
           </p>
         </div>
@@ -80,7 +75,6 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
       accessorKey: "propertyType",
       cell: (info) => {
         const propertyType = info.getValue() as PropertyType;
-
         return (
           <div className="w-32">
             <Badge variant="outline" className="capitalize">
@@ -90,6 +84,31 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
         );
       },
       header: ({ column }) => <ColumnHeader column={column} title="Type" />,
+    },
+    {
+      accessorKey: "hostelType",
+      cell: (info) => {
+        const hostelType = info.getValue() as string;
+        const propertyType = (
+          info.row.original as unknown as PropertyWithPropertyType
+        ).propertyType as PropertyType;
+        const isHostel = propertyType.name.toLowerCase() === "hostel";
+
+        return (
+          <div className="w-32">
+            {isHostel && hostelType ? (
+              <Badge variant="secondary" className="capitalize">
+                {hostelType}
+              </Badge>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title="Hostel Type" />
+      ),
     },
     {
       id: "propertyDetails",

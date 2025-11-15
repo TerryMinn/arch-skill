@@ -1,11 +1,11 @@
 "use server";
 
-import { PropertyHeaders } from "@/constants/csv";
-import { ResponseStatus } from "@/constants/status";
-import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
+import {PropertyHeaders} from "@/constants/csv";
+import {ResponseStatus} from "@/constants/status";
+import {checkUserPermission} from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
-import { ActionState, PaginationQuery } from "@/types";
-import { revalidatePath } from "next/cache";
+import {ActionState, PaginationQuery} from "@/types";
+import {revalidatePath} from "next/cache";
 
 export const getPropertiesAction = async (
   {

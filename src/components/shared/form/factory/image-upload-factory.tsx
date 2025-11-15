@@ -13,9 +13,15 @@ import { useState } from "react";
 import { ControllerRenderProps, FieldValues } from "react-hook-form";
 import { InputType } from "../Input-controller";
 
-const ImageUploadFactory = ({ control, name, label, des }: InputType) => {
+const ImageUploadFactory = ({
+  control,
+  name,
+  label,
+  des,
+  imagePlaceHolder,
+}: InputType) => {
   const [preview, setPreview] = useState<string>(
-    "https://github.com/shadcn.png"
+    imagePlaceHolder || "https://github.com/shadcn.png"
   );
   const [error, setError] = useState<string>("");
 

@@ -1,12 +1,12 @@
+import { sendEmail } from "@/actions/email.actions";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins";
 import { PrismaClient } from "../../generated/prisma/client";
-import { sendEmail } from "../mails/email";
 import verifyEmailTemplate from "../mails/mail-templates";
-import { userRole, adminRole, ac } from "./permissions/permissions";
+import { ac, adminRole, userRole } from "./permissions/permissions";
 
 const prisma = new PrismaClient();
 
@@ -37,7 +37,7 @@ export const auth = betterAuth({
       await sendEmail({
         to: user.email,
         subject: "Verify your email address",
-        content: await verifyEmailTemplate(url),
+        text: await verifyEmailTemplate(url),
       });
     },
   },

@@ -1,5 +1,14 @@
+import {
+  approvePropertyAction,
+  getPropertiesAction,
+  rejectPropertyAction,
+} from "@/actions/property.actions";
+import { Properties } from "@/generated/prisma";
+import useToast from "@/hooks/use-toast";
 import { getQueryParam } from "@/lib/utils";
 import { PaginationQuery } from "@/types";
+import { PropertyListingType, ResponseProperty } from "@/types/property";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ColumnFiltersState,
   getCoreRowModel,
@@ -13,26 +22,18 @@ import {
 import { useSearchParams } from "next/navigation";
 import { startTransition, useActionState, useState } from "react";
 import { usePropertyColumns } from "./use-property-column";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  approvePropertyAction,
-  getPropertiesAction,
-  rejectPropertyAction,
-} from "@/actions/property.actions";
-import { Properties } from "@/generated/prisma";
-import useToast from "@/hooks/use-toast";
-import { ResponseProperty } from "@/types/property";
 
 type PropsType = {
   property: Properties;
   onOpenChange: () => void;
   isOpen?: boolean;
+  listType: PropertyListingType;
 };
 
 export const usePropertyQuery = ({
-  isOnlyPending,
+  listType,
 }: {
-  isOnlyPending?: boolean;
+  listType: PropertyListingType;
 }) => {
   const queryParams = useSearchParams();
   const query = getQueryParam(queryParams) as PaginationQuery;
@@ -48,9 +49,9 @@ export const usePropertyQuery = ({
   const PropertyColumn = usePropertyColumns();
 
   const { data: queryData, isLoading } = useQuery({
-    queryKey: ["property", query],
+    queryKey: ["property", listType, query],
     queryFn: async () => {
-      const response = await getPropertiesAction(query, isOnlyPending);
+      const response = await getPropertiesAction(query, listType == "PENDING");
       return response;
     },
   });
@@ -87,6 +88,7 @@ export const usePropertyQuery = ({
 export const useApprovePropertyMutate = ({
   property,
   onOpenChange,
+  listType,
 }: PropsType) => {
   const queryClient = useQueryClient();
 
@@ -101,11 +103,11 @@ export const useApprovePropertyMutate = ({
   useToast({ state });
 
   const onSubmit = async () => {
-    const previousData = queryClient.getQueryData(["property", {}]);
+    const previousData = queryClient.getQueryData(["property", listType, {}]);
 
     try {
       queryClient.setQueryData(
-        ["property", query],
+        ["property", listType, query],
         (preData: ResponseProperty) => {
           return {
             ...preData,
@@ -124,9 +126,11 @@ export const useApprovePropertyMutate = ({
       onOpenChange();
     } catch (error) {
       console.log("Error:", error);
-      queryClient.setQueryData(["property", query], previousData);
+      queryClient.setQueryData(["property", listType, query], previousData);
     } finally {
-      queryClient.invalidateQueries({ queryKey: ["property", query] });
+      queryClient.invalidateQueries({
+        queryKey: ["property", listType, query],
+      });
     }
   };
 
@@ -136,6 +140,7 @@ export const useApprovePropertyMutate = ({
 export const useRejectPropertyMutate = ({
   property,
   onOpenChange,
+  listType,
 }: PropsType) => {
   const queryClient = useQueryClient();
 
@@ -150,11 +155,11 @@ export const useRejectPropertyMutate = ({
   useToast({ state });
 
   const onSubmit = async () => {
-    const previousData = queryClient.getQueryData(["property", {}]);
+    const previousData = queryClient.getQueryData(["property", listType, {}]);
 
     try {
       queryClient.setQueryData(
-        ["property", query],
+        ["property", listType, query],
         (preData: ResponseProperty) => {
           return {
             ...preData,
@@ -173,9 +178,11 @@ export const useRejectPropertyMutate = ({
       onOpenChange();
     } catch (error) {
       console.log("Error:", error);
-      queryClient.setQueryData(["property", query], previousData);
+      queryClient.setQueryData(["property", listType, query], previousData);
     } finally {
-      queryClient.invalidateQueries({ queryKey: ["property", query] });
+      queryClient.invalidateQueries({
+        queryKey: ["property", listType, query],
+      });
     }
   };
 
