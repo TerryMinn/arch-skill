@@ -22,15 +22,15 @@ model User {
   banned                Boolean?        @default(false)
   isAgent               Boolean         @default(false)
   role                  String?
-  createdPaymentSystems PaymentSystem[] @relation("PaymentSystemCreaterRelation")
   createdProperties     Properties[]    @relation("PropertyCreaterRelation")
   accounts              Account[]
   createdAgents         Agent[]         @relation("AgentCreaterRelation")
   agent                 Agent?          @relation("AgentUserRelation")
-  Comment               Comment[]
+  createdPaymentSystems PaymentSystem[] @relation("PaymentSystemCreaterRelation")
   savedProperty         SavedProperty[]
   sessions              Session[]
   transactions          Transactions[]
+  Comment               Comment[]
 
   @@index([createdAt])
   @@index([updatedAt])
@@ -92,6 +92,8 @@ model Agent {
   id                 String               @id @default(uuid())
   name               String
   userId             String               @unique
+  slug               String
+  code               String               @unique
   createdById        String
   agentPhoneNumber   String
   license            String
@@ -235,7 +237,8 @@ model Properties {
   propertyTypeId      String
   propertyPriceId     String                 @unique
   propertyRegionId    String                 @unique
-  slug                String                 @unique
+  slug                String
+  code                String                 @unique
   propertyVideo       String?
   title               String
   description         String
@@ -260,15 +263,15 @@ model Properties {
   createdById         String
   createdAt           DateTime               @default(now())
   updatedAt           DateTime               @updatedAt
-  hostelType          HostelType?
   createdBy           User                   @relation("PropertyCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
   propertyPrice       PropertyPrices         @relation(fields: [propertyPriceId], references: [id])
   propertyRegion      PropertyRegions        @relation(fields: [propertyRegionId], references: [id])
   propertyType        PropertyType           @relation(fields: [propertyTypeId], references: [id])
   propertyImages      PropertyImages[]
-  Comment             Comment[]
   propertyTransaction PropertyTransacations?
   savedProperty       SavedProperty[]
+  hostelType          HostelType?
+  Comment             Comment[]
 
   @@index([propertyTypeId])
   @@index([createdById])
@@ -285,8 +288,8 @@ model Comment {
   createdAt  DateTime   @default(now())
   isNew      Boolean    @default(true)
   updatedAt  DateTime   @updatedAt
-  property   Properties @relation(fields: [propertyId], references: [id])
   user       User       @relation(fields: [userId], references: [id])
+  property   Properties @relation(fields: [propertyId], references: [id])
 
   @@index([userId])
   @@index([propertyId])
@@ -345,10 +348,11 @@ model PaymentSystem {
   qr            String
   accountNumber String
   createdById   String
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime
-  createdBy     User           @relation("PaymentSystemCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
-  transactions  Transactions[]
+
+  createdBy    User           @relation("PaymentSystemCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime
+  transactions Transactions[]
 }
 
 enum Advertiser {

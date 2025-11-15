@@ -1,17 +1,17 @@
 "use server";
 
-import { AgentHeaders } from "@/constants/csv";
-import { ResponseStatus } from "@/constants/status";
-import { auth } from "@/lib/auth/auth";
-import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
+import {AgentHeaders} from "@/constants/csv";
+import {ResponseStatus} from "@/constants/status";
+import {auth} from "@/lib/auth/auth";
+import {checkUserPermission} from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
 import agentApprovalTemplate from "@/lib/mails/agent-approval-template";
 import agentRejectionTemplate from "@/lib/mails/agent-rejection-template";
-import { ActionState, PaginationQuery } from "@/types";
-import { CreateAgentSchema, CreateAgentType } from "@/types/agent";
-import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
-import { sendEmail } from "./email.actions";
+import {ActionState, PaginationQuery} from "@/types";
+import {CreateAgentSchema, CreateAgentType} from "@/types/agent";
+import {revalidatePath} from "next/cache";
+import {headers} from "next/headers";
+import {sendEmail} from "./email.actions";
 
 export const getAgentsAction = async ({
   limit = 10,
@@ -101,7 +101,7 @@ export const createAgentAction = async (
 
     const createdAgent = await db.agent.create({
       data: {
-        agentPhoneNumber: payload.agentPhoneNumber as string,
+          agentPhoneNumber: payload.agentPhoneNumber as string,
         agentProfileUrl: payload.agentProfileUrl
           ? (payload.agentProfileUrl as string)
           : user.image || "https://github.com/shadcn.png",
@@ -119,8 +119,16 @@ export const createAgentAction = async (
         license: payload.license as string,
         name: payload.name as string,
         userId: body.userId,
-        createdById: session?.user.id as string,
-        approvalStatus: "APPROVED",
+          createdById: session?.user.id as string,
+          approvalStatus: "APPROVED",
+          slug: user.name
+              .toLowerCase()
+              .replace(/ /g, "-")
+              .replace(/[^\w-]+/g, ""),
+          code: `agent-${Math.random()
+              .toString(5)
+              .substring(2, 8)
+              .toUpperCase()}`,
       },
     });
 
