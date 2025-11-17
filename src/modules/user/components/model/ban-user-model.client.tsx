@@ -1,4 +1,6 @@
 "use client";
+import InputController from "@/components/shared/form/Input-controller";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -7,11 +9,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import InputController from "@/components/shared/form/Input-controller";
-import { Button } from "@/components/ui/button";
 import { UserI } from "@/types/user";
-import { useUserActionsStore } from "../../stores/use-user-actions-store";
+import { useTranslations } from "next-intl";
 import { useBanUserMutation } from "../../hooks/use-user-view-model";
+import { useUserActionsStore } from "../../stores/use-user-actions-store";
 
 const BanUserModel = () => {
   const { setToBan, toBan } = useUserActionsStore();
@@ -25,13 +26,15 @@ const BanUserModel = () => {
     user: toBan as UserI,
   });
 
+  const t = useTranslations("Users.Ban");
+
   return (
     <Dialog open={!!toBan} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Ban User</DialogTitle>
+          <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>
-            Ban user {toBan?.name} from the platform.
+            {t("description", { name: toBan?.name! })}
           </DialogDescription>
         </DialogHeader>
         <div className="mt-3">
@@ -43,8 +46,8 @@ const BanUserModel = () => {
               <InputController
                 control={formData.control}
                 name="banReason"
-                placeholder="Spamming other users"
-                label="Ban Reason"
+                placeholder={t("banReasonPlaceHolder")}
+                label={t("banReason")}
                 type="textarea"
               />
 
@@ -52,14 +55,14 @@ const BanUserModel = () => {
                 <InputController
                   control={formData.control}
                   name="confirm"
-                  label="Please confirm all the information are correct. "
+                  label={t("confirmInfo")}
                   type="checkbox"
                   checkLP="right"
                 />
               </div>
               <div className="flex justify-end mt-10">
                 <Button disabled={disable} type="submit">
-                  Confirm
+                  {t("confirm")}
                 </Button>
               </div>
             </form>

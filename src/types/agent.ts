@@ -1,4 +1,9 @@
-import {Agent, User} from "@/generated/prisma";
+import {
+  Agent,
+  AgentPropertyTypes,
+  AgentRegions,
+  User,
+} from "@/generated/prisma";
 import * as z from "zod";
 
 export const CreateAgentSchema = z.object({
@@ -6,11 +11,15 @@ export const CreateAgentSchema = z.object({
     .string()
     .min(4, "Name must be at least 2 characters")
     .nonempty("Name is required"),
-    agentPhoneNumber: z.string().min(3).max(15).nonempty("Phone number is required"),
+  agentPhoneNumber: z
+    .string()
+    .min(3)
+    .max(15)
+    .nonempty("Phone number is required"),
   license: z
     .string()
     .nonempty("License is required")
-      .regex(/^\d{11}$/, {
+    .regex(/^\d{11}$/, {
       message: "Invalid phone number",
     }),
   idNumber: z
@@ -60,11 +69,17 @@ export const CreateAgentSchema = z.object({
       message: "Please confirm all the information are correct",
     })
     .optional(),
+  specializedRegionId: z.string().optional(),
+  specializedPropertyTypeId: z.string().optional(),
 });
 
 export type CreateAgentType = z.infer<typeof CreateAgentSchema>;
 
 export type AgentWithUser = Agent & { user: User };
+export type AgentWithSpecialization = Agent & {
+  AgentRegions: AgentRegions[];
+  AgentPropertyTypes: AgentPropertyTypes[];
+};
 
 export interface ResponseAgent {
   data: AgentWithUser[];

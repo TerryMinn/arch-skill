@@ -28,11 +28,14 @@ import {
   Phone,
   Wand,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import StatusBadge from "../../../components/shared/status-badge";
 import { usePropertyStore } from "../stores/use-property-store";
 
 export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
   const { setToApprove, setToReject, setToViewPayment } = usePropertyStore();
+
+  const t = useTranslations("Properties");
 
   return [
     {
@@ -69,7 +72,9 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
           </p>
         </div>
       ),
-      header: ({ column }) => <ColumnHeader column={column} title="Property" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.property")} />
+      ),
     },
     {
       accessorKey: "propertyType",
@@ -83,7 +88,9 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
           </div>
         );
       },
-      header: ({ column }) => <ColumnHeader column={column} title="Type" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.type")} />
+      ),
     },
     {
       accessorKey: "hostelType",
@@ -107,7 +114,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
         );
       },
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Hostel Type" />
+        <ColumnHeader column={column} title={t("Table.hostelType")} />
       ),
     },
     {
@@ -133,7 +140,9 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
           </Badge>
         </div>
       ),
-      header: ({ column }) => <ColumnHeader column={column} title="Details" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.details")} />
+      ),
     },
     {
       accessorKey: "sellerInfo",
@@ -148,7 +157,9 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
           </div>
         </div>
       ),
-      header: ({ column }) => <ColumnHeader column={column} title="Seller" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.seller")} />
+      ),
     },
     {
       accessorKey: "contactTime",
@@ -165,7 +176,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
         </div>
       ),
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Contact Time" />
+        <ColumnHeader column={column} title={t("Table.contactTime")} />
       ),
     },
     {
@@ -178,7 +189,9 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
           </div>
         );
       },
-      header: ({ column }) => <ColumnHeader column={column} title="Status" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.status")} />
+      ),
     },
     {
       accessorKey: "facilities",
@@ -189,7 +202,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
         </div>
       ),
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Facilities" />
+        <ColumnHeader column={column} title={t("Table.facilities")} />
       ),
     },
     {
@@ -225,7 +238,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
         );
       },
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Created By" />
+        <ColumnHeader column={column} title={t("Table.createdBy")} />
       ),
     },
     {
@@ -245,7 +258,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Status</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("Status.title")}</DropdownMenuLabel>
                 {(row.original.status == "PENDING" ||
                   row.original.status == "REJECTED") && (
                   <DropdownMenuGroup>
@@ -254,7 +267,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
                       onClick={() => setToApprove(row.original)}
                     >
                       <Wand className="mr-2 h-4 w-4" />
-                      <span>Approve</span>
+                      <span>{t("Status.approve")}</span>
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                 )}
@@ -266,12 +279,12 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
                       onClick={() => setToReject(row.original)}
                     >
                       <Ban className="mr-2 h-4 w-4" />
-                      <span>Reject</span>
+                      <span>{t("Status.reject")}</span>
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                 )}
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel>Payment</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("Payment.title")}</DropdownMenuLabel>
                 <DropdownMenuGroup>
                   <DropdownMenuItem
                     data-test-id={"payment-view"}
@@ -280,7 +293,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
                     }
                   >
                     <Eye className="mr-2 h-4 w-4" />
-                    <span>View</span>
+                    <span>{t("Payment.view")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>

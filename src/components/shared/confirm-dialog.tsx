@@ -1,4 +1,3 @@
-import React from "react";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -7,8 +6,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Button } from "../ui/button";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Button } from "../ui/button";
 
 type ConfirmDialogProps = {
   title?: string;
@@ -31,16 +31,15 @@ const ConfirmDialog = ({
   onOpenChange,
   isLoading,
 }: ConfirmDialogProps) => {
+  const t = useTranslations("General");
+
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>
-            {title || "Are you absolutely sure?"}
-          </AlertDialogTitle>
+          <AlertDialogTitle>{title || t("confirmationTitle")}</AlertDialogTitle>
           <AlertDialogDescription>
-            {description ||
-              "This action cannot be undone. This will permanently delete your account and remove your data from our servers."}
+            {description || t("confirmDialogDescription")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -49,12 +48,12 @@ const ConfirmDialog = ({
             variant={"outline"}
             onClick={onOpenChange}
           >
-            {cancelBtnText || "Cancel"}
+            {cancelBtnText || t("cancel")}
           </Button>
           <Button disabled={isLoading} onClick={onConfirm}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
 
-            {confirmBtnText || "Continue"}
+            {confirmBtnText || t("continue")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

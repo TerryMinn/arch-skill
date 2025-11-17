@@ -1,10 +1,4 @@
 "use client";
-import {
-  ChevronsUpDown,
-  LogOut,
-  PaletteIcon,
-  UserRoundCog,
-} from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -21,8 +15,15 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import Link from "next/link";
 import { authClient } from "@/lib/auth/auth-client";
+import {
+  ChevronsUpDown,
+  LogOut,
+  PaletteIcon,
+  UserRoundCog,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -30,6 +31,8 @@ function NavUser() {
   const { isPending, data: session } = authClient.useSession();
   const { isMobile } = useSidebar();
   const router = useRouter();
+
+  const t = useTranslations("General");
 
   const handleLogout = async () => {
     await authClient.signOut();
@@ -119,20 +122,20 @@ function NavUser() {
               <DropdownMenuItem asChild>
                 <Link href="/dashboard/settings/account">
                   <UserRoundCog />
-                  Account
+                  {t("account")}
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/dashboard/settings/appearance">
                   <PaletteIcon />
-                  Appearance
+                  {t("appearance")}
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>
               <LogOut />
-              Log out
+              {t("logout")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

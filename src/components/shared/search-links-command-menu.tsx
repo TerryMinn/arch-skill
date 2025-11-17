@@ -1,7 +1,5 @@
 "use client";
 
-import React from "react";
-import { ArrowRight, ChevronRight, Laptop, Moon, Sun } from "lucide-react";
 import {
   CommandDialog,
   CommandEmpty,
@@ -11,33 +9,40 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { ScrollArea } from "../ui/scroll-area";
-import { useRouter } from "next/navigation";
-import { useTheme } from "./provider/theme.provider";
 import { NavItems } from "@/constants/side-bar";
+import { ArrowRight, ChevronRight, Laptop, Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import React from "react";
+import { ScrollArea } from "../ui/scroll-area";
 import { useSearchLinks } from "./provider/search-links.provider";
+import { useTheme } from "./provider/theme.provider";
 
 export function SearchLinksCommandMenu() {
   const router = useRouter();
   const { setTheme } = useTheme();
   const { open, setOpen } = useSearchLinks();
+  const t = useTranslations();
 
   const runCommand = React.useCallback(
     (command: () => unknown) => {
       setOpen(false);
       command();
     },
-    [setOpen],
+    [setOpen]
   );
 
   return (
     <CommandDialog modal open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Type a command or search..." />
+      <CommandInput placeholder={t("General.cmdSearch")} />
       <CommandList>
         <ScrollArea type="hover" className="h-72 pe-1">
           <CommandEmpty>No results found.</CommandEmpty>
           {NavItems.map((group) => (
-            <CommandGroup key={group.title} heading={group.title}>
+            <CommandGroup
+              key={group.title}
+              heading={t(`Sidebar.${group.title.toLocaleLowerCase()}`)}
+            >
               {group.items.map((navItem, i) => {
                 if (navItem.url)
                   return (
@@ -51,7 +56,7 @@ export function SearchLinksCommandMenu() {
                       <div className="flex size-4 items-center justify-center">
                         <ArrowRight className="text-muted-foreground/80 size-2" />
                       </div>
-                      {navItem.title}
+                      {t(`Sidebar.${navItem.intl}`)}
                     </CommandItem>
                   );
 
@@ -66,24 +71,25 @@ export function SearchLinksCommandMenu() {
                     <div className="flex size-4 items-center justify-center">
                       <ArrowRight className="text-muted-foreground/80 size-2" />
                     </div>
-                    {navItem.title} <ChevronRight /> {subItem.title}
+                    {t(`Sidebar.${navItem.intl}`)}
+                    <ChevronRight /> {t(`Sidebar.${subItem.intl}`)}
                   </CommandItem>
                 ));
               })}
             </CommandGroup>
           ))}
           <CommandSeparator />
-          <CommandGroup heading="Theme">
+          <CommandGroup heading={t("General.theme")}>
             <CommandItem onSelect={() => runCommand(() => setTheme("light"))}>
-              <Sun /> <span>Light</span>
+              <Sun /> <span>{t("General.light")}</span>
             </CommandItem>
             <CommandItem onSelect={() => runCommand(() => setTheme("dark"))}>
               <Moon className="scale-90" />
-              <span>Dark</span>
+              <span>{t("General.dark")}</span>
             </CommandItem>
             <CommandItem onSelect={() => runCommand(() => setTheme("system"))}>
               <Laptop />
-              <span>System</span>
+              <span>{t("General.system")}</span>
             </CommandItem>
           </CommandGroup>
         </ScrollArea>

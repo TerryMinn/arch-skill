@@ -1,20 +1,21 @@
 "use client";
-import React, { startTransition, useEffect, useMemo, useState } from "react";
-import { SlidersHorizontalIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { SlidersHorizontalIcon } from "lucide-react";
+import { startTransition, useEffect, useMemo, useState } from "react";
 
+import { useQueryParams } from "@/hooks/use-query-params";
+import { Table } from "@tanstack/react-table";
+import { debounce } from "lodash";
+import { useTranslations } from "next-intl";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuLabel,
-  DropdownMenuTrigger,
   DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "../../ui/dropdown-menu";
-import { Table } from "@tanstack/react-table";
-import { debounce } from "lodash";
-import { useQueryParams } from "@/hooks/use-query-params";
 // import { ROLE } from "@/constant/role";
 // import RoleFilter from "./role-filter.client";
 // import UserFilter from "./user-filter.client";
@@ -41,6 +42,7 @@ const TableTool = <TData,>({ table }: FormToolProps<TData>) => {
 const FilterSearch = () => {
   const { getQuery, setQuery } = useQueryParams();
   const [searchValue, setSearchValue] = useState(getQuery("q", ""));
+  const t = useTranslations("TableTool");
 
   const debouncedSearch = useMemo(() => {
     return debounce((value: string) => {
@@ -77,7 +79,7 @@ const FilterSearch = () => {
         value={searchValue}
         data-test-id="search"
         className="outline-none"
-        placeholder="Filter ..."
+        placeholder={t("filter") + "..."}
         name="q"
         id="q"
       />
@@ -89,6 +91,7 @@ const FilterSearch = () => {
 };
 
 const ViewFilter = <TData,>({ table }: FormToolProps<TData>) => {
+  const t = useTranslations("TableTool");
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger data-test-id="view-filter" asChild>
@@ -98,11 +101,11 @@ const ViewFilter = <TData,>({ table }: FormToolProps<TData>) => {
           className="ml-1 md:ml-auto h-8 flex text-[12px]"
         >
           <SlidersHorizontalIcon className="h-1 w-1" />
-          View
+          {t("view")}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[150px]">
-        <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
+        <DropdownMenuLabel>{t("toggleColumns")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {table
           ?.getAllColumns()

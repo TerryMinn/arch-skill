@@ -1,0 +1,330 @@
+{
+  "General": {
+    "imageRequirements": "JPG, JPEG or PNG (max 15MB)",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "confirmationTitle": "Are you absolutely sure",
+    "confirmDialogDescription": "This action cannot be undone. This will restore the user's access to the platform.",
+    "export": "Export",
+    "exporting": "Exporting",
+    "appearance": "Appearance",
+    "account": "Account",
+    "logout": "Logout",
+
+    "rowsSelected": "{count} of {total} rows selected",
+    "rowsPerPage": "Rows per page",
+    "pageInfo": "Page {current} of {total}",
+    "cmdSearch": "Type a command or search",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "theme": "Theme",
+    "search": "Search",
+    "pending": "Pending",
+    "rejected": "Rejected",
+    "approved": "Approved"
+  },
+  "Sidebar": {
+    "general": "General",
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "user": "User",
+    "agent": "Agent",
+    "agents": "Agents",
+    "properties": "Properties",
+    "listing": "Listing",
+    "pending": "Pending",
+    "paymentSystems": "Payment Systems",
+    "other": "Other",
+    "setting": "Setting",
+    "account": "Account",
+    "appearances": "Appearances",
+    "helpCenter": "Help Center"
+  },
+  "Dashboard": {
+    "overview": "Overview",
+    "settings": "Settings",
+    "properties": "Properties",
+    "users": "Users",
+    "dashboard": "Dashboard",
+    "description": "View the application stats here.",
+    "totalRevenue": "Total Revenue",
+    "totalActiveUsers": "Total Active Users",
+    "totalActiveAgents": "Total Active Agents",
+    "totalProperties": "Total Properties",
+    "fromLastMonth": "{value}% from last month",
+    "recentPosts": "Recent Posts",
+    "recentPostsDescription": "You have {value} recent posts from this month"
+  },
+
+  "TableTool": {
+    "filter": "Filter",
+    "toggleColumns": "Toggle Columns",
+    "view": "View"
+  },
+  "Users": {
+    "title": "Users",
+    "description": "Manage your users and their roles here.",
+    "Table": {
+      "name": "Name",
+      "phone": "Phone",
+      "emailVerified": "Email Verified",
+      "createdAt": "Created At",
+      "addUser": "Add User",
+      "export": "Export",
+      "verified": "Verified",
+      "pending": "Pending",
+      "banned": "Banned",
+      "Actions": {
+        "actions": "Actions",
+        "edit": "Edit",
+        "delete": "Delete",
+        "ban": "Ban",
+        "unban": "Unban"
+      },
+      "Verifications": {
+        "verifications": "Verifications",
+        "sendEmailVerification": "Send Email Verification"
+      },
+      "Agent": {
+        "agent": "Agent",
+        "setAgent": "Set Agent"
+      }
+    },
+    "Create": {
+      "title": "Add New User",
+      "description": "Create new user here. Click save when you're done.",
+      "uploadImage": "Upload Image",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phoneNumber": "Phone Number",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "confirmInfo": "Please confirm all the informations are correct",
+      "saveUser": "Add user"
+    },
+    "Edit": {
+      "title": "Edit User",
+      "description": "Edit the information of the user. Click save when you're done.",
+      "uploadImage": "Upload Image",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phoneNumber": "Phone Number",
+      "password": "Password",
+      "confirmInfo": "Please confirm all the informations are correct"
+    },
+    "Ban": {
+      "title": "Ban User",
+      "description": "Ban User {name} from the platform",
+      "banReason": "Ban Reason",
+      "banReasonPlaceHolder": "Spamming Other Users",
+      "confirmInfo": "Please confirm all the informations are correct",
+      "confirm": "Confirm"
+    },
+    "SetAgent": {
+      "editTitle": "Edit Agent",
+      "editDescription": "Update the information of the agent. Click save when you're done.",
+
+      "title": "Create Agent",
+      "description": "Fill the information of the agent. Click save when you‘re done.",
+      "name": "Name",
+      "phone": "Phone",
+      "companyName": "Company Name",
+      "licenseNumber": "License Number",
+      "idNumber": "Id Number",
+      "yearsOfExperience": "Years of Experience",
+      "specializedPropertyType": "Specialized Property Type",
+      "specializedRegion": "Specialized Region",
+      "fbUrl": "Facebook Profile Url",
+      "companyLogo": "Company Logo",
+      "bio": "Bio",
+      "confirmInfo": "Please confirm all the informations are correct",
+      "placeholders": {
+        "agentProfile": "Upload Agent Profile",
+        "agentProfileLabel": "Upload Agent Profile Image",
+        "name": "Enter full name",
+        "phone": "+66 XXX XXX XXX",
+        "companyName": "Enter company name",
+        "license": "Enter license number",
+        "idNumber": "Enter ID number",
+        "experience": "Enter years of experience",
+        "facebookUrl": "https://facebook.com/username",
+        "propertyType": "Select the specialized property type",
+        "region": "Select the specialized region",
+        "companyLogoDesc": "Upload Company Logo Here",
+        "bio": "Enter professional bio"
+      }
+    },
+    "deleteConfirmation": "Are you sure you want to delete the user {name}? This action cannot be undone.",
+    "unbanConfirmation": "Are you sure you want to release the user {name}?",
+    "sendVerificationConfirmation": "Are you sure you want to send verification email to {name}? This action cannot be undone."
+  },
+  "Agents": {
+    "title": "Agent",
+    "description": "Manage your agents and their informations here.",
+    "Table": {
+      "companyName": "Company Name",
+      "name": "Name",
+      "license": "License",
+      "idNumber": "ID Number",
+      "status": "Status",
+      "yearsOfExperience": "Years of Experience",
+      "createdBy": "Created By",
+      "facebookProfile": "Facebook Profile",
+      "bio": "Bio",
+      "Actions": {
+        "actions": "Actions",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "Status": {
+        "title": "Status",
+        "approve": "Approve",
+        "reject": "Reject"
+      },
+
+      "Detail": {
+        "title": "Detail Information",
+        "view": "View"
+      }
+    },
+
+    "deleteConfirmation": "Are you sure you want to delete the agent Kaung Kyaw? This action cannot be undone.",
+    "rejectConfirmation": "Are you sure you want to reject the agent {name}?",
+    "approveConfirmation": "Are you sure you want to approve the agent {name}?",
+    "licenseAndIdentification": "License & Identification",
+    "licenseNumber": "License Number",
+    "idNumber": "Id Number",
+    "backgroundAndSocial": "Background & Social",
+    "experience": "Experience",
+    "socialMedia": "Social Media",
+    "professionalBio": "Professional Bio",
+    "approve": "Approve",
+    "reject": "Reject"
+  },
+  "Properties": {
+    "title": "Properties",
+    "description": "Manage your properties and their informations here.",
+    "Table": {
+      "property": "Property",
+      "type": "Type",
+      "hostelType": "Hostel Type",
+      "details": "Details",
+      "seller": "Seller",
+      "contactTime": "Contact Time",
+      "status": "Status",
+      "facilities": "Facilities",
+      "createdBy": "Created By"
+    },
+    "Payment": {
+      "title": "Payment",
+      "view": "View"
+    },
+    "Status": {
+      "title": "Status",
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "Verification": {
+      "title": "Payment Verification",
+      "approved": "Approved",
+      "description": "Review the payment details and approve or reject the transaction",
+      "clickToView": "Click on image to view in full screen",
+      "paymentSystem": "Payment System",
+      "transactionId": "Transaction ID",
+      "customerName": "Customer Name",
+      "phoneNumber": "Phone Number",
+      "amount": "Amount",
+      "transactionDate": "Transaction Date",
+      "reject": "Reject",
+      "approvePayment": "Approve Payment"
+    },
+
+    "rejectConfirmation": "Are you sure you want to reject this property?",
+    "approveConfirmation": "Are you sure you want to approve this property?"
+  },
+  "PaymentSystems": {
+    "title": "Payment Systems",
+    "description": "Manage your payment informations here.",
+    "paymentSystem": "Payment System",
+    "Table": {
+      "accountNumber": "Account Number",
+      "accountName": "Account Name",
+      "qrCode": "QR Code",
+      "createdBy": "Created By",
+      "updatedDate": "Updated Date"
+    },
+    "addPaymentSystem": "Add Payment System",
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "Mutation": {
+      "createTitle": "Add New Payment System",
+      "createDescription": "Create new payment system here. Click save when you're done.",
+      "name": "Name",
+      "placeholders": {
+        "name": "Your Preferred Payment Method Name",
+        "accountName": "Your Payment Method Account Name",
+        "accountNumber": "Your Payment Method Account Number"
+      },
+      "qrCodeImage": "QR Code Image",
+      "uploadQrCode": "Upload QR Code",
+      "uploadDescription": "Drag & drop or click to upload",
+      "imageRequirements": "JPG, JPEG or PNG (max 15MB)",
+      "confirmInfo": "Please confirm all the information are correct.",
+      "createButton": "Add Payment System"
+    },
+    "deleteConfirmation": "Are you sure you want to delete the payment system {name}? This action cannot be undone.",
+    "editTitle": "Edit Payment System",
+    "editDescription": "Edit the information of the payment system. Click save when you're done.",
+    "editButton": "Update Payment System"
+  },
+
+  "Settings": {
+    "title": "Settings",
+    "description": "Manage your account settings and set e-mail preferences.",
+    "Account": {
+      "title": "Account",
+      "description": "Update your account settings. Set your profile and information.",
+      "uploadImage": "Upload Image",
+      "firstName": "First Name",
+      "firstNameDescription": "This is the first name that will be displayed on your profile and in emails.",
+      "lastName": "Last Name",
+      "lastNameDescription": "This is the last name that will be displayed on your profile and in emails.",
+      "phoneNumber": "Phone number",
+      "phoneNumberDescription": "This is the phone number that will be displayed on your profile and in emails.",
+      "updateProfile": "Update Profile"
+    },
+    "Appearances": {
+      "title": "Appearance",
+      "description": "Customize the appearance of the app. Automatically switch between day and night themes.",
+      "language": "Language",
+      "languageDescription": "Select your preferred language for the application interface.",
+      "theme": "Theme",
+      "themeDescription": "Select the theme for the dashboard.",
+      "light": "Light",
+      "dark": "Dark",
+      "updateAppearance": "Update Appearance"
+    }
+  },
+  "HelpCenter": {
+    "title": "Help Center",
+    "description": "Submit bug reports, track your tickets, and get support from our development team.",
+    "reportBug": "Report a bug",
+    "reportBugDescription": "Help us improve by reporting any issues you encounter. Our development team will review your submission.",
+    "bugTitle": "Bug title",
+    "bugTitlePlaceholder": "Brief description of the issue",
+    "severityLevel": "Severity Level",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "critical": "Critical",
+    "bugDescription": "Bug Description",
+    "bugDescriptionPlaceholder": "Detailed description of the issue and its impact",
+    "submit": "Submit Bug Report"
+  }
+}

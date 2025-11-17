@@ -17,6 +17,7 @@ import { LightGallery as LG } from "lightgallery/lightgallery";
 import lgThumbnail from "lightgallery/plugins/thumbnail";
 import lgZoom from "lightgallery/plugins/zoom";
 import LightGallery from "lightgallery/react";
+import { useTranslations } from "next-intl";
 
 export default function ViewPaymentModel({
   listType,
@@ -26,6 +27,7 @@ export default function ViewPaymentModel({
   const { toViewPayment, setToViewPayment } = usePropertyStore();
   const lightGalleryRef = useRef<LG | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const t = useTranslations("Properties.Verification");
 
   const onInit = (detail: InitDetail) => {
     if (detail && detail.instance) {
@@ -113,7 +115,7 @@ export default function ViewPaymentModel({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                        Payment Verification
+                        {t("title")}
                       </h2>
                       <StatusBadge status={toViewPayment?.status || ""} />
                     </div>
@@ -125,8 +127,7 @@ export default function ViewPaymentModel({
                     </button>
                   </div>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                    Review the payment details and approve or reject the
-                    transaction
+                    {t("description")}
                   </p>
                 </div>
 
@@ -147,7 +148,7 @@ export default function ViewPaymentModel({
                         />
                       </div>
                       <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
-                        Click on image to view in full screen
+                        {t("clickToView")}
                       </p>
                     </div>
 
@@ -155,7 +156,7 @@ export default function ViewPaymentModel({
                     <div className="space-y-4">
                       <div>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Payment System
+                          {t("paymentSystem")}
                         </p>
                         <p className="font-medium text-gray-900 dark:text-white">
                           {toViewPayment?.propertyTransaction?.transaction
@@ -165,7 +166,7 @@ export default function ViewPaymentModel({
                       <div className="h-px bg-gray-200 dark:bg-gray-700"></div>
                       <div>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Transaction ID
+                          {t("transactionId")}
                         </p>
                         <p className="font-medium text-gray-900 dark:text-white">
                           {toViewPayment?.propertyTransaction?.transaction
@@ -175,7 +176,7 @@ export default function ViewPaymentModel({
                       <div className="h-px bg-gray-200 dark:bg-gray-700"></div>
                       <div>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Customer Name
+                          {t("customerName")}
                         </p>
                         <p className="font-medium text-gray-900 dark:text-white">
                           {toViewPayment?.propertyTransaction?.transaction
@@ -185,7 +186,7 @@ export default function ViewPaymentModel({
                       <div className="h-px bg-gray-200 dark:bg-gray-700"></div>
                       <div>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Phone Number
+                          {t("phoneNumber")}
                         </p>
                         <p className="font-medium text-gray-900 dark:text-white">
                           {toViewPayment?.propertyTransaction?.transaction
@@ -195,7 +196,7 @@ export default function ViewPaymentModel({
                       <div className="h-px bg-gray-200 dark:bg-gray-700"></div>
                       <div>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Amount
+                          {t("amount")}
                         </p>
                         <p className="font-medium text-gray-900 dark:text-white">
                           {toViewPayment?.propertyTransaction?.transaction
@@ -205,7 +206,7 @@ export default function ViewPaymentModel({
                       <div className="h-px bg-gray-200 dark:bg-gray-700"></div>
                       <div>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Transaction Date
+                          {t("transactionDate")}
                         </p>
                         <p className="font-medium text-gray-900 dark:text-white">
                           {toViewPayment?.propertyTransaction?.transaction
@@ -233,14 +234,14 @@ export default function ViewPaymentModel({
                       onClick={onReject}
                       disabled={toViewPayment?.status == "REJECTED"}
                     >
-                      Reject
+                      {t("reject")}
                     </button>
                     <button
                       className="cursor-pointer px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       onClick={onApprove}
                       disabled={toViewPayment?.status == "APPROVED"}
                     >
-                      Approve Payment
+                      {t("approvePayment")}
                     </button>
                   </div>
                 </div>

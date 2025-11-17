@@ -1,5 +1,6 @@
 "use client";
 import { FileImage, Upload } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { UseFormReturn } from "react-hook-form";
 
@@ -28,6 +29,8 @@ export const CustomFileInput = ({
   const error = errors[name]?.message as string;
 
   const qrValue = watch(name);
+
+  const t = useTranslations("General");
 
   useEffect(() => {
     if (typeof qrValue === "string" && qrValue) {
@@ -145,7 +148,7 @@ export const CustomFileInput = ({
                 Drag & drop or click to upload
               </p>
               <p className="text-xs text-muted-foreground">
-                PNG, JPG, JPEG up to 15MB
+                {t("imageRequirements")}
               </p>
             </div>
           </div>

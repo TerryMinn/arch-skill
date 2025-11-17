@@ -102,6 +102,7 @@ export const usePaymentSystemMutate = ({
     accountNumber: "",
     name: "",
     qr: "",
+    accountName: "",
   };
 
   const queryClient = useQueryClient();
@@ -207,6 +208,7 @@ export const useEditPaymentSystemMutation = ({
     accountNumber: "",
     name: "",
     qr: "",
+    accountName: "",
   };
 
   const queryClient = useQueryClient();
@@ -246,6 +248,7 @@ export const useEditPaymentSystemMutation = ({
       formData.reset({
         confirm: false,
         accountNumber: paymentSystem.accountNumber,
+        accountName: paymentSystem.accountName,
         name: paymentSystem.name,
         qr: paymentSystem.qr,
       });
@@ -287,6 +290,7 @@ export const useEditPaymentSystemMutation = ({
                     ...ele,
                     name: data.name,
                     accountNumber: data.accountNumber,
+                    accountName: data.accountName,
                     qr: previewImage || ele.qr,
                   }
                 : ele

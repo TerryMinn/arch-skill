@@ -1,17 +1,17 @@
 "use server";
 
-import {AgentHeaders} from "@/constants/csv";
-import {ResponseStatus} from "@/constants/status";
-import {auth} from "@/lib/auth/auth";
-import {checkUserPermission} from "@/lib/auth/permissions/check-permission";
+import { AgentHeaders } from "@/constants/csv";
+import { ResponseStatus } from "@/constants/status";
+import { auth } from "@/lib/auth/auth";
+import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
 import agentApprovalTemplate from "@/lib/mails/agent-approval-template";
 import agentRejectionTemplate from "@/lib/mails/agent-rejection-template";
-import {ActionState, PaginationQuery} from "@/types";
-import {CreateAgentSchema, CreateAgentType} from "@/types/agent";
-import {revalidatePath} from "next/cache";
-import {headers} from "next/headers";
-import {sendEmail} from "./email.actions";
+import { ActionState, PaginationQuery } from "@/types";
+import { CreateAgentSchema, CreateAgentType } from "@/types/agent";
+import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { sendEmail } from "./email.actions";
 
 export const getAgentsAction = async ({
   limit = 10,
@@ -41,7 +41,20 @@ export const getAgentsAction = async ({
       orderBy: {
         [sort_by as string]: sort_dir,
       },
-      include: { createdBy: true, user: true },
+      include: {
+        createdBy: true,
+        user: true,
+        AgentRegions: {
+          orderBy: {
+            createdAt: "asc",
+          },
+        },
+        AgentPropertyTypes: {
+          orderBy: {
+            createdAt: "asc",
+          },
+        },
+      },
     }),
     db.agent.count({
       where: {
@@ -99,46 +112,72 @@ export const createAgentAction = async (
       };
     }
 
-    const createdAgent = await db.agent.create({
-      data: {
+    const result = await db.$transaction(async (tx) => {
+      const createdAgent = await tx.agent.create({
+        data: {
           agentPhoneNumber: payload.agentPhoneNumber as string,
-        agentProfileUrl: payload.agentProfileUrl
-          ? (payload.agentProfileUrl as string)
-          : user.image || "https://github.com/shadcn.png",
-        bio: payload.bio as string,
-        companyName: (payload.companyName as string) || "",
-        companyLogo: (payload.companyLogo as string) || "",
-        experienceYears: Number(payload.experienceYears) as number,
-        urls: [
-          {
-            provider: "facebook",
-            url: payload.facebookUrl as string,
-          },
-        ],
-        idNumber: payload.idNumber as string,
-        license: payload.license as string,
-        name: payload.name as string,
-        userId: body.userId,
+          agentProfileUrl: payload.agentProfileUrl
+            ? (payload.agentProfileUrl as string)
+            : user.image || "https://github.com/shadcn.png",
+          bio: payload.bio as string,
+          companyName: (payload.companyName as string) || "",
+          companyLogo: (payload.companyLogo as string) || "",
+          experienceYears: Number(payload.experienceYears) as number,
+          urls: [
+            {
+              provider: "facebook",
+              url: payload.facebookUrl as string,
+            },
+          ],
+          idNumber: payload.idNumber as string,
+          license: payload.license as string,
+          name: payload.name as string,
+          userId: body.userId,
           createdById: session?.user.id as string,
           approvalStatus: "APPROVED",
           slug: user.name
-              .toLowerCase()
-              .replace(/ /g, "-")
-              .replace(/[^\w-]+/g, ""),
+            .toLowerCase()
+            .replace(/ /g, "-")
+            .replace(/[^\w-]+/g, ""),
           code: `agent-${Math.random()
-              .toString(5)
-              .substring(2, 8)
-              .toUpperCase()}`,
-      },
-    });
+            .toString(5)
+            .substring(2, 8)
+            .toUpperCase()}`,
+        },
+      });
 
-    await db.user.update({
-      where: {
-        id: body.userId,
-      },
-      data: {
-        isAgent: true,
-      },
+      await tx.user.update({
+        where: {
+          id: body.userId,
+        },
+        data: {
+          isAgent: true,
+        },
+      });
+
+      const specializedPropertyTypeId = (payload as unknown as CreateAgentType)
+        .specializedPropertyTypeId;
+      if (specializedPropertyTypeId) {
+        await tx.agentPropertyTypes.create({
+          data: {
+            agentId: createdAgent.id,
+            propertyTypeId: specializedPropertyTypeId as string,
+          },
+        });
+      }
+
+      const specializedRegionId = (payload as unknown as CreateAgentType)
+        .specializedRegionId;
+      if (specializedRegionId) {
+        await tx.agentRegions.create({
+          data: {
+            agentId: createdAgent.id,
+            regionId: specializedRegionId as string,
+          },
+        });
+      }
+
+      return createdAgent;
     });
 
     revalidatePath("/dashboard/agents");
@@ -147,7 +186,7 @@ export const createAgentAction = async (
     return {
       success: true,
       message: "Successfully created the agent",
-      data: createdAgent,
+      data: result,
     };
   } catch (error) {
     console.log({ error });
@@ -168,8 +207,8 @@ export const updateAgentAction = async (
     if (!hasPermission.success) {
       throw new Error("You don't have access to update the agent");
     }
-    const payload = Object.fromEntries(body.formData);
 
+    const payload = Object.fromEntries(body.formData);
     const validation = CreateAgentSchema.safeParse(payload);
 
     if (!validation.success) {
@@ -186,7 +225,6 @@ export const updateAgentAction = async (
       urls: object[];
     } = {
       agentPhoneNumber: payload.agentPhoneNumber as string,
-
       bio: payload.bio as string,
       companyName: payload.companyName as string,
       experienceYears: Number(payload.experienceYears) as number,
@@ -209,20 +247,93 @@ export const updateAgentAction = async (
       updatedData.companyLogo = payload.companyLogo as string;
     }
 
-    const updatedAgent = await db.agent.update({
-      where: {
-        id: body.agentId,
-      },
-      data: updatedData,
+    const result = await db.$transaction(async (tx) => {
+      const updatedAgent = await tx.agent.update({
+        where: {
+          id: body.agentId,
+        },
+        data: updatedData,
+      });
+
+      if ((payload as unknown as CreateAgentType).specializedPropertyTypeId) {
+        const specializedPropertyTypeId = (
+          payload as unknown as CreateAgentType
+        ).specializedPropertyTypeId;
+
+        const existingAgentPropertyType = await tx.agentPropertyTypes.findFirst(
+          {
+            where: {
+              agentId: body.agentId,
+            },
+            orderBy: {
+              createdAt: "asc",
+            },
+          }
+        );
+
+        if (existingAgentPropertyType) {
+          await tx.agentPropertyTypes.update({
+            where: {
+              id: existingAgentPropertyType.id,
+            },
+            data: {
+              propertyTypeId: specializedPropertyTypeId,
+            },
+          });
+        } else {
+          await tx.agentPropertyTypes.create({
+            data: {
+              agentId: body.agentId,
+              propertyTypeId: specializedPropertyTypeId as string,
+            },
+          });
+        }
+      }
+
+      if ((payload as unknown as CreateAgentType).specializedRegionId) {
+        const regionId = (payload as unknown as CreateAgentType)
+          .specializedRegionId;
+
+        const existingAgentRegion = await tx.agentRegions.findFirst({
+          where: {
+            agentId: body.agentId,
+          },
+          orderBy: {
+            createdAt: "asc",
+          },
+        });
+
+        if (existingAgentRegion) {
+          await tx.agentRegions.update({
+            where: {
+              id: existingAgentRegion.id,
+            },
+            data: {
+              regionId: regionId,
+            },
+          });
+        } else {
+          await tx.agentRegions.create({
+            data: {
+              agentId: body.agentId,
+              regionId: regionId as string,
+            },
+          });
+        }
+      }
+
+      return updatedAgent;
     });
+
     revalidatePath("/dashboard/agents");
 
     return {
       success: true,
       message: "Successfully updated the agent",
-      data: updatedAgent,
+      data: result,
     };
   } catch (error) {
+    console.error("Error updating agent:", error);
     return {
       success: false,
       message: (error as Error).message || "Failed to update the agent",
@@ -266,7 +377,7 @@ export const approveAgentAction = async (
 ) => {
   try {
     const hasPermission = await checkUserPermission({
-      property: ["approve"],
+      agent: ["approve"],
     });
 
     if (!hasPermission.success) {
@@ -320,7 +431,7 @@ export const rejectAgentAction = async (
 ) => {
   try {
     const hasPermission = await checkUserPermission({
-      property: ["reject"],
+      agent: ["reject"],
     });
 
     if (!hasPermission.success) {

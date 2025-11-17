@@ -75,7 +75,6 @@ export const auth = betterAuth({
     nextCookies(),
     admin({
       ac,
-      adminUserIds: [process.env?.NEXT_PUBLIC_SUPER_ADMIN_ID || ""],
       roles: {
         admin: adminRole,
         user: userRole,

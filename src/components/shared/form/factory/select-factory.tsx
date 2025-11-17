@@ -6,7 +6,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Control, FieldValues } from "react-hook-form";
 import {
   Select,
   SelectContent,
@@ -14,8 +13,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { Control, FieldValues } from "react-hook-form";
 
 export type SelectFactoryProps<T extends FieldValues = FieldValues> = {
   label?: string;
@@ -81,37 +81,40 @@ const SelectFactory = ({
     }
     setItems(computeOption);
   }, [options]);
+
   return (
     <FormField
       control={control}
       name={name}
-      render={({ field, fieldState: { error } }) => (
-        <FormItem>
-          <FormLabel className={labelClassName}>{label}</FormLabel>
-          <FormControl>
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
-              <SelectTrigger
-                className={cn(
-                  "w-full py-6",
-                  error &&
-                    "shake border-destructive focus-visible:ring-destructive"
-                )}
-              >
-                <SelectValue placeholder={placeholder} />
-              </SelectTrigger>
-              <SelectContent>
-                {items?.map((option, index) => (
-                  <SelectItem key={index} value={option.value as string}>
-                    {option.label as string}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormControl>
-          {des && <FormDescription>{des}</FormDescription>}
-          <FormMessage />
-        </FormItem>
-      )}
+      render={({ field, fieldState: { error } }) => {
+        return (
+          <FormItem>
+            <FormLabel className={labelClassName}>{label}</FormLabel>
+            <FormControl>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <SelectTrigger
+                  className={cn(
+                    "w-full py-6",
+                    error &&
+                      "shake border-destructive focus-visible:ring-destructive"
+                  )}
+                >
+                  <SelectValue placeholder={placeholder} />
+                </SelectTrigger>
+                <SelectContent>
+                  {items?.map((option, index) => (
+                    <SelectItem key={index} value={option.value as string}>
+                      {option.label as string}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </FormControl>
+            {des && <FormDescription>{des}</FormDescription>}
+            <FormMessage />
+          </FormItem>
+        );
+      }}
     />
   );
 };

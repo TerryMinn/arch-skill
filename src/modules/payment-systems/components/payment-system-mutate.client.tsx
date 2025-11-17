@@ -8,6 +8,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { DownloadIcon, PlusIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "../../../components/ui/button";
@@ -16,6 +17,8 @@ import AddPaymentSystemModel from "./model/add-payment-system-model.client";
 const PaymentSystemMutate = () => {
   const [isPaymentSystemAdd, setIsPaymentSystemAdd] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+
+  const t = useTranslations("");
 
   const handleExport = async () => {
     try {
@@ -62,11 +65,11 @@ const PaymentSystemMutate = () => {
             {isExporting ? (
               <>
                 <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                Exporting...
+                {t("General.exporting")}
               </>
             ) : (
               <>
-                Export <DownloadIcon className="h-4 w-4" />
+                {t("General.export")} <DownloadIcon className="h-4 w-4" />
               </>
             )}
           </Button>
@@ -75,7 +78,7 @@ const PaymentSystemMutate = () => {
               data-test-id={"open-model"}
               onClick={() => setIsPaymentSystemAdd(true)}
             >
-              Add Payment System <PlusIcon />
+              {t("PaymentSystems.addPaymentSystem")} <PlusIcon />
             </Button>
           </SheetTrigger>
         </div>

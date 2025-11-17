@@ -4,65 +4,81 @@ import {
   getActiveUserStatsAction,
   getRevenueStatsAction,
 } from "@/actions/stats.actions";
-import { StatCard } from "./stat-card";
 import { DollarSign, House, User, Wand } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { StatCard } from "./stat-card";
 
-const getSecondaryStatement = (percentTage: number | undefined) => {
+const getPercentChange = (percentTage: number | undefined) => {
   return `${Number(percentTage) >= 0 ? "+" : ""}${
     Number.isInteger(percentTage) ? percentTage : percentTage?.toFixed(2)
-  }% from last month`;
+  }%`;
 };
 
 const RevenueStatCard = async () => {
+  const t = useTranslations("Dashboard");
   const { data } = await getRevenueStatsAction();
 
   return (
     <StatCard
       icon={DollarSign}
       primaryStatement={`MMK ${(data?.total || 0).toLocaleString()}`}
-      secondaryStatement={getSecondaryStatement(data?.monthlyPercentChange)}
-      title="Total Revenue"
+      secondaryStatement={t("fromLastMonth", {
+        value: getPercentChange(data?.monthlyPercentChange),
+      })}
+      title={t("totalRevenue")}
     />
   );
 };
 
 const UserStatCard = async () => {
+  const t = useTranslations("Dashboard");
+
   const { data } = await getActiveUserStatsAction();
 
   return (
     <StatCard
       icon={User}
       primaryStatement={`+${data?.total || 0}`}
-      secondaryStatement={getSecondaryStatement(data?.monthlyPercentChange)}
-      title="Total Active Users"
+      secondaryStatement={t("fromLastMonth", {
+        value: getPercentChange(data?.monthlyPercentChange),
+      })}
+      title={t("totalActiveUsers")}
     />
   );
 };
 
 const AgentStatCard = async () => {
+  const t = useTranslations("Dashboard");
+
   const { data } = await getActiveAgentStatsAction();
 
   return (
     <StatCard
       icon={Wand}
       primaryStatement={`+${data?.total || 0}`}
-      secondaryStatement={getSecondaryStatement(data?.monthlyPercentChange)}
-      title="Total Active Agents"
+      secondaryStatement={t("fromLastMonth", {
+        value: getPercentChange(data?.monthlyPercentChange),
+      })}
+      title={t("totalActiveAgents")}
     />
   );
 };
 
 const PropertyStatCard = async () => {
+  const t = useTranslations("Dashboard");
+
   const { data } = await getActivePropertyStatsAction();
 
   return (
     <StatCard
       icon={House}
       primaryStatement={`+${data?.total || 0}`}
-      secondaryStatement={getSecondaryStatement(data?.monthlyPercentChange)}
-      title="Total Properties"
+      secondaryStatement={t("fromLastMonth", {
+        value: getPercentChange(data?.monthlyPercentChange),
+      })}
+      title={t("totalProperties")}
     />
   );
 };
 
-export { RevenueStatCard, AgentStatCard, UserStatCard, PropertyStatCard };
+export { AgentStatCard, PropertyStatCard, RevenueStatCard, UserStatCard };

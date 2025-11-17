@@ -22,6 +22,7 @@ export const NavItems: NavGroupType[] = [
         title: "Dashboard",
         icon: LayoutDashboardIcon,
         url: "/dashboard",
+        intl: "dashboard",
       },
       {
         title: "Users",
@@ -31,13 +32,16 @@ export const NavItems: NavGroupType[] = [
             title: "User",
             url: "/dashboard/users",
             icon: UserIcon,
+            intl: "user",
           },
           {
             title: "Agent",
             url: "/dashboard/agents",
             icon: UserStarIcon,
+            intl: "agent",
           },
         ],
+        intl: "users",
       },
       {
         title: "Properties",
@@ -47,20 +51,25 @@ export const NavItems: NavGroupType[] = [
             title: "Listing",
             url: "/dashboard/properties",
             icon: ListCheckIcon,
+            intl: "listing",
           },
           {
             title: "Pending",
             url: "/dashboard/properties/pending",
             icon: CircleDotIcon,
+            intl: "pending",
           },
         ],
+        intl: "properties",
       },
       {
         title: "Payment Systems",
         url: "/dashboard/payment-systems",
         icon: DollarSign,
+        intl: "paymentSystems",
       },
     ],
+    intl: "general",
   },
 
   {
@@ -74,20 +83,25 @@ export const NavItems: NavGroupType[] = [
             title: "Account",
             url: "/dashboard/settings/account",
             icon: UserRoundCogIcon,
+            intl: "account",
           },
 
           {
-            title: "Appearance",
+            title: "Appearances",
             url: "/dashboard/settings/appearance",
             icon: PaletteIcon,
+            intl: "appearances",
           },
         ],
+        intl: "setting",
       },
       {
         title: "Help Center",
         icon: HelpCircleIcon,
         url: "/dashboard/help-center",
+        intl: "helpCenter",
       },
     ],
+    intl: "other",
   },
 ];

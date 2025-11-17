@@ -1,11 +1,5 @@
 "use client";
-import { Table } from "@tanstack/react-table";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -13,14 +7,22 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
 import { useQueryParams } from "@/hooks/use-query-params";
+import { Table } from "@tanstack/react-table";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface PaginationProps<TData> {
   table?: Table<TData>;
 }
 
 export function Pagination<TData>({ table }: PaginationProps<TData>) {
+  const t = useTranslations("General");
   const { setQuery } = useQueryParams();
 
   const handlePageChange = (page: number) => {
@@ -36,12 +38,14 @@ export function Pagination<TData>({ table }: PaginationProps<TData>) {
     <div className="flex flex-row items-center gap-0 md:gap-3 justify-between px-2 w-full">
       <div className="flex flex-col items-center md:flex-1  md:flex-row">
         <div className="flex-1 text-sm hidden md:block text-muted-foreground">
-          {table?.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table?.getFilteredRowModel().rows.length} row(s) selected.
+          {t("rowsSelected", {
+            count: table?.getFilteredSelectedRowModel().rows.length!,
+            total: table?.getFilteredRowModel().rows.length as number,
+          })}
         </div>
         <div className="flex items-center space-x-6 lg:space-x-8">
           <div className="flex items-center space-x-2">
-            <p className="text-sm font-medium">Rows per page</p>
+            <p className="text-sm font-medium">{t("rowsPerPage")}</p>
             <Select
               value={`${table?.getState().pagination.pageSize}`}
               onValueChange={handlePageSizeChange}
@@ -69,14 +73,10 @@ export function Pagination<TData>({ table }: PaginationProps<TData>) {
 
       <div className="flex  gap-0 md:gap-3 flex-col items-center md:flex-row">
         <div className="flex w-[100px] items-center justify-center text-sm font-medium gap-1">
-          Page{" "}
-          <span data-test-id={"p-change-count"}>
-            {(table?.getState().pagination.pageIndex ?? 0) + 1}
-          </span>{" "}
-          of{" "}
-          <span data-test-id={"p-original-count"}>
-            {table?.getPageCount() ?? 0}
-          </span>
+          {t("pageInfo", {
+            current: (table?.getState().pagination.pageIndex ?? 0) + 1,
+            total: table?.getPageCount() ?? 0,
+          })}
         </div>
         <div className="flex items-center space-x-2">
           <Button

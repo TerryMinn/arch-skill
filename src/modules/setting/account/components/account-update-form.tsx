@@ -1,14 +1,14 @@
 "use client";
 
-import React from "react";
-
-import { Button } from "@/components/ui/button";
 import InputController from "@/components/shared/form/Input-controller";
+import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
-import { useUpdateAccountMutation } from "../hooks/use-update-account-mutation";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useUpdateAccountMutation } from "../hooks/use-update-account-mutation";
 
 const AccountUpdateForm = () => {
+  const t = useTranslations("Settings.Account");
   const { formData, onSubmit, isPending, control, handleSubmit } =
     useUpdateAccountMutation();
 
@@ -21,40 +21,40 @@ const AccountUpdateForm = () => {
         <InputController
           control={control}
           name="image"
-          placeholder="Upload Image"
-          label="Upload Image"
+          placeholder={t("uploadImage")}
+          label={t("uploadImage")}
           type="image"
         />
         <InputController
           control={control}
           name="first_name"
-          label="First Name"
           type="text"
           placeholder="John"
-          des="This is the first name that will be displayed on your profile and in emails."
+          label={t("firstName")}
+          des={t("firstNameDescription")}
         />
 
-         <InputController
+        <InputController
           control={control}
           name="last_name"
-          label="Last Name"
           type="text"
           placeholder="Doe"
-          des="This is the last name that will be displayed on your profile and in emails."
+          label={t("lastName")}
+          des={t("lastNameDescription")}
         />
 
         <InputController
           control={control}
           name="phone"
-          label="Phone number"
           type="text"
           placeholder="08012345678"
-          des="This is the phone number that will be displayed on your profile and in emails."
+          label={t("phoneNumber")}
+          des={t("phoneNumberDescription")}
         />
 
         <Button type="submit" className="cursor-pointer" disabled={isPending}>
           {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Update Profile
+          {t("updateProfile")}
         </Button>
       </form>
     </Form>

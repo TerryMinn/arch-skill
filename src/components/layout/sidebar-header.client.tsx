@@ -1,13 +1,14 @@
 "use client";
-import React, { useState } from "react";
-import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { usePathname } from "next/navigation";
-import { ThemeSwitch } from "./theme-switch.client";
-import AdminSearch from "../shared/admin-search";
+import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import React, { useState } from "react";
 import { SearchLinks } from "../shared/search-links";
+import { LangSwitch } from "./lang-switch.client";
+import { ThemeSwitch } from "./theme-switch.client";
 
 interface HeaderProps extends React.HTMLAttributes<HTMLElement> {
   fixed?: boolean;
@@ -37,6 +38,7 @@ const SideBarHeader = ({ className, fixed, ...props }: HeaderProps) => {
   const [offset, setOffset] = useState<number>(0);
   const path = usePathname();
   const isDashoard = path === "/dashboard";
+  const t = useTranslations();
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -56,7 +58,7 @@ const SideBarHeader = ({ className, fixed, ...props }: HeaderProps) => {
         "flex items-center gap-3 bg-background p-4 sm:gap-4",
         fixed && "header-fixed peer/header fixed z-50 w-[inherit] rounded-md",
         offset > 10 && fixed ? "shadow" : "shadow-none",
-        className,
+        className
       )}
       {...props}
     >
@@ -74,10 +76,10 @@ const SideBarHeader = ({ className, fixed, ...props }: HeaderProps) => {
                 key={index}
                 href={item.href}
                 className={cn(
-                  "text-[14px] first:text-black first:dark:text-foreground font-medium text-neutral-500",
+                  "text-[14px] first:text-black first:dark:text-foreground font-medium text-neutral-500"
                 )}
               >
-                {item.label}
+                {t("Dashboard." + item.label.toLocaleLowerCase())}
               </Link>
             ))}
           </div>
@@ -88,8 +90,11 @@ const SideBarHeader = ({ className, fixed, ...props }: HeaderProps) => {
             isDashoard ? "justify-start" : "justify-between flex-1"
           }`}
         >
-          <SearchLinks />
-          <ThemeSwitch />
+          <SearchLinks placeholder={t("General.search")} />
+          <div className="w-fit flex items-center justify-center gap-x-4">
+            <ThemeSwitch />
+            <LangSwitch />
+          </div>
         </div>
       </div>
     </header>

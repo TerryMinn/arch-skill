@@ -151,6 +151,7 @@ export const createPaymentSystemAction = async (
     await db.paymentSystem.create({
       data: {
         accountNumber: payload.accountNumber,
+        accountName: payload.accountName,
         name: payload.name,
         qr: payload.qr,
         updatedAt: new Date(),
@@ -200,10 +201,12 @@ export const updatePaymentSystemAction = async (
     const bodyPayload: {
       name: string;
       accountNumber: string;
+      accountName: string;
       qr?: string | undefined;
     } = {
       name: payload.name,
       accountNumber: payload.accountNumber,
+      accountName: payload.accountName,
     };
 
     if (payload.qr) {

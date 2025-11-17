@@ -1,7 +1,8 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { UserI } from "@/types/user";
-import { useUserActionsStore } from "../../stores/use-user-actions-store";
+import { useTranslations } from "next-intl";
 import { useDeleteUserMutation } from "../../hooks/use-user-view-model";
+import { useUserActionsStore } from "../../stores/use-user-actions-store";
 
 const DeleteUserModel = () => {
   const { setToDelete, toDelete } = useUserActionsStore();
@@ -15,12 +16,14 @@ const DeleteUserModel = () => {
     user: toDelete as UserI,
   });
 
+  const t = useTranslations("Users");
+
   return (
     <ConfirmDialog
       onConfirm={onSubmit}
       open={!!toDelete}
       onOpenChange={onOpenChange}
-      description={`Are you sure you want to delete the user ${toDelete?.name}? This action cannot be undone.`}
+      description={t("deleteConfirmation", { name: toDelete?.name! })}
     />
   );
 };

@@ -58,3 +58,25 @@ export const getOrdinalSuffix = (floor: number) => {
   if (floor === 3) return "rd";
   return "th";
 };
+
+export const extractFacebookUsername = (url: string): string | null => {
+  if (!url) return null;
+
+  try {
+    const u = new URL(url);
+
+    // Case 1: facebook.com/username
+    if (u.pathname && u.pathname !== "/") {
+      const username = u.pathname.replace("/", "").trim();
+      if (username) return username;
+    }
+
+    // Case 2: facebook.com/profile.php?id=123
+    const id = u.searchParams.get("id");
+    if (id) return `id:${id}`;
+
+    return null;
+  } catch {
+    return null;
+  }
+};

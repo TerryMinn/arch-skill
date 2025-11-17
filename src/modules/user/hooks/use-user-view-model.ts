@@ -339,8 +339,6 @@ export const useSetAgentMutation = ({
         }
       }
 
-      console.log({ data });
-
       startTransition(() => {
         formAction({ userId: user.id, formData: form });
       });

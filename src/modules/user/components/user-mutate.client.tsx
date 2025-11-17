@@ -8,6 +8,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { DownloadIcon, PlusIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "../../../components/ui/button";
@@ -16,6 +17,7 @@ import AddUserModel from "./model/add-user-model.client";
 const UserMutate = () => {
   const [isUserAdd, setIsUserAdd] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const t = useTranslations();
 
   // In your component
   const handleExport = async () => {
@@ -63,11 +65,11 @@ const UserMutate = () => {
             {isExporting ? (
               <>
                 <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                Exporting...
+                {t("General.exporting")}
               </>
             ) : (
               <>
-                Export <DownloadIcon className="h-4 w-4" />
+                {t("General.export")} <DownloadIcon className="h-4 w-4" />
               </>
             )}
           </Button>
@@ -76,7 +78,7 @@ const UserMutate = () => {
               data-test-id={"open-model"}
               onClick={() => setIsUserAdd(true)}
             >
-              Add User <PlusIcon />
+              {t("Users.Table.addUser")} <PlusIcon />
             </Button>
           </SheetTrigger>
         </div>

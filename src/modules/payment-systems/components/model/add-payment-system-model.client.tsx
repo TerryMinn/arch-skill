@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
+import { useTranslations } from "next-intl";
 import { usePaymentSystemMutate } from "../../hooks/use-payment-system-view-model";
 
 type AddPaymentSystemModelProps = {
@@ -21,6 +22,8 @@ const AddPaymentSystemModel = ({
   isOpen,
   onOpenChange,
 }: AddPaymentSystemModelProps) => {
+  const t = useTranslations("PaymentSystems.Mutation");
+
   const { formData, onSubmit, disable } = usePaymentSystemMutate({
     isOpen,
     onOpenChange,
@@ -30,10 +33,8 @@ const AddPaymentSystemModel = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add New Payment System</DialogTitle>
-          <DialogDescription>
-            Create new payment system here. Click save when you&lsquo;re done.
-          </DialogDescription>
+          <DialogTitle>{t("createTitle")}</DialogTitle>
+          <DialogDescription>{t("createDescription")}</DialogDescription>
         </DialogHeader>
         <div className="mt-3">
           <Form {...formData}>
@@ -44,21 +45,28 @@ const AddPaymentSystemModel = ({
               <InputController
                 control={formData.control}
                 name="name"
-                placeholder="Your Preferred Payment Method Name"
-                label="Name"
+                placeholder={t("placeholders.name")}
+                label={t("name")}
+                horz={true}
+              />
+              <InputController
+                control={formData.control}
+                name="accountName"
+                placeholder={t("placeholders.accountName")}
+                label={t("accountName")}
                 horz={true}
               />
               <InputController
                 control={formData.control}
                 name="accountNumber"
-                placeholder="Your Payment Method Account Number"
-                label="Account Number"
+                placeholder={t("placeholders.accountNumber")}
+                label={t("accountNumber")}
                 horz={true}
               />
               <div className="flex justify-center items-center w-full">
                 <CustomFileInput
                   name="qr"
-                  label="QR Code Image"
+                  label={t("uploadQrCode")}
                   form={formData}
                   description="Upload Qr Code"
                 />
@@ -68,14 +76,14 @@ const AddPaymentSystemModel = ({
                 <InputController
                   control={formData.control}
                   name="confirm"
-                  label="Please confirm all the information are correct."
+                  label={t("confirmInfo")}
                   type="checkbox"
                   checkLP="right"
                 />
               </div>
               <div className="flex justify-end mt-10">
                 <Button disabled={disable} type="submit">
-                  Add Payment System
+                  {t("createButton")}
                 </Button>
               </div>
             </form>

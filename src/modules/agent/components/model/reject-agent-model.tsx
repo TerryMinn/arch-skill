@@ -1,8 +1,9 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { Agent } from "@/generated/prisma";
 
-import { useAgentStore } from "../../stores/use-agent-store";
+import { useTranslations } from "next-intl";
 import { useRejectAgentMutate } from "../../hooks/use-agent-view-model";
+import { useAgentStore } from "../../stores/use-agent-store";
 
 const RejectAgentModel = () => {
   const { toReject, setToReject } = useAgentStore();
@@ -16,12 +17,14 @@ const RejectAgentModel = () => {
     agent: toReject as Agent,
   });
 
+  const t = useTranslations("Agents");
+
   return (
     <ConfirmDialog
       onConfirm={onSubmit}
       open={!!toReject}
       onOpenChange={onOpenChange}
-      description={`Are you sure you want to reject this property?`}
+      description={t("rejectConfirmation", { name: toReject?.name! })}
     />
   );
 };

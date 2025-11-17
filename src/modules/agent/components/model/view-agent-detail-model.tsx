@@ -6,18 +6,22 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Separator } from "@/components/ui/separator";
+import { Agent } from "@/generated/prisma";
+import { extractFacebookUsername, findSpecificProviderUrl } from "@/lib/utils";
+import { UrlsType } from "@/types";
+import { AgentWithUser } from "@/types/agent";
+import { ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   useApproveAgentMutate,
   useRejectAgentMutate,
 } from "../../hooks/use-agent-view-model";
 import { useAgentStore } from "../../stores/use-agent-store";
-import { Agent } from "@/generated/prisma";
-import { Separator } from "@/components/ui/separator";
-import { findSpecificProviderUrl } from "@/lib/utils";
-import { UrlsType } from "@/types";
-import { AgentWithUser } from "@/types/agent";
 
 export default function ViewAgentDetailModel() {
+  const t = useTranslations("Agents");
+
   const { toViewDetail, setToViewDetail } = useAgentStore();
 
   const { onSubmit: onApprove } = useApproveAgentMutate({
@@ -34,6 +38,15 @@ export default function ViewAgentDetailModel() {
     setToViewDetail(null);
   };
 
+  const fbUrl = findSpecificProviderUrl(
+    "facebook",
+    (toViewDetail?.urls || []) as UrlsType
+  )?.url;
+
+  if (!fbUrl) return null;
+
+  const username = extractFacebookUsername(fbUrl) || "View";
+
   return (
     <Dialog open={!!toViewDetail} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -49,17 +62,17 @@ export default function ViewAgentDetailModel() {
         <div className="space-y-5 mt-4">
           {/* License & Identification */}
           <section className="space-y-2">
-            <h3 className="font-medium">License & Identification</h3>
+            <h3 className="font-medium">{t("licenseAndIdentification")}</h3>
             <div className="flex justify-between text-sm mt-1">
               <div>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  License Number
+                  {t("licenseNumber")}
                 </p>
                 <p className="font-medium">{toViewDetail?.license}</p>
               </div>
               <div>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  ID Number
+                  {t("idNumber")}
                 </p>
                 <p className="font-medium">{toViewDetail?.idNumber}</p>
               </div>
@@ -70,11 +83,11 @@ export default function ViewAgentDetailModel() {
 
           {/* Background & Social */}
           <section className="space-y-2">
-            <h3 className="font-medium">Background & Social</h3>
+            <h3 className="font-medium">{t("backgroundAndSocial")}</h3>
             <div className="flex justify-between text-sm mt-1">
               <div>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Experience
+                  {t("experience")}
                 </p>
                 <p className="font-medium">
                   {toViewDetail?.experienceYears} years
@@ -82,17 +95,17 @@ export default function ViewAgentDetailModel() {
               </div>
               <div>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Social Media
+                  {t("socialMedia")}
                 </p>
-                <p className="font-medium">
-                  {
-                    findSpecificProviderUrl(
-                      "facebook",
-
-                      (toViewDetail?.urls || []) as UrlsType,
-                    )?.url
-                  }
-                </p>
+                <a
+                  href={fbUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-blue-600 hover:underline"
+                >
+                  <ArrowUpRight className="size-4" />
+                  <span>{username}</span>
+                </a>
               </div>
             </div>
           </section>
@@ -100,7 +113,7 @@ export default function ViewAgentDetailModel() {
 
           {/* Professional Bio */}
           <section className="space-y-2">
-            <h3 className="font-medium">Professional Bio</h3>
+            <h3 className="font-medium">{t("professionalBio")}</h3>
             <p className="text-sm mt-1">{toViewDetail?.bio}</p>
           </section>
 
@@ -111,14 +124,14 @@ export default function ViewAgentDetailModel() {
               onClick={onReject}
               disabled={toViewDetail?.approvalStatus === "REJECTED"}
             >
-              Reject
+              {t("reject")}
             </button>
             <button
               className="cursor-pointer px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               onClick={onApprove}
               disabled={toViewDetail?.approvalStatus === "APPROVED"}
             >
-              Approve
+              {t("approve")}
             </button>
           </div>
         </div>

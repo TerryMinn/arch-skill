@@ -10,6 +10,7 @@ import { updateAgentWithImage } from "@/lib/action-with-upload";
 import { findSpecificProviderUrl, getQueryParam } from "@/lib/utils";
 import { PaginationQuery, UrlsType } from "@/types";
 import {
+  AgentWithSpecialization,
   CreateAgentSchema,
   CreateAgentType,
   ResponseAgent,
@@ -187,6 +188,10 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
         bio: agent.bio ?? "",
         agentProfileUrl: (agent.agentProfileUrl as string) || undefined,
         companyLogo: (agent.companyLogo as string) || undefined,
+        specializedRegionId: (agent as AgentWithSpecialization)?.AgentRegions[0]
+          .regionId,
+        specializedPropertyTypeId: (agent as AgentWithSpecialization)
+          ?.AgentPropertyTypes[0].propertyTypeId,
       });
     }
   }, [agent, formData]);

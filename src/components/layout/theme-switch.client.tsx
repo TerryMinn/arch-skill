@@ -6,13 +6,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Check, Moon, Sun } from "lucide-react";
-import { useEffect } from "react";
 import { cn } from "@/lib/utils";
+import { Check, Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 import { useTheme } from "../shared/provider/theme.provider";
 
 export function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
+  const t = useTranslations("General");
 
   /* Update theme-color meta tag
    * when theme is updated */
@@ -33,21 +35,23 @@ export function ThemeSwitch() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setTheme("light")}>
-          Light
+          {t("light")}
+
           <Check
             size={14}
             className={cn("ml-auto", theme !== "light" && "hidden")}
           />
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Dark
+          {t("dark")}
           <Check
             size={14}
             className={cn("ml-auto", theme !== "dark" && "hidden")}
           />
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("system")}>
-          System
+          {t("system")}
+
           <Check
             size={14}
             className={cn("ml-auto", theme !== "system" && "hidden")}
