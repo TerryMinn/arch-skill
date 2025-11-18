@@ -34,7 +34,7 @@ const BanUserModel = () => {
         <DialogHeader>
           <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>
-            {t("description", { name: toBan?.name! })}
+            {t("description", { name: toBan?.name as string })}
           </DialogDescription>
         </DialogHeader>
         <div className="mt-3">

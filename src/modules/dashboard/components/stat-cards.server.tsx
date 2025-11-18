@@ -5,7 +5,7 @@ import {
   getRevenueStatsAction,
 } from "@/actions/stats.actions";
 import { DollarSign, House, User, Wand } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { StatCard } from "./stat-card";
 
 const getPercentChange = (percentTage: number | undefined) => {
@@ -15,8 +15,10 @@ const getPercentChange = (percentTage: number | undefined) => {
 };
 
 const RevenueStatCard = async () => {
-  const t = useTranslations("Dashboard");
-  const { data } = await getRevenueStatsAction();
+  const [t, { data }] = await Promise.all([
+    getTranslations("Dashboard"),
+    getRevenueStatsAction(),
+  ]);
 
   return (
     <StatCard
@@ -31,9 +33,10 @@ const RevenueStatCard = async () => {
 };
 
 const UserStatCard = async () => {
-  const t = useTranslations("Dashboard");
-
-  const { data } = await getActiveUserStatsAction();
+  const [t, { data }] = await Promise.all([
+    getTranslations("Dashboard"),
+    getActiveUserStatsAction(),
+  ]);
 
   return (
     <StatCard
@@ -48,9 +51,10 @@ const UserStatCard = async () => {
 };
 
 const AgentStatCard = async () => {
-  const t = useTranslations("Dashboard");
-
-  const { data } = await getActiveAgentStatsAction();
+  const [t, { data }] = await Promise.all([
+    getTranslations("Dashboard"),
+    getActiveAgentStatsAction(),
+  ]);
 
   return (
     <StatCard
@@ -65,9 +69,10 @@ const AgentStatCard = async () => {
 };
 
 const PropertyStatCard = async () => {
-  const t = useTranslations("Dashboard");
-
-  const { data } = await getActivePropertyStatsAction();
+  const [t, { data }] = await Promise.all([
+    getTranslations("Dashboard"),
+    getActivePropertyStatsAction(),
+  ]);
 
   return (
     <StatCard

@@ -39,7 +39,7 @@ export function Pagination<TData>({ table }: PaginationProps<TData>) {
       <div className="flex flex-col items-center md:flex-1  md:flex-row">
         <div className="flex-1 text-sm hidden md:block text-muted-foreground">
           {t("rowsSelected", {
-            count: table?.getFilteredSelectedRowModel().rows.length!,
+            count: table?.getFilteredSelectedRowModel().rows.length as number,
             total: table?.getFilteredRowModel().rows.length as number,
           })}
         </div>

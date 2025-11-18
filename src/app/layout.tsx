@@ -35,7 +35,7 @@ export default async function RootLayout({
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <NextIntlClientProvider>
+          <NextIntlClientProvider messages={languages}>
             <Provider>{children}</Provider>
           </NextIntlClientProvider>
         </body>

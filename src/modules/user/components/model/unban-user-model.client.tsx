@@ -23,7 +23,7 @@ const UnbanUserModel = () => {
       onConfirm={onSubmit}
       open={!!toUnban}
       onOpenChange={onOpenChange}
-      description={t("unbanConfirmation", { name: toUnban?.name! })}
+      description={t("unbanConfirmation", { name: toUnban?.name as string })}
     />
   );
 };

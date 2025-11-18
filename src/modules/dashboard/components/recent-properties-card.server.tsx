@@ -7,7 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import {
   LatestPropertiesList,
   LatestPropertiesListSkeleton,
@@ -32,8 +32,10 @@ const RecentPropertiesCardSkeleton = () => {
 };
 
 const RecentPropertiesCard = async () => {
-  const t = useTranslations("Dashboard");
-  const propertyStats = await getGeneralPropertyStats();
+  const [t, propertyStats] = await Promise.all([
+    getTranslations("Dashboard"),
+    getGeneralPropertyStats(),
+  ]);
 
   return (
     <Card className="col-span-1 lg:col-span-3">
@@ -41,7 +43,7 @@ const RecentPropertiesCard = async () => {
         <CardTitle>{t("recentPosts")}</CardTitle>
         <CardDescription>
           {t("recentPostsDescription", {
-            value: propertyStats.data?.thisMonthPosted!,
+            value: propertyStats.data?.thisMonthPosted as number,
           })}
         </CardDescription>
       </CardHeader>

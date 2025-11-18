@@ -27,7 +27,7 @@ export default function NavGroup() {
 
   return (
     <>
-      {NavItems.map(({ items, title, intl }, index) => {
+      {NavItems.map(({ items, intl }, index) => {
         return (
           <SidebarGroup key={index}>
             <SidebarGroupLabel>{t(intl)}</SidebarGroupLabel>

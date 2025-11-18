@@ -23,7 +23,7 @@ const DeletePaymentSystemModel = () => {
       onConfirm={onSubmit}
       open={!!toDelete}
       onOpenChange={onOpenChange}
-      description={t("deleteConfirmation", { name: toDelete?.name! })}
+      description={t("deleteConfirmation", { name: toDelete?.name as string })}
     />
   );
 };

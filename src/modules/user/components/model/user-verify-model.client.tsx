@@ -25,7 +25,7 @@ const UserVerifyModel = () => {
       onOpenChange={onOpenChange}
       isLoading={isPending}
       description={t("sendVerificationConfirmation", {
-        name: toSendVerification?.name!,
+        name: toSendVerification?.name as string,
       })}
     />
   );

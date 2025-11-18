@@ -33,7 +33,7 @@ export const sendEmail = async (payload: EmailPayload) => {
 
   try {
     const command = new SendEmailCommand(params);
-    const res = await client.send(command);
+    await client.send(command);
 
     return {
       success: true,

@@ -23,7 +23,9 @@ const ApproveAgentModel = () => {
       onConfirm={onSubmit}
       open={!!toApprove}
       onOpenChange={onOpenChange}
-      description={t("approveConfirmation", { name: toApprove?.name! })}
+      description={t("approveConfirmation", {
+        name: toApprove?.name as string,
+      })}
     />
   );
 };

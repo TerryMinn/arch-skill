@@ -24,7 +24,7 @@ const RejectAgentModel = () => {
       onConfirm={onSubmit}
       open={!!toReject}
       onOpenChange={onOpenChange}
-      description={t("rejectConfirmation", { name: toReject?.name! })}
+      description={t("rejectConfirmation", { name: toReject?.name as string })}
     />
   );
 };
