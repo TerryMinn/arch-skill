@@ -22,7 +22,15 @@
     "search": "Search",
     "pending": "Pending",
     "rejected": "Rejected",
-    "approved": "Approved"
+    "approved": "Approved",
+    "noResults": "No results found"
+  },
+  "Login": {
+    "title": "Admin Login",
+    "description": "Enter your credentials to access the admin panel",
+    "emailAddress": "Email Address",
+    "password": "Password",
+    "login": "Login"
   },
   "Sidebar": {
     "general": "General",
@@ -226,6 +234,10 @@
       "title": "Status",
       "approve": "Approve",
       "reject": "Reject"
+    },
+    "Detail": {
+      "title": "Detail",
+      "view": "View"
     },
     "Verification": {
       "title": "Payment Verification",

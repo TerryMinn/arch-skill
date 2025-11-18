@@ -1,6 +1,8 @@
 "use client";
 
-import React from "react";
+import ErrorBanner from "@/components/shared/error-banner.client";
+import InputController from "@/components/shared/form/Input-controller";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -9,14 +11,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Loader2, LockKeyhole } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import InputController from "@/components/shared/form/Input-controller";
 import { Form } from "@/components/ui/form";
+import { Loader2, LockKeyhole } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useAdminLoginMutation } from "../hook/use-admin-login-mutation";
-import ErrorBanner from "@/components/shared/error-banner.client";
 
 const AdminLoginForm = () => {
+  const t = useTranslations("Login");
   const { control, formData, handleSubmit, isPending, onSubmit, state } =
     useAdminLoginMutation();
 
@@ -30,10 +31,8 @@ const AdminLoginForm = () => {
                 <LockKeyhole className="h-6 w-6" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
-            <CardDescription>
-              Enter your credentials to access the admin panel
-            </CardDescription>
+            <CardTitle className="text-2xl font-bold">{t("title")}</CardTitle>
+            <CardDescription>{t("description")} </CardDescription>
           </CardHeader>
 
           <div className="px-5">
@@ -49,7 +48,7 @@ const AdminLoginForm = () => {
               <InputController
                 control={control}
                 name="email"
-                label="Email Address"
+                label={t("emailAddress")}
                 type="email"
                 placeholder="admin@example.com"
               />
@@ -58,7 +57,7 @@ const AdminLoginForm = () => {
               <InputController
                 control={control}
                 name="password"
-                label="Password"
+                label={t("password")}
                 type="password"
                 placeholder="* * * * *"
               />
@@ -70,7 +69,7 @@ const AdminLoginForm = () => {
               className={`w-full disabled:opacity-50`}
               size="lg"
             >
-              {isPending ? <Loader2 className="animate-spin" /> : "Login"}
+              {isPending ? <Loader2 className="animate-spin" /> : t("login")}
             </Button>
           </CardFooter>
         </Card>

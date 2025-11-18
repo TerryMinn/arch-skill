@@ -37,7 +37,7 @@ export function SearchLinksCommandMenu() {
       <CommandInput placeholder={t("General.cmdSearch")} />
       <CommandList>
         <ScrollArea type="hover" className="h-72 pe-1">
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty>{t("General.noResults")}</CommandEmpty>
           {NavItems.map((group) => (
             <CommandGroup
               key={group.title}

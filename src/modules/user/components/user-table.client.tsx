@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/table";
 import { PropertyType, Region } from "@/generated/prisma";
 import { flexRender } from "@tanstack/react-table";
+import { useTranslations } from "next-intl";
 import { useUserQuery } from "../hooks/use-user-view-model";
 import UserModelProvider from "./model/user-mode-provider.client";
 import UserTableLoader from "./user-table-loader.client";
@@ -24,6 +25,7 @@ const UserTable = ({
   propertyTypes: PropertyType[];
 }) => {
   const { table, isLoading } = useUserQuery();
+  const t = useTranslations("General");
 
   if (isLoading) {
     return <UserTableLoader />;
@@ -77,7 +79,7 @@ const UserTable = ({
                   colSpan={table.getAllColumns().length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}

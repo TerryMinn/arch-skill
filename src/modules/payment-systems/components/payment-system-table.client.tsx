@@ -12,11 +12,13 @@ import {
 } from "@/components/ui/table";
 import UserTableLoader from "@/modules/user/components/user-table-loader.client";
 import { flexRender } from "@tanstack/react-table";
+import { useTranslations } from "next-intl";
 import { usePaymentSystemQuery } from "../hooks/use-payment-system-view-model";
 import PaymentSystemModelProvider from "./model/payment-system-model-provider";
 
 const PaymentSystemTable = () => {
   const { table, isLoading } = usePaymentSystemQuery();
+  const t = useTranslations("General");
 
   if (isLoading) {
     return <UserTableLoader />;
@@ -70,7 +72,7 @@ const PaymentSystemTable = () => {
                   colSpan={table.getAllColumns().length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}

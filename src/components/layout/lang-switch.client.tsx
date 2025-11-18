@@ -8,42 +8,32 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { Check, Languages } from "lucide-react";
+import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 
 export function LangSwitch() {
-  const [locale, setLocale] = useState("");
-
+  const locale = useLocale();
   const router = useRouter();
 
-  useEffect(() => {
-    const cookieLocale = document.cookie
-      .split("; ")
-      .find((row) => row.startsWith("HINTHAR_LOCALE="))
-      ?.split("=")[1];
-
-    if (cookieLocale) {
-      setLocale(cookieLocale);
-    } else {
-      const browserLocale = navigator.language.slice(0, 2);
-      setLocale(browserLocale);
-      document.cookie = `HINTHAR_LOCALE=${browserLocale}`;
-      router.refresh();
-    }
-  }, [router]);
-
   const changeLocale = (newLocale: string) => {
-    setLocale(newLocale);
-    document.cookie = `HINTHAR_LOCALE=${newLocale}`;
+    document.cookie = `HINTHAR_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
     router.refresh();
+  };
+
+  const getDisplayText = () => {
+    return locale === "en" ? "EN" : "MY";
   };
 
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="scale-95 rounded-full">
+        <Button
+          variant="ghost"
+          size="sm"
+          className="scale-95 rounded-full gap-1"
+        >
           <Languages className="size-[1.2rem]" />
-          <span className="sr-only">Switch Language</span>
+          <span>{getDisplayText()}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

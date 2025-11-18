@@ -13,10 +13,12 @@ import {
 import UserTableLoader from "@/modules/user/components/user-table-loader.client";
 import { PropertyListingType } from "@/types/property";
 import { flexRender } from "@tanstack/react-table";
+import { useTranslations } from "next-intl";
 import { usePropertyQuery } from "../hooks/use-property-view-model";
 import PropertyModelProvider from "./property-model-provider";
 
 const PropertyTable = ({ listType }: { listType: PropertyListingType }) => {
+  const t = useTranslations("General");
   const { table, isLoading } = usePropertyQuery({
     listType,
   });
@@ -73,7 +75,7 @@ const PropertyTable = ({ listType }: { listType: PropertyListingType }) => {
                   colSpan={table.getAllColumns().length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}

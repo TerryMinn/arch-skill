@@ -1,3 +1,4 @@
+import { getJWTToken } from "@/actions/token.actions";
 import ColumnHeader from "@/components/shared/table/column-header.client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ import {
   Wand,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import StatusBadge from "../../../components/shared/status-badge";
 import { usePropertyStore } from "../stores/use-property-store";
 
@@ -36,6 +38,31 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
   const { setToApprove, setToReject, setToViewPayment } = usePropertyStore();
 
   const t = useTranslations("Properties");
+
+  const redirectToCustomerPortal = async (id: string) => {
+    try {
+      toast.promise(
+        async () => {
+          const { data: token, success } = await getJWTToken();
+          if (!success) {
+            throw new Error("Failed to generate token");
+          }
+
+          if (token) {
+            const portalUrl = `${process.env.NEXT_PUBLIC_CUSTOMER_PORTAL_URL}/${id}?access_token=${token}`;
+            window.open(portalUrl, "_blank");
+          }
+        },
+        {
+          success: "Scccessfully redirect to the detail page",
+          error: "Failed to redirect to the detail page",
+          loading: "Redirecting to the detail page",
+        }
+      );
+    } catch (error) {
+      console.error("Error redirecting to portal:", error);
+    }
+  };
 
   return [
     {
@@ -294,6 +321,19 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
                   >
                     <Eye className="mr-2 h-4 w-4" />
                     <span>{t("Payment.view")}</span>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>{t("Detail.title")}</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem
+                    data-test-id={"detail-view"}
+                    onClick={async () => {
+                      await redirectToCustomerPortal(row.original.id as string);
+                    }}
+                  >
+                    <Eye className="mr-2 h-4 w-4" />
+                    <span>{t("Detail.view")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>

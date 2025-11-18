@@ -13,6 +13,7 @@ import {
 import { PropertyType, Region } from "@/generated/prisma";
 import UserTableLoader from "@/modules/user/components/user-table-loader.client";
 import { flexRender } from "@tanstack/react-table";
+import { useTranslations } from "next-intl";
 import { useAgentQuery } from "../hooks/use-agent-view-model";
 import AgentModelProvider from "./model/agent-model-provider";
 
@@ -24,6 +25,7 @@ const AgentTable = ({
   propertyTypes: PropertyType[];
 }) => {
   const { table, isLoading } = useAgentQuery();
+  const t = useTranslations("General");
 
   if (isLoading) {
     return <UserTableLoader />;
@@ -77,7 +79,7 @@ const AgentTable = ({
                   colSpan={table.getAllColumns().length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}
