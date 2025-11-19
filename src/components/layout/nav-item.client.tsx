@@ -1,23 +1,18 @@
 "use client";
 
-import React, { ReactNode, useEffect, useState } from "react";
-import {
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  useSidebar,
-} from "../ui/sidebar";
+import useCheck from "@/hooks/use-check";
 import { checkIsActive } from "@/lib/utils";
+import { NavCollapsible, NavLink } from "@/types";
+import { ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { ReactNode, useEffect, useState } from "react";
 import { Badge } from "../ui/badge";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../ui/collapsible";
-import { ChevronRight } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,8 +21,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
-import { NavCollapsible, NavLink } from "@/types";
-import useCheck from "@/hooks/use-check";
+import {
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  useSidebar,
+} from "../ui/sidebar";
 
 type NavItemProps = {
   item: NavLink;
@@ -41,17 +42,18 @@ const NavBadge = ({ children }: { children: ReactNode }) => (
 export const SidebarMenuLink = ({ href, item }: NavItemProps) => {
   const { setOpenMobile } = useSidebar();
   const { isClient } = useCheck();
+  const t = useTranslations("Sidebar");
 
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
         asChild
         isActive={isClient ? checkIsActive(href, item) : undefined}
-        tooltip={item.title}
+        tooltip={t(item.intl)}
       >
         <Link href={item.url} onClick={() => setOpenMobile(false)}>
           {item.icon && <item.icon />}
-          <span>{item.title}</span>
+          <span>{t(item.intl)}</span>
           {item.badge && <NavBadge>{item.badge}</NavBadge>}
         </Link>
       </SidebarMenuButton>
@@ -69,6 +71,7 @@ export const SidebarMenuCollapsible = ({
   const [isOpen, setIsOpen] = useState(false);
   const { isClient } = useCheck();
   const { setOpenMobile } = useSidebar();
+  const t = useTranslations("Sidebar");
 
   useEffect(() => {
     if (isClient) {
@@ -90,9 +93,9 @@ export const SidebarMenuCollapsible = ({
     >
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
-          <SidebarMenuButton tooltip={item.title}>
+          <SidebarMenuButton tooltip={t(item.intl)}>
             {item.icon && <item.icon />}
-            <span>{item.title}</span>
+            <span>{t(item.intl)}</span>
             {item.badge && <NavBadge>{item.badge}</NavBadge>}
             <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
           </SidebarMenuButton>
@@ -100,14 +103,14 @@ export const SidebarMenuCollapsible = ({
         <CollapsibleContent className="CollapsibleContent">
           <SidebarMenuSub>
             {item.items.map((subItem) => (
-              <SidebarMenuSubItem key={subItem.title}>
+              <SidebarMenuSubItem key={t(subItem.intl)}>
                 <SidebarMenuSubButton
                   asChild
                   isActive={checkIsActive(href, subItem)}
                 >
                   <Link href={subItem.url} onClick={() => setOpenMobile(false)}>
                     {subItem.icon && <subItem.icon />}
-                    <span>{subItem.title}</span>
+                    <span>{t(subItem.intl)}</span>
                     {subItem.badge && <NavBadge>{subItem.badge}</NavBadge>}
                   </Link>
                 </SidebarMenuSubButton>

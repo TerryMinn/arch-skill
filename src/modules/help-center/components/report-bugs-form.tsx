@@ -1,12 +1,14 @@
 "use client";
 
 import InputController from "@/components/shared/form/Input-controller";
-import useReportBug from "../hooks/use-report-bug";
-import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
+import { Form } from "@/components/ui/form";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import useReportBug from "../hooks/use-report-bug";
 
 const ReportBugsForm = () => {
+  const t = useTranslations("HelpCenter");
   const { formData, onSubmit, isPending } = useReportBug();
   const { control, handleSubmit } = formData;
 
@@ -14,38 +16,37 @@ const ReportBugsForm = () => {
     <Form {...formData}>
       <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-7">
         <div>
-          <h3 className="text-md font-bold">Report a bug</h3>
+          <h3 className="text-md font-bold">{t("reportBug")}</h3>
           <p className="text-muted-foreground text-sm">
-            Help us improve by reporting any issues you encounter. Our
-            development team will review your submission.
+            {t("reportBugDescription")}
           </p>
         </div>
         <InputController
           control={control}
           name="title"
-          label="Bug title"
           type="text"
-          placeholder="Brief description of the issue"
+          label={t("bugTitle")}
+          placeholder={t("bugTitlePlaceholder")!}
         />
 
         <InputController
           control={control}
           name="severity"
-          label="Severity Level"
+          label={t("severityLevel")}
           type="select"
           options={[
-            { label: "Low", value: "low" },
-            { label: "Medium", value: "medium" },
-            { label: "High", value: "high" },
+            { label: t("low"), value: "low" },
+            { label: t("medium"), value: "medium" },
+            { label: t("high"), value: "high" },
           ]}
         />
 
         <InputController
           control={control}
           name="description"
-          label="Bug Description"
+          label={t("bugDescription")}
           type="textarea"
-          placeholder="Detailed description of its impact"
+          placeholder={t("bugDescriptionPlaceholder")}
         />
         <Button
           type="submit"
@@ -53,7 +54,7 @@ const ReportBugsForm = () => {
           disabled={isPending}
         >
           {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Submit Bug Report
+          {t("submit")}
         </Button>
       </form>
     </Form>

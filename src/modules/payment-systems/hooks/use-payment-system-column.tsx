@@ -15,10 +15,12 @@ import { Button } from "@/components/ui/button";
 import { PaymentSystem } from "@/generated/prisma";
 import { UserAvatar } from "@/modules/user/components/user-avatar.client";
 import { UserI } from "@/types/user";
+import { useTranslations } from "next-intl";
 import { usePaymentSystemStore } from "../stores/use-payment-system-store";
 
 export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
   const { setToDelete, setToEdit } = usePaymentSystemStore();
+  const t = useTranslations("PaymentSystems");
 
   return [
     {
@@ -58,7 +60,7 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
         </div>
       ),
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Payment System" />
+        <ColumnHeader column={column} title={t("Table.paymentSystem")} />
       ),
     },
     {
@@ -69,7 +71,18 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
         </div>
       ),
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Account Number" />
+        <ColumnHeader column={column} title={t("Table.accountNumber")} />
+      ),
+    },
+    {
+      accessorKey: "accountName",
+      cell: (info) => (
+        <div className="w-48 line-clamp-1 text-wrap font-mono">
+          {String(info.getValue())}
+        </div>
+      ),
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.accountName")} />
       ),
     },
     {
@@ -90,7 +103,9 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
           </div>
         );
       },
-      header: ({ column }) => <ColumnHeader column={column} title="QR Code" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.qrCode")} />
+      ),
     },
     {
       accessorKey: "createdBy",
@@ -125,7 +140,7 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
         );
       },
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Created By" />
+        <ColumnHeader column={column} title={t("Table.createdBy")} />
       ),
     },
     {
@@ -156,7 +171,7 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
         );
       },
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Updated Date" />
+        <ColumnHeader column={column} title={t("Table.updatedDate")} />
       ),
     },
     {
@@ -177,7 +192,7 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("Actions.title")}</DropdownMenuLabel>
 
                 <DropdownMenuGroup>
                   <DropdownMenuItem
@@ -185,7 +200,7 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
                     onClick={() => setToEdit(info.row.original)}
                   >
                     <Edit className="mr-2 h-4 w-4" />
-                    <span>Edit</span>
+                    <span>{t("Actions.edit")}</span>
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
@@ -193,7 +208,7 @@ export const usePaymentSystemColumn: () => ColumnDef<PaymentSystem>[] = () => {
                     onClick={() => setToDelete(info.row.original)}
                   >
                     <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-red-800" />
-                    <span className="text-red-600">Delete</span>
+                    <span className="text-red-600">{t("Actions.delete")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>

@@ -3,16 +3,16 @@ import SectionHeader from "@/components/shared/section-header.server";
 import PropertyList from "@/modules/property/components/properties-list.server";
 import PropertyMutate from "@/modules/property/components/property-mutate";
 import UserTableLoader from "@/modules/user/components/user-table-loader.client";
+import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 
 const Properties = () => {
+  const t = useTranslations("Properties");
+
   return (
     <div className="w-full h-full ">
       <SideBarHeader />
-      <SectionHeader
-        title="Properties"
-        des="Manage your properties and their informations here."
-      >
+      <SectionHeader title={t("title")} des={t("description")}>
         <PropertyMutate isPending={false} />
       </SectionHeader>
       <Suspense fallback={<UserTableLoader />}>

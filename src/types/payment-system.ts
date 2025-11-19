@@ -16,6 +16,11 @@ export const AddNewPaymentSystemSchema = z.object({
     .string()
     .min(2, "Name must be at least 2 characters")
     .nonempty("Name is required"),
+  accountName: z
+    .string()
+    .min(2, "Account name be at least 2 characters")
+    .nonempty("Account name is required"),
+
   accountNumber: z
     .string()
     .min(2, "Name must be at least 2 characters")
@@ -56,8 +61,13 @@ export const UpdatePaymentSystemSchema = z.object({
     .nonempty("Name is required"),
   accountNumber: z
     .string()
-    .min(2, "Name must be at least 2 characters")
-    .nonempty("Name is required"),
+    .min(2, "Account Number must be at least 2 characters")
+    .nonempty("Account Number is required"),
+
+  accountName: z
+    .string()
+    .min(2, "Account name be at least 2 characters")
+    .nonempty("Account name is required"),
 
   qr: z.union([
     z.string().optional(),

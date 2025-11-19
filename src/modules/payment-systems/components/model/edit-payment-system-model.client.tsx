@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
 import { PaymentSystem } from "@/generated/prisma";
+import { useTranslations } from "next-intl";
 import { useEditPaymentSystemMutation } from "../../hooks/use-payment-system-view-model";
 import { usePaymentSystemStore } from "../../stores/use-payment-system-store";
 
@@ -26,15 +27,15 @@ const EditPaymentSystemModel = () => {
     onOpenChange,
     paymentSystem: toEdit as PaymentSystem,
   });
+
+  const t = useTranslations("PaymentSystems.Mutation");
+
   return (
     <Dialog open={!!toEdit} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit Payment System</DialogTitle>
-          <DialogDescription>
-            Edit the information of the payment system. Click save when
-            you&lsquo;re done.
-          </DialogDescription>
+          <DialogTitle>{t("editTitle")}</DialogTitle>
+          <DialogDescription>{t("editDescription")}</DialogDescription>
         </DialogHeader>
         <div className="mt-3">
           <Form {...formData}>
@@ -45,23 +46,30 @@ const EditPaymentSystemModel = () => {
               <InputController
                 control={formData.control}
                 name="name"
-                placeholder="Your Preferred Payment Method Name"
-                label="Name"
+                label={t("name")}
+                placeholder={t("placeholders.name")}
+                horz={true}
+              />
+              <InputController
+                control={formData.control}
+                name="accountName"
+                label={t("accountName")}
+                placeholder={t("placeholders.accountName")}
                 horz={true}
               />
               <InputController
                 control={formData.control}
                 name="accountNumber"
-                placeholder="Your Payment Method Account Number"
-                label="Account Number"
+                label={t("accountNumber")}
+                placeholder={t("placeholders.accountNumber")}
                 horz={true}
               />
               <div className="flex justify-center items-center w-full">
                 <CustomFileInput
                   name="qr"
-                  label="QR Code Image"
+                  label={t("qrCodeImage")}
                   form={formData}
-                  description="Upload Qr Code"
+                  description={t("uploadQrCode")}
                 />
               </div>
 
@@ -69,14 +77,14 @@ const EditPaymentSystemModel = () => {
                 <InputController
                   control={formData.control}
                   name="confirm"
-                  label="Please confirm all the information are correct."
+                  label={t("confirmInfo")}
                   type="checkbox"
                   checkLP="right"
                 />
               </div>
               <div className="flex justify-end mt-10">
                 <Button disabled={disable} type="submit">
-                  Update Payment System
+                  {t("editButton")}
                 </Button>
               </div>
             </form>

@@ -1,7 +1,8 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
-import { useAgentStore } from "../../stores/use-agent-store";
 import { Agent } from "@/generated/prisma";
+import { useTranslations } from "next-intl";
 import { useDeleteAgentMutation } from "../../hooks/use-agent-view-model";
+import { useAgentStore } from "../../stores/use-agent-store";
 
 const DeleteAgentModel = () => {
   const { setToDelete, toDelete } = useAgentStore();
@@ -15,12 +16,14 @@ const DeleteAgentModel = () => {
     agent: toDelete as Agent,
   });
 
+  const t = useTranslations("Agents");
+
   return (
     <ConfirmDialog
       onConfirm={onSubmit}
       open={!!toDelete}
       onOpenChange={onOpenChange}
-      description={`Are you sure you want to delete the agent ${toDelete?.name}? This action cannot be undone.`}
+      description={t("deleteConfirmation", { name: toDelete?.name as string })}
     />
   );
 };

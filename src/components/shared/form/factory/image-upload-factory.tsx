@@ -9,6 +9,7 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ControllerRenderProps, FieldValues } from "react-hook-form";
 import { InputType } from "../Input-controller";
@@ -24,7 +25,7 @@ const ImageUploadFactory = ({
     imagePlaceHolder || "https://github.com/shadcn.png"
   );
   const [error, setError] = useState<string>("");
-
+  const t = useTranslations("General");
   const handlePickImage = (
     field: ControllerRenderProps<FieldValues, string>
   ) => {
@@ -104,7 +105,7 @@ const ImageUploadFactory = ({
                   {label}
                 </Button>
                 <p className="text-muted-foreground text-[12px]">
-                  JPG, JPEG or PNG (max 15MB)
+                  {t("imageRequirements")}
                 </p>
 
                 {/* Display validation error */}

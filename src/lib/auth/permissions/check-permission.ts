@@ -1,7 +1,7 @@
 "use server";
 
-import { auth } from "../auth";
 import { headers } from "next/headers";
+import { auth } from "../auth";
 
 export const checkUserPermission = async (permission: object) => {
   const session = await auth.api.getSession({
@@ -17,7 +17,8 @@ export const checkUserPermission = async (permission: object) => {
   const data = await auth.api.userHasPermission({
     body: {
       userId,
-      permission,
+      permissions: permission,
+      role: session?.user?.role as "user" | "admin",
     },
   });
 

@@ -1,7 +1,8 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { UserI } from "@/types/user";
-import { useUserActionsStore } from "../../stores/use-user-actions-store";
+import { useTranslations } from "next-intl";
 import { useSendVerificationEmail } from "../../hooks/use-user-view-model";
+import { useUserActionsStore } from "../../stores/use-user-actions-store";
 
 const UserVerifyModel = () => {
   const { setToSendVerification, toSendVerification } = useUserActionsStore();
@@ -15,13 +16,17 @@ const UserVerifyModel = () => {
     user: toSendVerification as UserI,
   });
 
+  const t = useTranslations("Users");
+
   return (
     <ConfirmDialog
       onConfirm={onSubmit}
       open={!!toSendVerification}
       onOpenChange={onOpenChange}
       isLoading={isPending}
-      description={`Are you sure you want to send verification email to ${toSendVerification?.name}? This action cannot be undone.`}
+      description={t("sendVerificationConfirmation", {
+        name: toSendVerification?.name as string,
+      })}
     />
   );
 };

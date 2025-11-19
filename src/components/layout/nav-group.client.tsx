@@ -6,13 +6,14 @@ import {
   useSidebar,
 } from "../ui/sidebar";
 
+import { NavItems } from "@/constants/side-bar";
+import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import {
   SidebarMenuCollapsedDropdown,
   SidebarMenuCollapsible,
   SidebarMenuLink,
 } from "./nav-item.client";
-import { NavItems } from "@/constants/side-bar";
 
 /**
  * Displays sidebar navigation groups and their items according to the sidebar's state and the current URL path.
@@ -22,16 +23,17 @@ import { NavItems } from "@/constants/side-bar";
 export default function NavGroup() {
   const { state } = useSidebar();
   const href = usePathname();
+  const t = useTranslations("Sidebar");
 
   return (
     <>
-      {NavItems.map(({ items, title }, index) => {
+      {NavItems.map(({ items, intl }, index) => {
         return (
           <SidebarGroup key={index}>
-            <SidebarGroupLabel>{title}</SidebarGroupLabel>
+            <SidebarGroupLabel>{t(intl)}</SidebarGroupLabel>
             <SidebarMenu>
               {items.map((item) => {
-                const key = `${item.title}-${item.url}`;
+                const key = `${t(item.intl)}-${item.url}`;
                 if (!item.items)
                   return <SidebarMenuLink key={key} item={item} href={href} />;
                 if (state === "collapsed")

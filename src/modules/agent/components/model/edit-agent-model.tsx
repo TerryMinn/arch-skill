@@ -9,12 +9,29 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import { Agent } from "@/generated/prisma";
+import { Agent, PropertyType, Region } from "@/generated/prisma";
+import { useTranslations } from "next-intl";
 import { useEditAgentMutation } from "../../hooks/use-agent-view-model";
 import { useAgentStore } from "../../stores/use-agent-store";
 
-const EditAgentModel = () => {
+const EditAgentModel = ({
+  regions,
+  propertyTypes,
+}: {
+  regions: Region[];
+  propertyTypes: PropertyType[];
+}) => {
   const { setToEdit, toEdit } = useAgentStore();
+  const t = useTranslations("Users.SetAgent");
+
+  const formattedRegions = regions.map((el) => ({
+    label: el.name,
+    value: el.id,
+  }));
+  const formattedPropertyTypes = propertyTypes.map((el) => ({
+    label: el.name,
+    value: el.id,
+  }));
 
   const onOpenChange = () => {
     setToEdit(null);
@@ -30,11 +47,8 @@ const EditAgentModel = () => {
     <Dialog open={!!toEdit} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-auto custom-scrollbar">
         <DialogHeader>
-          <DialogTitle>Edit agent</DialogTitle>
-          <DialogDescription>
-            Update the information of the agent. Click save when you&lsquo;re
-            done.
-          </DialogDescription>
+          <DialogTitle>{t("editTitle")}</DialogTitle>
+          <DialogDescription>{t("editDescription")}</DialogDescription>
         </DialogHeader>
         <div className="mt-3">
           <Form {...formData}>
@@ -46,55 +60,55 @@ const EditAgentModel = () => {
                 <InputController
                   control={formData.control}
                   name="agentProfileUrl"
-                  placeholder="Upload Agent Profile"
-                  label="Upload Agent Profile Image"
+                  placeholder={t("placeholders.agentProfile")}
+                  label={t("placeholders.agentProfileLabel")}
                   type="image"
                 />
               </div>
               <InputController
                 control={formData.control}
                 name="name"
-                placeholder="Enter full name"
-                label="Name"
+                placeholder={t("placeholders.name")}
+                label={t("name")}
                 horz={true}
               />
               <InputController
                 control={formData.control}
                 name="agentPhoneNumber"
-                placeholder="+66 XXX XXX XXX"
-                label="Phone"
+                placeholder={t("placeholders.phone")}
+                label={t("phone")}
                 horz={true}
               />
 
               <InputController
                 control={formData.control}
                 name="companyName"
-                placeholder="Enter company name"
-                label="Company Name"
+                placeholder={t("placeholders.companyName")}
+                label={t("companyName")}
                 horz={true}
               />
 
               <InputController
                 control={formData.control}
                 name="license"
-                placeholder="Enter license number"
-                label="License number"
+                placeholder={t("placeholders.license")}
+                label={t("licenseNumber")}
                 horz={true}
               />
 
               <InputController
                 control={formData.control}
                 name="idNumber"
-                placeholder="Enter ID number"
-                label="Id Number"
+                placeholder={t("placeholders.idNumber")}
+                label={t("idNumber")}
                 horz={true}
               />
 
               <InputController
                 control={formData.control}
                 name="experienceYears"
-                placeholder="Enter years of experience"
-                label="Years of experience"
+                placeholder={t("placeholders.experience")}
+                label={t("yearsOfExperience")}
                 type="number"
                 horz={true}
               />
@@ -102,24 +116,42 @@ const EditAgentModel = () => {
               <InputController
                 control={formData.control}
                 name="facebookUrl"
-                placeholder="https://facebook.com/username"
-                label="Facebook Profile Url"
+                placeholder={t("placeholders.facebookUrl")}
+                label={t("fbUrl")}
                 horz={true}
+              />
+
+              <InputController
+                control={formData.control}
+                name="specializedPropertyTypeId"
+                label={t("specializedPropertyType")}
+                type="select"
+                placeholder={t("placeholders.propertyType")}
+                options={formattedPropertyTypes}
+              />
+
+              <InputController
+                control={formData.control}
+                name="specializedRegionId"
+                label={t("specializedRegion")}
+                type="select"
+                placeholder={t("placeholders.region")}
+                options={formattedRegions}
               />
 
               <CustomFileInput
                 form={formData}
                 name="companyLogo"
-                label="Company Logo"
-                description="Upload Company Logo Here"
+                label={t("companyLogo")}
+                description={t("placeholders.companyLogoDesc")}
               />
 
               <InputController
                 control={formData.control}
                 name="bio"
                 type="textarea"
-                placeholder="Enter professional bio"
-                label="Bio"
+                placeholder={t("placeholders.bio")}
+                label={t("bio")}
                 horz={true}
               />
 
@@ -127,14 +159,14 @@ const EditAgentModel = () => {
                 <InputController
                   control={formData.control}
                   name="confirm"
-                  label="Please confirm all the information are correct. "
+                  label={t("confirmInfo")}
                   type="checkbox"
                   checkLP="right"
                 />
               </div>
               <div className="flex justify-end mt-10">
                 <Button disabled={disable || isPending} type="submit">
-                  Update Agent
+                  {t("editTitle")}
                 </Button>
               </div>
             </form>

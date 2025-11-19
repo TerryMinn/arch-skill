@@ -1,11 +1,7 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getMonthlyRevenueAction } from "@/actions/stats.actions";
-import { Skeleton } from "@/components/ui/skeleton";
-import OverviewRevenueChart from "./overview-revenue-chart.client";
-import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -13,6 +9,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useQuery } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import OverviewRevenueChart from "./overview-revenue-chart.client";
 
 const OverViewRevenueCardSkeleton = () => {
   return (
@@ -76,6 +77,7 @@ const OverViewRevenueCard = () => {
     queryKey: ["monthly-revenue", selectedYear],
     queryFn: () => getMonthlyRevenueAction(selectedYear),
   });
+  const t = useTranslations("Dashboard");
 
   if (error) {
     return (
@@ -92,7 +94,7 @@ const OverViewRevenueCard = () => {
   return (
     <Card className="col-span-1 lg:col-span-4">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle>Overview</CardTitle>
+        <CardTitle>{t("overview")}</CardTitle>
         <Select
           value={selectedYear.toString()}
           onValueChange={(value) => setSelectedYear(parseInt(value))}

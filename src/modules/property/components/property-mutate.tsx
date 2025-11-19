@@ -3,12 +3,14 @@
 import { exportPropertiesAction } from "@/actions/property.actions";
 import { Sheet, SheetContent, SheetHeader } from "@/components/ui/sheet";
 import { DownloadIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "../../../components/ui/button";
 
 const PropertyMutate = ({ isPending }: { isPending: boolean }) => {
   const [isExporting, setIsExporting] = useState(false);
+  const t = useTranslations("General");
 
   // In your component
   const handleExport = async () => {
@@ -52,11 +54,11 @@ const PropertyMutate = ({ isPending }: { isPending: boolean }) => {
             {isExporting ? (
               <>
                 <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                Exporting...
+                {t("exporting")}
               </>
             ) : (
               <>
-                Export <DownloadIcon className="h-4 w-4" />
+                {t("export")} <DownloadIcon className="h-4 w-4" />
               </>
             )}
           </Button>

@@ -1,11 +1,9 @@
 import { getMonthlyRevenueAction } from "@/actions/stats.actions";
-import { cn } from "@/lib/utils";
 import {
   dehydrate,
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import React from "react";
 import { OverViewRevenueCard } from "./overview-revenue-card.client";
 
 const OverViewRevenueServerCard = async () => {

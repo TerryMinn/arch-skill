@@ -1,5 +1,5 @@
-import React, { ForwardRefExoticComponent, RefAttributes } from "react";
 import { LucideProps } from "lucide-react/dist/lucide-react.suffixed";
+import React, { ForwardRefExoticComponent, RefAttributes } from "react";
 
 export type ServerActionResponseType<T> = {
   data: T | null;
@@ -13,6 +13,7 @@ interface BaseNavItem {
   title: string;
   badge?: string;
   icon?: React.ElementType;
+  intl: string;
 }
 
 export type NavLink = BaseNavItem & {
@@ -35,6 +36,7 @@ export type NavItem = NavCollapsible | NavLink;
 export interface NavGroupType {
   title: string;
   items: NavItem[];
+  intl: string;
 }
 
 export interface SettingGroupType {

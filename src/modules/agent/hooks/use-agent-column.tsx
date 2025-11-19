@@ -20,12 +20,15 @@ import { findSpecificProviderUrl } from "@/lib/utils";
 import { UserAvatar } from "@/modules/user/components/user-avatar.client";
 import { UrlsType } from "@/types";
 import { UserI } from "@/types/user";
+import { useTranslations } from "next-intl";
 import { AgentAvatar } from "../components/agent-avatar.client";
 import { useAgentStore } from "../stores/use-agent-store";
 
 export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
   const { setToDelete, setToEdit, setToApprove, setToReject, setToViewDetail } =
     useAgentStore();
+
+  const t = useTranslations("Agents.Table");
 
   return [
     {
@@ -65,7 +68,9 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
           </div>
         </div>
       ),
-      header: ({ column }) => <ColumnHeader column={column} title="name" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("name")} />
+      ),
     },
 
     {
@@ -88,7 +93,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
         </div>
       ),
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Company Name" />
+        <ColumnHeader column={column} title={t("companyName")} />
       ),
     },
     {
@@ -101,7 +106,9 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
           </div>
         );
       },
-      header: ({ column }) => <ColumnHeader column={column} title="Status" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("status")} />
+      ),
     },
     {
       accessorKey: "license",
@@ -110,7 +117,9 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
           {String(info.getValue())}
         </div>
       ),
-      header: ({ column }) => <ColumnHeader column={column} title="License" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("license")} />
+      ),
     },
 
     {
@@ -121,7 +130,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
         </div>
       ),
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Id Number" />
+        <ColumnHeader column={column} title={t("idNumber")} />
       ),
     },
 
@@ -133,7 +142,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
         </div>
       ),
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Years of experience" />
+        <ColumnHeader column={column} title={t("yearsOfExperience")} />
       ),
     },
 
@@ -144,7 +153,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
           {String(info.getValue())}
         </div>
       ),
-      header: ({ column }) => <ColumnHeader column={column} title="Bio" />,
+      header: ({ column }) => <ColumnHeader column={column} title={t("bio")} />,
     },
     {
       accessorKey: "urls",
@@ -157,7 +166,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
         );
       },
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Facebook Profile" />
+        <ColumnHeader column={column} title={t("facebookProfile")} />
       ),
     },
 
@@ -192,7 +201,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
         );
       },
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Created By" />
+        <ColumnHeader column={column} title={t("createdBy")} />
       ),
     },
 
@@ -214,7 +223,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("Actions.actions")}</DropdownMenuLabel>
 
                 <DropdownMenuGroup>
                   <DropdownMenuItem
@@ -222,7 +231,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
                     onClick={() => setToEdit(info.row.original)}
                   >
                     <Edit className="mr-2 h-4 w-4" />
-                    <span>Edit</span>
+                    <span>{t("Actions.edit")}</span>
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
@@ -230,12 +239,12 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
                     onClick={() => setToDelete(info.row.original)}
                   >
                     <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-red-800" />
-                    <span className="text-red-600">Delete</span>
+                    <span className="text-red-600">{t("Actions.delete")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
 
-                <DropdownMenuLabel>Status</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("Status.title")}</DropdownMenuLabel>
                 {(row.original.approvalStatus == "PENDING" ||
                   row.original.approvalStatus == "REJECTED") && (
                   <DropdownMenuGroup>
@@ -244,7 +253,7 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
                       onClick={() => setToApprove(row.original)}
                     >
                       <Wand className="mr-2 h-4 w-4" />
-                      <span>Approve</span>
+                      <span>{t("Status.approve")}</span>
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                 )}
@@ -256,19 +265,19 @@ export const useAgentColumn: () => ColumnDef<Agent>[] = () => {
                       onClick={() => setToReject(row.original)}
                     >
                       <Ban className="mr-2 h-4 w-4" />
-                      <span>Reject</span>
+                      <span>{t("Status.reject")}</span>
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                 )}
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel>Detail Information</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("Detail.title")}</DropdownMenuLabel>
                 <DropdownMenuGroup>
                   <DropdownMenuItem
                     data-test-id={"information-view"}
                     onClick={() => setToViewDetail(row.original)}
                   >
                     <Eye className="mr-2 h-4 w-4" />
-                    <span>View</span>
+                    <span>{t("Detail.view")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>

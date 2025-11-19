@@ -1,14 +1,4 @@
-import { ColumnDef } from "@tanstack/react-table";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Ban,
-  CircleCheckBig,
-  Edit,
-  MoreHorizontal,
-  Send,
-  ShoppingBag,
-  Trash,
-} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,13 +9,26 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserI } from "@/types/user";
+import { ColumnDef } from "@tanstack/react-table";
+import {
+  Ban,
+  CircleCheckBig,
+  Edit,
+  MoreHorizontal,
+  Send,
+  ShoppingBag,
+  Trash,
+} from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import ColumnHeader from "@/components/shared/table/column-header.client";
+import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 import { UserAvatar } from "../components/user-avatar.client";
 import { useUserActionsStore } from "../stores/use-user-actions-store";
 
 export const useUserColumn: () => ColumnDef<UserI>[] = () => {
+  const t = useTranslations("Users.Table");
+
   const {
     setToBan,
     setToSendVerification,
@@ -73,7 +76,9 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
           </div>
         </div>
       ),
-      header: ({ column }) => <ColumnHeader column={column} title="name" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("name")} />
+      ),
     },
     {
       accessorKey: "phone",
@@ -82,7 +87,9 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
           {String(info.getValue())}
         </div>
       ),
-      header: ({ column }) => <ColumnHeader column={column} title="Phone" />,
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("phone")} />
+      ),
     },
 
     {
@@ -91,21 +98,21 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
         <div className="w-96  line-clamp-1 text-wrap">
           {info.row.original.banned ? (
             <div className="bg-red-300/20 text-[12px] font-semibold px-2 py-1 text-red-600 w-fit rounded-full">
-              Banned
+              {t("banned")}
             </div>
           ) : info.getValue() ? (
             <div className="bg-green-300/20 text-[12px] font-semibold px-2 py-1 text-green-600 w-fit rounded-full">
-              Verified
+              {t("verified")}
             </div>
           ) : (
             <div className="bg-yellow-300/20 text-[12px] font-semibold px-2 py-1 text-yellow-600 w-fit rounded-full">
-              Pending
+              {t("pending")}
             </div>
           )}
         </div>
       ),
       header: ({ column }) => (
-        <ColumnHeader column={column} title="Email Verified" />
+        <ColumnHeader column={column} title={t("emailVerified")} />
       ),
     },
     {
@@ -128,7 +135,7 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
         );
       },
       header: ({ column }) => (
-        <ColumnHeader column={column} title="created At" />
+        <ColumnHeader column={column} title={t("createdAt")} />
       ),
       enableSorting: false,
       enableHiding: true,
@@ -150,7 +157,7 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("Actions.actions")}</DropdownMenuLabel>
 
                 <DropdownMenuGroup>
                   <DropdownMenuItem
@@ -158,7 +165,7 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                     onClick={() => setToEdit(info.row.original)}
                   >
                     <Edit className="mr-2 h-4 w-4" />
-                    <span>Edit</span>
+                    <span>{t("Actions.edit")}</span>
                   </DropdownMenuItem>
                   {info.row.original.banned ? (
                     <DropdownMenuItem
@@ -166,7 +173,7 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                       onClick={() => setToUnban(info.row.original)}
                     >
                       <CircleCheckBig className="mr-2 h-4 w-4" />
-                      <span>Unban</span>
+                      <span>{t("Actions.unban")}</span>
                     </DropdownMenuItem>
                   ) : (
                     <DropdownMenuItem
@@ -174,7 +181,7 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                       onClick={() => setToBan(info.row.original)}
                     >
                       <Ban className="mr-2 h-4 w-4" />
-                      <span>Ban</span>
+                      <span>{t("Actions.ban")}</span>
                     </DropdownMenuItem>
                   )}
 
@@ -183,7 +190,7 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                     onClick={() => setToDelete(info.row.original)}
                   >
                     <Trash className="mr-2 h-4 w-4 text-red-600 group-hover:text-red-800" />
-                    <span className="text-red-600">Delete</span>
+                    <span className="text-red-600">{t("Actions.delete")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
 
@@ -191,7 +198,9 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                   <>
                     <DropdownMenuSeparator />
 
-                    <DropdownMenuLabel>Verifications</DropdownMenuLabel>
+                    <DropdownMenuLabel>
+                      {t("Verifications.verifications")}
+                    </DropdownMenuLabel>
 
                     <DropdownMenuGroup>
                       <DropdownMenuItem
@@ -199,7 +208,7 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                         onClick={() => setToSendVerification(info.row.original)}
                       >
                         <Send className="mr-2 h-4 w-4" />
-                        <span>Send Email Verification</span>
+                        <span>{t("Verifications.sendEmailVerification")}</span>
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                   </>
@@ -211,14 +220,14 @@ export const useUserColumn: () => ColumnDef<UserI>[] = () => {
                     <>
                       <DropdownMenuSeparator />
 
-                      <DropdownMenuLabel>Agent</DropdownMenuLabel>
+                      <DropdownMenuLabel>{t("Agent.agent")}</DropdownMenuLabel>
                       <DropdownMenuGroup>
                         <DropdownMenuItem
                           data-test-id={"set-agent"}
                           onClick={() => setToCreateAgent(info.row.original)}
                         >
                           <ShoppingBag className="mr-2 h-4 w-4" />
-                          <span>Set Agent</span>
+                          <span>{t("Agent.setAgent")}</span>
                         </DropdownMenuItem>
                       </DropdownMenuGroup>
                     </>

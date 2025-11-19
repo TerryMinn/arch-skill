@@ -1,6 +1,7 @@
 import ConfirmDialog from "@/components/shared/confirm-dialog";
 import { Properties } from "@/generated/prisma";
 import { PropertyListingType } from "@/types/property";
+import { useTranslations } from "next-intl";
 import { useApprovePropertyMutate } from "../../hooks/use-property-view-model";
 import { usePropertyStore } from "../../stores/use-property-store";
 
@@ -21,12 +22,14 @@ const ApprovePropertyModel = ({
     listType,
   });
 
+  const t = useTranslations("Properties");
+
   return (
     <ConfirmDialog
       onConfirm={onSubmit}
       open={!!toApprove}
       onOpenChange={onOpenChange}
-      description={`Are you sure you want to approve this post?`}
+      description={t("approveConfirmation")}
     />
   );
 };

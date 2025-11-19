@@ -1,7 +1,7 @@
 "use client";
 
+import { Pagination } from "@/components/shared/table/pagination.client";
 import TableTool from "@/components/shared/table/table-tool.client";
-import React from "react";
 import {
   Table,
   TableBody,
@@ -10,14 +10,22 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { flexRender } from "@tanstack/react-table";
-import { Pagination } from "@/components/shared/table/pagination.client";
+import { PropertyType, Region } from "@/generated/prisma";
 import UserTableLoader from "@/modules/user/components/user-table-loader.client";
-import AgentModelProvider from "./model/agent-model-provider";
+import { flexRender } from "@tanstack/react-table";
+import { useTranslations } from "next-intl";
 import { useAgentQuery } from "../hooks/use-agent-view-model";
+import AgentModelProvider from "./model/agent-model-provider";
 
-const AgentTable = () => {
+const AgentTable = ({
+  regions,
+  propertyTypes,
+}: {
+  regions: Region[];
+  propertyTypes: PropertyType[];
+}) => {
   const { table, isLoading } = useAgentQuery();
+  const t = useTranslations("General");
 
   if (isLoading) {
     return <UserTableLoader />;
@@ -25,7 +33,7 @@ const AgentTable = () => {
 
   return (
     <div className="w-full h-full">
-      <AgentModelProvider />
+      <AgentModelProvider regions={regions} propertyTypes={propertyTypes} />
       <TableTool table={table} />
       <div className="rounded-lg border overflow-hidden">
         <Table className="min-w-full">
@@ -71,7 +79,7 @@ const AgentTable = () => {
                   colSpan={table.getAllColumns().length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}

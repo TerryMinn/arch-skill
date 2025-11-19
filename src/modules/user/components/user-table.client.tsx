@@ -1,7 +1,7 @@
 "use client";
 
+import { Pagination } from "@/components/shared/table/pagination.client";
 import TableTool from "@/components/shared/table/table-tool.client";
-import React from "react";
 import {
   Table,
   TableBody,
@@ -10,14 +10,22 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { PropertyType, Region } from "@/generated/prisma";
 import { flexRender } from "@tanstack/react-table";
-import { Pagination } from "@/components/shared/table/pagination.client";
-import UserTableLoader from "./user-table-loader.client";
-import UserModelProvider from "./model/user-mode-provider.client";
+import { useTranslations } from "next-intl";
 import { useUserQuery } from "../hooks/use-user-view-model";
+import UserModelProvider from "./model/user-mode-provider.client";
+import UserTableLoader from "./user-table-loader.client";
 
-const UserTable = () => {
+const UserTable = ({
+  regions,
+  propertyTypes,
+}: {
+  regions: Region[];
+  propertyTypes: PropertyType[];
+}) => {
   const { table, isLoading } = useUserQuery();
+  const t = useTranslations("General");
 
   if (isLoading) {
     return <UserTableLoader />;
@@ -25,7 +33,7 @@ const UserTable = () => {
 
   return (
     <div className="w-full h-full">
-      <UserModelProvider />
+      <UserModelProvider regions={regions} propertyTypes={propertyTypes} />
       <TableTool table={table} />
       <div className="rounded-lg border overflow-hidden">
         <Table>
@@ -71,7 +79,7 @@ const UserTable = () => {
                   colSpan={table.getAllColumns().length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}
