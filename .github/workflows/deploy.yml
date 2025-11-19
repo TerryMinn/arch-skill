@@ -24,7 +24,7 @@ jobs:
             git reset --hard origin/main &&
             pm2 stop admin-dashboard &&
             NEXTJS_ENV=production npm ci --omit=dev --ignore-scripts &&
-             npx prisma generate --no-engine &&
+            npx prisma generate &&
             NODE_OPTIONS="--max_old_space_size=2048" npm run build &&
             pm2 restart admin-dashboard
           '
