@@ -53,7 +53,7 @@ jobs:
       - name: Setup SSH
         uses: webfactory/ssh-agent@v0.7.0
         with:
-          ssh-private-key: ${{ secrets.CICD }}
+          ssh-private-key: ${{ secrets.cicd }}
 
       - name: Deploy to VPS
         run: |
