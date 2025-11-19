@@ -347,7 +347,7 @@ model PaymentSystem {
   name          String
   qr            String
   accountNumber String
-  accountName String @default("")
+  accountName   String @default("")
   createdById   String
 
   createdBy    User           @relation("PaymentSystemCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
