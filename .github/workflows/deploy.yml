@@ -49,12 +49,16 @@ jobs:
 
       - name: Deploy to VPS
         run: |
-          ssh -o StrictHostKeyChecking=no root@134.209.106.202 "
+          ssh -o StrictHostKeyChecking=no root@134.209.106.202 '
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+          
             cd /var/www/admin-dashboard &&
             git fetch --all &&
             git reset --hard origin/main &&
             npm ci --production &&
             rsync -avz .next/ /var/www/admin-dashboard/.next/ &&
             rsync -avz .env.production /var/www/admin-dashboard/.env.production &&
-            pm2 restart admin-dashboard || pm2 start npm --name 'admin-dashboard' -- run start
-          "
+            pm2 restart admin-dashboard || pm2 start npm --name "admin-dashboard" -- run start
+          '
+        
