@@ -5,43 +5,9 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Install deps
-        run: npm install
-
-      - name: Build project
-        run: npm run build
-
-      - name: Check build output
-        run: |
-          echo "Contents of current directory:"
-          ls -alh
-          echo "Contents of .next directory:"
-          ls -alh .next
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: next-build
-          path: .next
-          if-no-files-found: error
-          include-hidden-files: true
-
   deploy:
     runs-on: ubuntu-latest
-    needs: build
     steps:
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: next-build
-          path: .next
-
       - name: Setup SSH
         uses: webfactory/ssh-agent@v0.7.0
         with:
@@ -56,8 +22,9 @@ jobs:
             cd /var/www/admin-dashboard &&
             git fetch --all &&
             git reset --hard origin/main &&
-            npm ci --omit=dev --ignore-scripts  &&
-            rsync -avz .next/ /var/www/admin-dashboard/.next/ &&
+            pm2 stop admin-dashboard &&
+            npm ci --omit=dev &&
+            NODE_OPTIONS="--max_old_space_size=2048" npm run build &&
             pm2 restart admin-dashboard
           '
         
