@@ -56,9 +56,8 @@ jobs:
             cd /var/www/admin-dashboard &&
             git fetch --all &&
             git reset --hard origin/main &&
-            npm ci --production &&
+            npm ci --omit=dev --ignore-scripts  &&
             rsync -avz .next/ /var/www/admin-dashboard/.next/ &&
-            rsync -avz .env.production /var/www/admin-dashboard/.env.production &&
             pm2 restart admin-dashboard
           '
         
