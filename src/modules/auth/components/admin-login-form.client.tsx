@@ -29,6 +29,7 @@ const AdminLoginForm = () => {
             <div className="flex justify-center mb-2">
               <div className="rounded-full bg-muted p-3">
                 <LockKeyhole className="h-6 w-6" />
+                  <h1>Hello I am CICD Testing</h1>
               </div>
             </div>
             <CardTitle className="text-2xl font-bold">{t("title")}</CardTitle>
