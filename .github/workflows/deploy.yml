@@ -17,16 +17,19 @@ jobs:
       - name: Build project
         run: npm run build
 
+      - name: Check build output
+        run: ls -alh .next
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: next-build
-          path: .next
-          if-no-files-found: error   # ensure artifact exists
+          path: .next/**
+          if-no-files-found: error
 
   deploy:
     runs-on: ubuntu-latest
-    needs: build   # wait until build job finishes
+    needs: build
     steps:
       - name: Download build artifacts
         uses: actions/download-artifact@v4
@@ -47,5 +50,6 @@ jobs:
             git reset --hard origin/main &&
             npm ci --production &&
             rsync -avz .next/ /var/www/admin-dashboard/.next/ &&
+            echo 'BETTER_AUTH_SECRET=${{ secrets.BETTER_AUTH_SECRET }}' > .env.production &&
             pm2 restart admin-dashboard || pm2 start npm --name 'admin-dashboard' -- run start
           "
