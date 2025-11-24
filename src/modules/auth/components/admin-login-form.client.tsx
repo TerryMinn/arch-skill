@@ -2,19 +2,12 @@
 
 import ErrorBanner from "@/components/shared/error-banner.client";
 import InputController from "@/components/shared/form/Input-controller";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Form } from "@/components/ui/form";
-import { Loader2, LockKeyhole } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useAdminLoginMutation } from "../hook/use-admin-login-mutation";
+import {Button} from "@/components/ui/button";
+import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,} from "@/components/ui/card";
+import {Form} from "@/components/ui/form";
+import {Loader2, LockKeyhole} from "lucide-react";
+import {useTranslations} from "next-intl";
+import {useAdminLoginMutation} from "../hook/use-admin-login-mutation";
 
 const AdminLoginForm = () => {
   const t = useTranslations("Login");
@@ -29,7 +22,7 @@ const AdminLoginForm = () => {
             <div className="flex justify-center mb-2">
               <div className="rounded-full bg-muted p-3">
                 <LockKeyhole className="h-6 w-6" />
-                  <h1>Hello I am CICD Testing</h1>
+                  {/*<h1>Hello I am CICD Testing</h1>*/}
               </div>
             </div>
             <CardTitle className="text-2xl font-bold">{t("title")}</CardTitle>
