@@ -1,20 +1,13 @@
 "use client";
 
-import { Pagination } from "@/components/shared/table/pagination.client";
+import {Pagination} from "@/components/shared/table/pagination.client";
 import TableTool from "@/components/shared/table/table-tool.client";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow,} from "@/components/ui/table";
 import UserTableLoader from "@/modules/user/components/user-table-loader.client";
-import { PropertyListingType } from "@/types/property";
-import { flexRender } from "@tanstack/react-table";
-import { useTranslations } from "next-intl";
-import { usePropertyQuery } from "../hooks/use-property-view-model";
+import {PropertyListingType} from "@/types/property";
+import {flexRender} from "@tanstack/react-table";
+import {useTranslations} from "next-intl";
+import {usePropertyQuery} from "../hooks/use-property-view-model";
 import PropertyModelProvider from "./property-model-provider";
 
 const PropertyTable = ({ listType }: { listType: PropertyListingType }) => {

@@ -16,7 +16,7 @@
     "prepare": "if [ \"$NEXTJS_ENV\" != \"production\" ]; then husky; fi"
   },
   "prisma": {
-    "seed": "ts-node -r tsconfig-paths/register --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+    "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
   },
   "dependencies": {
     "@aws-sdk/client-ses": "^3.929.0",

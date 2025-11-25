@@ -244,6 +244,7 @@ model Properties {
   description         String
   length              Float
   width               Float
+  isDeleted           Boolean?               @default(false)
   furnish             FurnishType
   bedRooms            BedAndBathRooms
   bathRooms           BedAndBathRooms
