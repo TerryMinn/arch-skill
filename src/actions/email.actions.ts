@@ -1,6 +1,6 @@
 "use server";
 
-import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
+import {SendEmailCommand, SESClient} from "@aws-sdk/client-ses";
 
 interface EmailPayload {
   to: string;
@@ -11,7 +11,7 @@ interface EmailPayload {
 
 export const sendEmail = async (payload: EmailPayload) => {
   const client = new SESClient({
-    region: "us-east-1",
+      region: process.env.AWS_ACCESS_KEY_ID_MAIL_REGION,
     credentials: {
       accessKeyId: process.env.AWS_ACCESS_KEY_ID_MAIL as string,
       secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY_MAIL as string,
