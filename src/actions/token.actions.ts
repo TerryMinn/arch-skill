@@ -1,14 +1,15 @@
 "use server";
 
-import { auth } from "@/lib/auth/auth";
+import {auth} from "@/lib/auth/auth";
 import jwt from "jsonwebtoken";
-import { headers } from "next/headers";
+import {headers} from "next/headers";
 
 export const getJWTToken = async () => {
   try {
     const session = await auth.api.getSession({
       headers: await headers(),
     });
+
 
     if (!session?.user.id) {
       throw new Error("You don't have access to perfrom this action");
@@ -21,7 +22,8 @@ export const getJWTToken = async () => {
       { expiresIn: "15m" }
     );
 
-    return {
+
+      return {
       message: "Successfully generated the token",
       success: true,
       data: token,
