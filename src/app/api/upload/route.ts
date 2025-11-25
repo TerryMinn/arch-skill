@@ -1,11 +1,7 @@
-import {
-  PutObjectCommand,
-  PutObjectCommandInput,
-  S3Client,
-} from "@aws-sdk/client-s3";
-import { NextRequest, NextResponse } from "next/server";
+import {PutObjectCommand, PutObjectCommandInput, S3Client,} from "@aws-sdk/client-s3";
+import {NextRequest, NextResponse} from "next/server";
 
-const region = "sgp1";
+const region = "sfo3";
 const endpoint = `https://${region}.digitaloceanspaces.com`;
 
 const s3 = new S3Client({
