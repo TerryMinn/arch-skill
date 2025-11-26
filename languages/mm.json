@@ -47,8 +47,32 @@
     "other": "အခြား",
     "setting": "ဆက်တင်များ",
     "account": "အကောင့်",
+    "transactions": "အရောင်းအဝယ်များ",
     "appearances": "အပြင်အဆင်",
     "helpCenter": "အကူအညီစင်တာ"
+  },
+
+  "Transactions": {
+    "title": "ငွေစာရင်းများ",
+    "description": "သင့်ငွေစာရင်းများကို ကြည့်ရှုပါ",
+    "Table": {
+      "transactionId": "ငွေလွှဲပြောင်းမှု ID",
+      "amount": "ပမာဏ",
+      "customer": "ဝယ်ယူသူ",
+      "paymentSystem": "ငွေပေးချေမှုစနစ်",
+      "property": "အိမ်ခြံမြေ",
+      "document": "စာရွက်စာတမ်း",
+      "createdBy": "ဖန်တီးသူ",
+      "createdDate": "ဖန်တီးသည့်ရက်စွဲ",
+      "noProperty": "အိမ်ခြံမြေမရှိပါ",
+      "noDocument": "စာရွက်စာတမ်းမရှိပါ",
+      "viewDocument": "စာရွက်စာတမ်းကြည့်ရန်"
+    },
+    "Actions": {
+      "title": "လုပ်ဆောင်ချက်များ",
+      "edit": "တည်းဖြတ်ရန်",
+      "delete": "ဖျက်ရန်"
+    }
   },
   "Dashboard": {
     "overview": "ခြုံငုံကြည့်ရှုခြင်း",

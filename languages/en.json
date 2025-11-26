@@ -47,7 +47,29 @@
     "setting": "Setting",
     "account": "Account",
     "appearances": "Appearances",
+    "transactions": "Transactions",
+
     "helpCenter": "Help Center"
+  },
+  "Transactions": {
+    "title": "Transactions",
+    "description": "View your transactions",
+
+    "Table": {
+      "transactionId": "Transaction ID",
+      "amount": "Amount",
+      "customer": "Customer",
+      "paymentSystem": "Payment System",
+      "property": "Property",
+      "document": "Document",
+      "createdBy": "Created By",
+      "createdDate": "Created Date"
+    },
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    }
   },
   "Dashboard": {
     "overview": "Overview",

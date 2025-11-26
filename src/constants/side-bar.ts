@@ -7,6 +7,7 @@ import {
   LayoutDashboardIcon,
   ListCheckIcon,
   PaletteIcon,
+  Receipt,
   SettingsIcon,
   UserIcon,
   UserRoundCogIcon,
@@ -61,6 +62,12 @@ export const NavItems: NavGroupType[] = [
           },
         ],
         intl: "properties",
+      },
+      {
+        title: "Transactions",
+        url: "/dashboard/transactions",
+        icon: Receipt,
+        intl: "transactions",
       },
       {
         title: "Payment Systems",
