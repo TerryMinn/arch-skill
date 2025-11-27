@@ -72,6 +72,7 @@ export const getTransactionsAction = async ({
               select: {
                 id: true,
                 title: true,
+                description: true,
                 code: true,
                 slug: true,
               },

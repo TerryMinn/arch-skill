@@ -2,6 +2,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ColumnDef } from "@tanstack/react-table";
 
 import ColumnHeader from "@/components/shared/table/column-header.client";
+import { cn } from "@/lib/utils";
 import { UserAvatar } from "@/modules/user/components/user-avatar.client";
 import { CustomTransactions, IPropertyTransaction } from "@/types/transaction";
 import { UserI } from "@/types/user";
@@ -46,9 +47,16 @@ export const useTransactionColumn: () => ColumnDef<CustomTransactions>[] =
                   {row.original.transactionId}
                 </p>
               </div>
-              <p className="text-[12px] text-muted-foreground">
-                {row.original.customerName}
-              </p>
+              <div
+                className={cn(
+                  " text-xs font-semibold px-2 py-1  w-fit rounded-full mt-2",
+                  row.original.propertyTransaction.plan == "PREMIUM"
+                    ? "text-yellow-600 bg-yellow-300/20"
+                    : "text-purple-600 bg-purple-300/20"
+                )}
+              >
+                {row.original.propertyTransaction.plan}
+              </div>
             </div>
           </div>
         ),
@@ -117,8 +125,8 @@ export const useTransactionColumn: () => ColumnDef<CustomTransactions>[] =
                   <p className="font-medium text-sm">
                     {propertyTransaction.property?.title}
                   </p>
-                  <p className="text-[12px] text-muted-foreground capitalize">
-                    {propertyTransaction.plan?.toLowerCase()}
+                  <p className="text-[12px] text-muted-foreground capitalize truncate">
+                    {propertyTransaction.property?.description}
                   </p>
                 </div>
               ) : (
