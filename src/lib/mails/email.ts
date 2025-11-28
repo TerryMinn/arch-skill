@@ -1,5 +1,5 @@
 "use server";
-import { Resend } from "resend";
+import {Resend} from "resend";
 
 const resend = new Resend(process.env.MAIL_RESEND_API);
 
@@ -10,7 +10,7 @@ type EmailPayloadType = {
 };
 export const sendEmail = async (payload: EmailPayloadType) => {
   const { data, error } = await resend.emails.send({
-    from: "Hinthar Property <no-reply@fullstackempire.com>",
+    from: `Hinthar Property <${process.env.MAIL_ENDPOINT}>`,
     to: payload.to,
     subject: payload.subject,
     html: payload.text,
