@@ -52,7 +52,7 @@ export const useTransactionColumn: () => ColumnDef<CustomTransactions>[] =
                   " text-xs font-semibold px-2 py-1  w-fit rounded-full mt-2",
                   row.original.propertyTransaction.plan == "PREMIUM"
                     ? "text-yellow-600 bg-yellow-300/20"
-                    : "text-purple-600 bg-purple-300/20"
+                    : "text-green-600 bg-green-300/20"
                 )}
               >
                 {row.original.propertyTransaction.plan}
@@ -122,7 +122,7 @@ export const useTransactionColumn: () => ColumnDef<CustomTransactions>[] =
             <div className="w-48">
               {propertyTransaction ? (
                 <div>
-                  <p className="font-medium text-sm">
+                  <p className="font-medium text-sm truncate">
                     {propertyTransaction.property?.title}
                   </p>
                   <p className="text-[12px] text-muted-foreground capitalize truncate">

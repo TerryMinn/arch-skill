@@ -1,29 +1,38 @@
-import {getJWTToken} from "@/actions/token.actions";
+import { getJWTToken } from "@/actions/token.actions";
 import ColumnHeader from "@/components/shared/table/column-header.client";
-import {Badge} from "@/components/ui/badge";
-import {Button} from "@/components/ui/button";
-import {Checkbox} from "@/components/ui/checkbox";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuGroup,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {BED_BATH_ROOMS, FURNISH_TYPE} from "@/constants/properties";
-import {Properties, PropertyType} from "@/generated/prisma";
-import {getOrdinalSuffix} from "@/lib/utils";
-import {UserAvatar} from "@/modules/user/components/user-avatar.client";
-import {CustomPropertyType, PropertyWithPropertyType} from "@/types/property";
-import {UserI} from "@/types/user";
-import {ColumnDef} from "@tanstack/react-table";
-import {Ban, Bath, Bed, Clock, Eye, MoreHorizontal, Phone, Wand,} from "lucide-react";
-import {useTranslations} from "next-intl";
-import {toast} from "sonner";
+import { BED_BATH_ROOMS, FURNISH_TYPE } from "@/constants/properties";
+import { Properties, PropertyType } from "@/generated/prisma";
+import { getOrdinalSuffix } from "@/lib/utils";
+import { UserAvatar } from "@/modules/user/components/user-avatar.client";
+import { CustomPropertyType, PropertyWithPropertyType } from "@/types/property";
+import { UserI } from "@/types/user";
+import { ColumnDef } from "@tanstack/react-table";
+import {
+  Ban,
+  Bath,
+  Bed,
+  Clock,
+  Eye,
+  MoreHorizontal,
+  Phone,
+  Wand,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import StatusBadge from "../../../components/shared/status-badge";
-import {usePropertyStore} from "../stores/use-property-store";
+import { usePropertyStore } from "../stores/use-property-store";
 
 export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
   const { setToApprove, setToReject, setToViewPayment } = usePropertyStore();
@@ -81,9 +90,9 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
     {
       accessorKey: "title",
       cell: ({ row }) => (
-        <div>
+        <div className="max-w-[200px]">
           <div className="flex items-center gap-2">
-            <p className="font-medium">{row.original.title}</p>
+            <p className="font-medium truncate">{row.original.title}</p>
           </div>
           <p className="text-[12px] text-muted-foreground capitalize">
             {FURNISH_TYPE[row.original.furnish].toLowerCase()}

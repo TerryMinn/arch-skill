@@ -63,8 +63,8 @@ export function LatestPropertiesList({ data }: RecentSalesProps) {
               </AvatarFallback>
             </Avatar>
             <div className="flex flex-1 flex-wrap items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-sm leading-none font-medium">
+              <div className="space-y-1 w-[70%]">
+                <p className="text-sm leading-none font-medium truncate">
                   {property.title}
                 </p>
                 <p className="text-muted-foreground text-sm">
