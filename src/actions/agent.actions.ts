@@ -7,11 +7,11 @@ import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
 import agentApprovalTemplate from "@/lib/mails/agent-approval-template";
 import agentRejectionTemplate from "@/lib/mails/agent-rejection-template";
+import { sendEmail } from "@/lib/mails/email";
 import { ActionState, PaginationQuery } from "@/types";
 import { CreateAgentSchema, CreateAgentType } from "@/types/agent";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
-import { sendEmail } from "./email.actions";
 
 export const getAgentsAction = async ({
   limit = 10,

@@ -47,7 +47,29 @@
     "setting": "Setting",
     "account": "Account",
     "appearances": "Appearances",
+    "transactions": "Transactions",
+
     "helpCenter": "Help Center"
+  },
+  "Transactions": {
+    "title": "Transactions",
+    "description": "View your transactions",
+
+    "Table": {
+      "transactionId": "Transaction ID",
+      "amount": "Amount",
+      "customer": "Customer",
+      "paymentSystem": "Payment System",
+      "property": "Property",
+      "document": "Document",
+      "createdBy": "Created By",
+      "createdDate": "Created Date"
+    },
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    }
   },
   "Dashboard": {
     "overview": "Overview",
@@ -260,8 +282,8 @@
   "PaymentSystems": {
     "title": "Payment Systems",
     "description": "Manage your payment informations here.",
-    "paymentSystem": "Payment System",
     "Table": {
+      "paymentSystem": "Payment System",
       "accountNumber": "Account Number",
       "accountName": "Account Name",
       "qrCode": "QR Code",
@@ -278,6 +300,8 @@
       "createTitle": "Add New Payment System",
       "createDescription": "Create new payment system here. Click save when you're done.",
       "name": "Name",
+      "accountNumber": "Account Number",
+      "accountName": "Account Name",
       "placeholders": {
         "name": "Your Preferred Payment Method Name",
         "accountName": "Your Payment Method Account Name",
@@ -288,12 +312,12 @@
       "uploadDescription": "Drag & drop or click to upload",
       "imageRequirements": "JPG, JPEG or PNG (max 15MB)",
       "confirmInfo": "Please confirm all the information are correct.",
-      "createButton": "Add Payment System"
+      "createButton": "Add Payment System",
+      "editTitle": "Edit Payment System",
+      "editDescription": "Edit the information of the payment system. Click save when you're done.",
+      "editButton": "Update Payment System"
     },
-    "deleteConfirmation": "Are you sure you want to delete the payment system {name}? This action cannot be undone.",
-    "editTitle": "Edit Payment System",
-    "editDescription": "Edit the information of the payment system. Click save when you're done.",
-    "editButton": "Update Payment System"
+    "deleteConfirmation": "Are you sure you want to delete the payment system {name}? This action cannot be undone."
   },
 
   "Settings": {
