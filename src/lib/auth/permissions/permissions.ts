@@ -4,7 +4,7 @@ import { adminAc, defaultStatements } from "better-auth/plugins/admin/access";
 export const statement = {
   ...defaultStatements,
   agent: ["create", "update", "delete", "approve", "reject"],
-  property: ["change-status"],
+  property: ["change-status", "soft-delete", "restore", "delete"],
   paymentSystem: ["create", "update", "delete"],
 } as const;
 
@@ -12,7 +12,7 @@ export const ac = createAccessControl(statement);
 
 export const adminRole = ac.newRole({
   agent: ["create", "update", "delete", "approve", "reject"],
-  property: ["change-status"],
+  property: ["change-status", "soft-delete", "restore", "delete"],
   paymentSystem: ["create", "update", "delete"],
   ...adminAc.statements,
 });

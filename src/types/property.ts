@@ -32,4 +32,4 @@ export interface PropertyWithPropertyType extends Properties {
   propertyType: PropertyType;
 }
 
-export type PropertyListingType = "LISTING" | "PENDING";
+export type PropertyListingType = "LISTING" | "PENDING" | "TRASH";

@@ -16,7 +16,11 @@ import { BED_BATH_ROOMS, FURNISH_TYPE } from "@/constants/properties";
 import { Properties, PropertyType } from "@/generated/prisma";
 import { getOrdinalSuffix } from "@/lib/utils";
 import { UserAvatar } from "@/modules/user/components/user-avatar.client";
-import { CustomPropertyType, PropertyWithPropertyType } from "@/types/property";
+import {
+  CustomPropertyType,
+  PropertyListingType,
+  PropertyWithPropertyType,
+} from "@/types/property";
 import { UserI } from "@/types/user";
 import { ColumnDef } from "@tanstack/react-table";
 import {
@@ -27,6 +31,8 @@ import {
   Eye,
   MoreHorizontal,
   Phone,
+  RefreshCcw,
+  Trash,
   Wand,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -34,8 +40,19 @@ import { toast } from "sonner";
 import StatusBadge from "../../../components/shared/status-badge";
 import { usePropertyStore } from "../stores/use-property-store";
 
-export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
-  const { setToApprove, setToReject, setToViewPayment } = usePropertyStore();
+export const usePropertyColumns: ({
+  listType,
+}: {
+  listType: PropertyListingType;
+}) => ColumnDef<Properties>[] = ({ listType }) => {
+  const {
+    setToApprove,
+    setToReject,
+    setToViewPayment,
+    setToSoftDelete,
+    setToRestore,
+    setToDelete,
+  } = usePropertyStore();
 
   const t = useTranslations("Properties");
 
@@ -285,57 +302,101 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>{t("Status.title")}</DropdownMenuLabel>
-                {(row.original.status == "PENDING" ||
-                  row.original.status == "REJECTED") && (
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem
-                      data-test-id={"status"}
-                      onClick={() => setToApprove(row.original)}
-                    >
-                      <Wand className="mr-2 h-4 w-4" />
-                      <span>{t("Status.approve")}</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                )}
-                {(row.original.status == "PENDING" ||
-                  row.original.status == "APPROVED") && (
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem
-                      data-test-id={"reject"}
-                      onClick={() => setToReject(row.original)}
-                    >
-                      <Ban className="mr-2 h-4 w-4" />
-                      <span>{t("Status.reject")}</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                )}
-                <DropdownMenuSeparator />
-                <DropdownMenuLabel>{t("Payment.title")}</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("Actions.title")}</DropdownMenuLabel>
                 <DropdownMenuGroup>
-                  <DropdownMenuItem
-                    data-test-id={"payment-view"}
-                    onClick={() =>
-                      setToViewPayment(row.original as CustomPropertyType)
-                    }
-                  >
-                    <Eye className="mr-2 h-4 w-4" />
-                    <span>{t("Payment.view")}</span>
-                  </DropdownMenuItem>
+                  {listType == "TRASH" ? (
+                    <>
+                      <DropdownMenuItem
+                        data-test-id={"restore"}
+                        onClick={() =>
+                          setToRestore(row.original as CustomPropertyType)
+                        }
+                      >
+                        <RefreshCcw className="mr-2 h-4 w-4" />
+                        <span>{t("Actions.restore")}</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        data-test-id={"delete"}
+                        onClick={() =>
+                          setToDelete(row.original as CustomPropertyType)
+                        }
+                      >
+                        <Trash className="mr-2 h-4 w-4" />
+                        <span>{t("Actions.delete")}</span>
+                      </DropdownMenuItem>
+                    </>
+                  ) : (
+                    <DropdownMenuItem
+                      data-test-id={"soft-delete"}
+                      onClick={() =>
+                        setToSoftDelete(row.original as CustomPropertyType)
+                      }
+                    >
+                      <Trash className="mr-2 h-4 w-4" />
+                      <span>{t("Actions.moveToTrash")}</span>
+                    </DropdownMenuItem>
+                  )}
                 </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuLabel>{t("Detail.title")}</DropdownMenuLabel>
-                <DropdownMenuGroup>
-                  <DropdownMenuItem
-                    data-test-id={"detail-view"}
-                    onClick={async () => {
-                      await redirectToCustomerPortal(row.original.id as string);
-                    }}
-                  >
-                    <Eye className="mr-2 h-4 w-4" />
-                    <span>{t("Detail.view")}</span>
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
+
+                {listType !== "TRASH" && (
+                  <>
+                    <DropdownMenuSeparator />
+
+                    <DropdownMenuLabel>{t("Status.title")}</DropdownMenuLabel>
+                    {(row.original.status == "PENDING" ||
+                      row.original.status == "REJECTED") && (
+                      <DropdownMenuGroup>
+                        <DropdownMenuItem
+                          data-test-id={"status"}
+                          onClick={() => setToApprove(row.original)}
+                        >
+                          <Wand className="mr-2 h-4 w-4" />
+                          <span>{t("Status.approve")}</span>
+                        </DropdownMenuItem>
+                      </DropdownMenuGroup>
+                    )}
+                    {(row.original.status == "PENDING" ||
+                      row.original.status == "APPROVED") && (
+                      <DropdownMenuGroup>
+                        <DropdownMenuItem
+                          data-test-id={"reject"}
+                          onClick={() => setToReject(row.original)}
+                        >
+                          <Ban className="mr-2 h-4 w-4" />
+                          <span>{t("Status.reject")}</span>
+                        </DropdownMenuItem>
+                      </DropdownMenuGroup>
+                    )}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel>{t("Payment.title")}</DropdownMenuLabel>
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem
+                        data-test-id={"payment-view"}
+                        onClick={() =>
+                          setToViewPayment(row.original as CustomPropertyType)
+                        }
+                      >
+                        <Eye className="mr-2 h-4 w-4" />
+                        <span>{t("Payment.view")}</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel>{t("Detail.title")}</DropdownMenuLabel>
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem
+                        data-test-id={"detail-view"}
+                        onClick={async () => {
+                          await redirectToCustomerPortal(
+                            row.original.id as string
+                          );
+                        }}
+                      >
+                        <Eye className="mr-2 h-4 w-4" />
+                        <span>{t("Detail.view")}</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

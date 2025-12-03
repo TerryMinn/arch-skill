@@ -13,7 +13,7 @@ const Properties = () => {
     <div className="w-full h-full ">
       <SideBarHeader />
       <SectionHeader title={t("title")} des={t("description")}>
-        <PropertyMutate isPending={true} />
+        <PropertyMutate listType={"PENDING"} />
       </SectionHeader>
       <Suspense fallback={<UserTableLoader />}>
         <PropertyList listType={"PENDING"} />
