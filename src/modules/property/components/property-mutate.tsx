@@ -3,7 +3,7 @@
 import { exportPropertiesAction } from "@/actions/property.actions";
 import { Sheet, SheetContent, SheetHeader } from "@/components/ui/sheet";
 import { PropertyListingType } from "@/types/property";
-import { DownloadIcon, Trash } from "lucide-react";
+import { ChevronLeft, DownloadIcon, Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -48,7 +48,7 @@ const PropertyMutate = ({ listType }: { listType: PropertyListingType }) => {
     <>
       <Sheet open={false}>
         <div className="flex items-center gap-5">
-          {listType !== "TRASH" && (
+          {listType !== "TRASH" ? (
             <>
               <Button
                 variant={"outline"}
@@ -78,6 +78,17 @@ const PropertyMutate = ({ listType }: { listType: PropertyListingType }) => {
                 {t("trash")}
               </Button>
             </>
+          ) : (
+            <Button
+              variant={"outline"}
+              className="flex items-center gap-2"
+              onClick={() => {
+                router.back();
+              }}
+            >
+              <ChevronLeft className="h-4 w-4" />
+              {t("back")}
+            </Button>
           )}
         </div>
         <SheetContent>

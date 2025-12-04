@@ -24,7 +24,8 @@
     "rejected": "Rejected",
     "approved": "Approved",
     "noResults": "No results found",
-    "trash": "Trash"
+    "trash": "Trash",
+    "back": "Back"
   },
   "Login": {
     "title": "Admin Login",
@@ -289,7 +290,7 @@
     "approveConfirmation": "Are you sure you want to approve this property?",
     "softDeleteConfirmation": "Are you sure you want to move the property to trash?",
     "restoreConfirmation": " Are you sure you want to restore the property?",
-    "deleteConfirmat": "Are you sure you want to delete permanently this property?"
+    "deleteConfirmation": "Are you sure you want to delete permanently this property?"
   },
   "PaymentSystems": {
     "title": "Payment Systems",
