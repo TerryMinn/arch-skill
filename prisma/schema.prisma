@@ -141,7 +141,7 @@ model Region {
   RegionalProperties PropertyRegions[] @relation("Region")
   CityProperties     PropertyRegions[] @relation("City")
   AgentRegions       AgentRegions[]
-  parent             Region?           @relation("RegionHierarchy", fields: [parentId], references: [id])
+  parent             Region?           @relation("RegionHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
   children           Region[]          @relation("RegionHierarchy")
 
   @@index([slug])
@@ -155,8 +155,8 @@ model AgentRegions {
   regionId  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  agent     Agent    @relation(fields: [agentId], references: [id])
-  region    Region   @relation(fields: [regionId], references: [id])
+  agent     Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  region    Region   @relation(fields: [regionId], references: [id], onDelete: Cascade)
 
   @@index([agentId])
   @@index([regionId])
@@ -169,8 +169,8 @@ model AgentPropertyTypes {
   propertyTypeId String
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
-  agent          Agent        @relation(fields: [agentId], references: [id])
-  propertyType   PropertyType @relation(fields: [propertyTypeId], references: [id])
+  agent          Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  propertyType   PropertyType @relation(fields: [propertyTypeId], references: [id], onDelete: Cascade)
 
   @@index([agentId])
   @@index([propertyTypeId])
@@ -185,8 +185,8 @@ model PropertyRegions {
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   properties   Properties?
-  region       Region      @relation("Region", fields: [regionId], references: [id])
-  townShip     Region      @relation("City", fields: [townShipId], references: [id])
+  region       Region      @relation("Region", fields: [regionId], references: [id], onDelete: Cascade)
+  townShip     Region      @relation("City", fields: [townShipId], references: [id], onDelete: Cascade)
 
   @@index([regionId])
   @@index([townShipId])
@@ -211,7 +211,7 @@ model PropertyPrices {
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
   property      Properties?
-  paymentPlan   PaymentPlan @relation(fields: [paymentPlanId], references: [id])
+  paymentPlan   PaymentPlan @relation(fields: [paymentPlanId], references: [id], onDelete: Cascade)
 
   @@index([price])
   @@index([priceRange])
@@ -226,7 +226,7 @@ model PropertyImages {
   propertyId String
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
-  property   Properties @relation(fields: [propertyId], references: [id])
+  property   Properties @relation(fields: [propertyId], references: [id], onDelete: Cascade)
 
   @@index([propertyId])
   @@index([isCover])
@@ -265,9 +265,9 @@ model Properties {
   createdAt           DateTime               @default(now())
   updatedAt           DateTime               @updatedAt
   createdBy           User                   @relation("PropertyCreaterRelation", fields: [createdById], references: [id], onDelete: Cascade)
-  propertyPrice       PropertyPrices         @relation(fields: [propertyPriceId], references: [id])
-  propertyRegion      PropertyRegions        @relation(fields: [propertyRegionId], references: [id])
-  propertyType        PropertyType           @relation(fields: [propertyTypeId], references: [id])
+  propertyPrice       PropertyPrices         @relation(fields: [propertyPriceId], references: [id], onDelete: Cascade)
+  propertyRegion      PropertyRegions        @relation(fields: [propertyRegionId], references: [id], onDelete: Cascade)
+  propertyType        PropertyType           @relation(fields: [propertyTypeId], references: [id], onDelete: Cascade)
   propertyImages      PropertyImages[]
   propertyTransaction PropertyTransacations?
   savedProperty       SavedProperty[]
@@ -289,8 +289,8 @@ model Comment {
   createdAt  DateTime   @default(now())
   isNew      Boolean    @default(true)
   updatedAt  DateTime   @updatedAt
-  user       User       @relation(fields: [userId], references: [id])
-  property   Properties @relation(fields: [propertyId], references: [id])
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Properties @relation(fields: [propertyId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@index([propertyId])
@@ -302,8 +302,8 @@ model SavedProperty {
   saveUserId String
   propertyId String
   createdAt  DateTime   @default(now())
-  property   Properties @relation(fields: [propertyId], references: [id])
-  user       User       @relation(fields: [saveUserId], references: [id])
+  property   Properties @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [saveUserId], references: [id], onDelete: Cascade)
 
   @@index([saveUserId])
   @@index([propertyId])
@@ -322,8 +322,8 @@ model Transactions {
   updatedAt           DateTime               @updatedAt
   paymentSystemId     String
   propertyTransaction PropertyTransacations?
-  user                User                   @relation(fields: [createdBy], references: [id])
-  paymentSystem       PaymentSystem          @relation(fields: [paymentSystemId], references: [id])
+  user                User                   @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+  paymentSystem       PaymentSystem          @relation(fields: [paymentSystemId], references: [id], onDelete: Cascade)
 
   @@index([createdBy])
   @@map("transactions")
@@ -336,8 +336,8 @@ model PropertyTransacations {
   transactionId String          @unique
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
-  property      Properties      @relation(fields: [propertyId], references: [id])
-  transaction   Transactions    @relation(fields: [transactionId], references: [id])
+  property      Properties      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  transaction   Transactions    @relation(fields: [transactionId], references: [id], onDelete: Cascade)
 
   @@index([propertyId])
   @@map("property_transacations")

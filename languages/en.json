@@ -23,7 +23,9 @@
     "pending": "Pending",
     "rejected": "Rejected",
     "approved": "Approved",
-    "noResults": "No results found"
+    "noResults": "No results found",
+    "trash": "Trash",
+    "back": "Back"
   },
   "Login": {
     "title": "Admin Login",
@@ -237,6 +239,8 @@
   "Properties": {
     "title": "Properties",
     "description": "Manage your properties and their informations here.",
+    "trashTitle": "Deleted Properties",
+    "trashDescription": "Manage your deleted properties here.",
     "Table": {
       "property": "Property",
       "type": "Type",
@@ -247,6 +251,12 @@
       "status": "Status",
       "facilities": "Facilities",
       "createdBy": "Created By"
+    },
+    "Actions": {
+      "title": "Actions",
+      "delete": "Delete",
+      "restore": "Restore",
+      "moveToTrash": "Move To Trash"
     },
     "Payment": {
       "title": "Payment",
@@ -277,7 +287,10 @@
     },
 
     "rejectConfirmation": "Are you sure you want to reject this property?",
-    "approveConfirmation": "Are you sure you want to approve this property?"
+    "approveConfirmation": "Are you sure you want to approve this property?",
+    "softDeleteConfirmation": "Are you sure you want to move the property to trash?",
+    "restoreConfirmation": " Are you sure you want to restore the property?",
+    "deleteConfirmation": "Are you sure you want to delete permanently this property?"
   },
   "PaymentSystems": {
     "title": "Payment Systems",

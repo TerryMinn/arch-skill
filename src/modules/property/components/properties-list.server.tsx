@@ -1,4 +1,7 @@
-import { getPropertiesAction } from "@/actions/property.actions";
+import {
+  getDeletedPropertiesAction,
+  getPropertiesAction,
+} from "@/actions/property.actions";
 import { cn } from "@/lib/utils";
 import { PropertyListingType } from "@/types/property";
 import {
@@ -18,8 +21,10 @@ const PropertyList = async ({
   await queryClient.prefetchQuery({
     queryKey: ["property", listType, {}],
     queryFn: async () => {
-      const res = await getPropertiesAction({}, listType == "PENDING");
-      return res;
+      if (listType === "TRASH") {
+        return getDeletedPropertiesAction({});
+      }
+      return getPropertiesAction({}, listType === "PENDING");
     },
   });
 
