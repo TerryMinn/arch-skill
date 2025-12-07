@@ -1,5 +1,6 @@
 import { NavGroupType } from "@/types";
 import {
+  BuildingIcon,
   CircleDotIcon,
   DollarSign,
   HelpCircleIcon,
@@ -59,6 +60,12 @@ export const NavItems: NavGroupType[] = [
             url: "/dashboard/properties/pending",
             icon: CircleDotIcon,
             intl: "pending",
+          },
+          {
+            title: "Property Types",
+            url: "/dashboard/properties/types",
+            icon: BuildingIcon,
+            intl: "propertyTypes",
           },
         ],
         intl: "properties",

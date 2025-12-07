@@ -54,7 +54,7 @@ const PropertyMutate = ({ listType }: { listType: PropertyListingType }) => {
                 variant={"outline"}
                 onClick={handleExport}
                 disabled={isExporting}
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 cursor-pointer"
               >
                 {isExporting ? (
                   <>
@@ -68,8 +68,8 @@ const PropertyMutate = ({ listType }: { listType: PropertyListingType }) => {
                 )}
               </Button>
               <Button
-                variant={"outline"}
-                className="flex items-center gap-2"
+                variant={"destructive"}
+                className="flex items-center gap-2 cursor-pointer"
                 onClick={() => {
                   router.push("/dashboard/properties/trash");
                 }}
@@ -81,7 +81,7 @@ const PropertyMutate = ({ listType }: { listType: PropertyListingType }) => {
           ) : (
             <Button
               variant={"outline"}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 cursor-pointer"
               onClick={() => {
                 router.back();
               }}
