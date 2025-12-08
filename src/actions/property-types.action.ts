@@ -28,7 +28,7 @@ export const getPropertyTypesAction = async ({
     },
   });
 
-  const [properties, total] = await Promise.all([
+  const [propertyTypes, total] = await Promise.all([
     db.propertyType.findMany({
       where: {
         AND: [...filters],
@@ -38,9 +38,14 @@ export const getPropertyTypesAction = async ({
       orderBy: {
         [sort_by as string]: sort_dir,
       },
-      //   include: {
-      //     createdBy: true,
-      //   },
+      include: {
+        _count: {
+          select: {
+            Properties: true,
+            AgentPropertyTypes: true,
+          },
+        },
+      },
     }),
     db.propertyType.count({
       where: {
@@ -49,8 +54,17 @@ export const getPropertyTypesAction = async ({
     }),
   ]);
 
+  // Transform data to include isDeleteAble field
+  const propertyTypesWithDeleteStatus = propertyTypes.map((propertyType) => {
+    const { _count, ...rest } = propertyType;
+    return {
+      ...rest,
+      isDeleteAble: _count.Properties === 0 && _count.AgentPropertyTypes === 0,
+    };
+  });
+
   const result = {
-    data: properties,
+    data: propertyTypesWithDeleteStatus,
     pagination: {
       currentPage: page,
       limit,

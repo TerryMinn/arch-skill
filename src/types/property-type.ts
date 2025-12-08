@@ -1,8 +1,12 @@
 import { PropertyType } from "@/generated/prisma";
 import * as z from "zod";
 
+export interface PropertyTypeWithDelete extends PropertyType {
+  isDeleteAble?: boolean;
+}
+
 export interface ResponsePropertyType {
-  data: PropertyType[];
+  data: PropertyTypeWithDelete[];
   pagination: {
     currentPage: number;
     limit: number;
