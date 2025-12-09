@@ -31,6 +31,7 @@ model User {
   sessions              Session[]
   transactions          Transactions[]
   Comment               Comment[]
+  propertyTypes         PropertyType[]
 
   @@index([createdAt])
   @@index([updatedAt])
@@ -126,6 +127,9 @@ model PropertyType {
   updatedAt          DateTime             @updatedAt
   Properties         Properties[]
   AgentPropertyTypes AgentPropertyTypes[]
+
+  createdById String
+  createdBy   User   @relation(fields: [createdById], references: [id], onDelete: Cascade)
 
   @@index([slug])
   @@map("property_types")

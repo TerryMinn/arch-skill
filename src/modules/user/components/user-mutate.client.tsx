@@ -19,7 +19,6 @@ const UserMutate = () => {
   const [isExporting, setIsExporting] = useState(false);
   const t = useTranslations();
 
-  // In your component
   const handleExport = async () => {
     try {
       setIsExporting(true);

@@ -3,7 +3,7 @@
 import { exportPropertiesAction } from "@/actions/property.actions";
 import { Sheet, SheetContent, SheetHeader } from "@/components/ui/sheet";
 import { PropertyListingType } from "@/types/property";
-import { ChevronLeft, DownloadIcon, Trash } from "lucide-react";
+import { Building, ChevronLeft, DownloadIcon, Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -54,7 +54,7 @@ const PropertyMutate = ({ listType }: { listType: PropertyListingType }) => {
                 variant={"outline"}
                 onClick={handleExport}
                 disabled={isExporting}
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 cursor-pointer"
               >
                 {isExporting ? (
                   <>
@@ -68,8 +68,8 @@ const PropertyMutate = ({ listType }: { listType: PropertyListingType }) => {
                 )}
               </Button>
               <Button
-                variant={"outline"}
-                className="flex items-center gap-2"
+                variant={"destructive"}
+                className="flex items-center gap-2 cursor-pointer"
                 onClick={() => {
                   router.push("/dashboard/properties/trash");
                 }}
@@ -77,11 +77,20 @@ const PropertyMutate = ({ listType }: { listType: PropertyListingType }) => {
                 <Trash className="h-4 w-4" />
                 {t("trash")}
               </Button>
+              <Button
+                className="flex items-center gap-2 cursor-pointer"
+                onClick={() => {
+                  router.push("/dashboard/properties/types");
+                }}
+              >
+                <Building className="h-4 w-4" />
+                {t("propertyTypes")}
+              </Button>
             </>
           ) : (
             <Button
               variant={"outline"}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 cursor-pointer"
               onClick={() => {
                 router.back();
               }}
