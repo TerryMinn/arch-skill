@@ -25,7 +25,8 @@
     "approved": "Approved",
     "noResults": "No results found",
     "trash": "Trash",
-    "back": "Back"
+    "back": "Back",
+    "propertyTypes": "Property Types"
   },
   "Login": {
     "title": "Admin Login",
@@ -45,7 +46,6 @@
     "listing": "Listing",
     "pending": "Pending",
     "paymentSystems": "Payment Systems",
-    "propertyTypes": "Property Types",
     "other": "Other",
     "setting": "Setting",
     "account": "Account",

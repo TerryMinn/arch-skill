@@ -154,6 +154,8 @@ export const usePropertyTypeMutate = ({
                 id: preData.data.length + 1,
                 createdAt: new Date(),
                 updatedAt: new Date(),
+                createdBy: session?.user,
+                createdById: session?.user?.id,
               },
               ...preData.data,
             ],

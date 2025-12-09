@@ -1,8 +1,9 @@
-import { PropertyType } from "@/generated/prisma";
+import { PropertyType, User } from "@/generated/prisma";
 import * as z from "zod";
 
 export interface PropertyTypeWithDelete extends PropertyType {
   isDeleteAble?: boolean;
+  createdBy: User;
 }
 
 export interface ResponsePropertyType {

@@ -45,6 +45,7 @@ export const getPropertyTypesAction = async ({
             AgentPropertyTypes: true,
           },
         },
+        createdBy: true,
       },
     }),
     db.propertyType.count({
@@ -122,6 +123,7 @@ export const createPropertyTypeAction = async (
           .replace(/^-+/, "") // Trim dashes from start
           .replace(/-+$/, "") // Trim dashes from end
           .trim(),
+        createdById: session.user.id,
       },
     });
 

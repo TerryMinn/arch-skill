@@ -12,6 +12,8 @@ import { Edit, MoreHorizontal, Trash } from "lucide-react";
 
 import ColumnHeader from "@/components/shared/table/column-header.client";
 import { Button } from "@/components/ui/button";
+import { User } from "@/generated/prisma";
+import { UserAvatar } from "@/modules/user/components/user-avatar.client";
 import { PropertyTypeWithDelete } from "@/types/property-type";
 import { useTranslations } from "next-intl";
 import { usePropertyTypeStore } from "../stores/use-property-type-store";
@@ -62,42 +64,42 @@ export const usePropertyTypeColumn: () => ColumnDef<PropertyTypeWithDelete>[] =
         ),
       },
 
-      // {
-      //   accessorKey: "createdBy",
-      //   cell: (info) => {
-      //     const createdBy = info.getValue() as UserI;
-      //     const createdAt = info.row.original.createdAt;
+      {
+        accessorKey: "createdBy",
+        cell: (info) => {
+          const createdBy = info.getValue() as User;
+          const createdAt = info.row.original.createdAt;
 
-      //     return (
-      //       <div className="flex items-center gap-2 w-64">
-      //         <UserAvatar user={createdBy} />
-      //         <div className="min-w-0 flex-1">
-      //           <div className="flex items-center gap-2">
-      //             <p className="font-medium text-sm truncate">
-      //               {createdBy?.name}
-      //             </p>
-      //           </div>
+          return (
+            <div className="flex items-center gap-2 w-64">
+              <UserAvatar user={createdBy} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <p className="font-medium text-sm truncate">
+                    {createdBy?.name}
+                  </p>
+                </div>
 
-      //           <p className="text-[11px] text-muted-foreground mt-0.5">
-      //             {createdAt
-      //               ? new Date(createdAt).toLocaleString("en-US", {
-      //                   month: "short",
-      //                   day: "numeric",
-      //                   year: "numeric",
-      //                   hour: "numeric",
-      //                   minute: "2-digit",
-      //                   hour12: true,
-      //                 })
-      //               : "N/A"}
-      //           </p>
-      //         </div>
-      //       </div>
-      //     );
-      //   },
-      //   header: ({ column }) => (
-      //     <ColumnHeader column={column} title={t("Table.createdBy")} />
-      //   ),
-      // },
+                <p className="text-[11px] text-muted-foreground mt-0.5">
+                  {createdAt
+                    ? new Date(createdAt).toLocaleString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                        hour: "numeric",
+                        minute: "2-digit",
+                        hour12: true,
+                      })
+                    : "N/A"}
+                </p>
+              </div>
+            </div>
+          );
+        },
+        header: ({ column }) => (
+          <ColumnHeader column={column} title={t("Table.createdBy")} />
+        ),
+      },
       {
         accessorKey: "updatedAt",
         cell: (info) => {
