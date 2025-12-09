@@ -23,7 +23,10 @@
     "pending": "Pending",
     "rejected": "Rejected",
     "approved": "Approved",
-    "noResults": "No results found"
+    "noResults": "No results found",
+    "trash": "Trash",
+    "back": "Back",
+    "propertyTypes": "Property Types"
   },
   "Login": {
     "title": "Admin Login",
@@ -237,6 +240,8 @@
   "Properties": {
     "title": "Properties",
     "description": "Manage your properties and their informations here.",
+    "trashTitle": "Deleted Properties",
+    "trashDescription": "Manage your deleted properties here.",
     "Table": {
       "property": "Property",
       "type": "Type",
@@ -247,6 +252,12 @@
       "status": "Status",
       "facilities": "Facilities",
       "createdBy": "Created By"
+    },
+    "Actions": {
+      "title": "Actions",
+      "delete": "Delete",
+      "restore": "Restore",
+      "moveToTrash": "Move To Trash"
     },
     "Payment": {
       "title": "Payment",
@@ -277,7 +288,40 @@
     },
 
     "rejectConfirmation": "Are you sure you want to reject this property?",
-    "approveConfirmation": "Are you sure you want to approve this property?"
+    "approveConfirmation": "Are you sure you want to approve this property?",
+    "softDeleteConfirmation": "Are you sure you want to move the property to trash?",
+    "restoreConfirmation": " Are you sure you want to restore the property?",
+    "deleteConfirmation": "Are you sure you want to delete permanently this property?"
+  },
+  "PropertyTypes": {
+    "title": "Property Types",
+    "description": "Manage your property types here.",
+    "Table": {
+      "name": "Name",
+      "createdBy": "Created By",
+      "updatedDate": "Updated Date",
+      "addNew": "Add New"
+    },
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "Mutations": {
+      "createTitle": "Add New Property Type",
+      "createDescription": "Create new property type here. Click save when you're done.",
+      "name": "Name",
+      "placeholders": {
+        "name": "Your Preferred Property Type Name"
+      },
+      "confirmInfo": "Please confirm all the information are correct.",
+      "createButton": "Add Property Type",
+      "editTitle": "Edit Property Type",
+      "editDescription": "Edit the information of the property type. Click save when you're done.",
+      "editButton": "Update Property Type"
+    },
+    "deleteConfirmation": "Are you sure you want to delete the property type {name}? This action cannot be undone.",
+    "deleteWarningText": "You can't delete the property type {name} as it has other related data"
   },
   "PaymentSystems": {
     "title": "Payment Systems",

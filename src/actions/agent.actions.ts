@@ -351,10 +351,35 @@ export const deleteAgentAction = async (
     if (!hasPermission.success) {
       throw new Error("You don't have access to delete the agent");
     }
-    await db.agent.delete({
-      where: {
-        id: agentId,
-      },
+
+    await db.$transaction(async (tx) => {
+      const agent = await tx.agent.findUnique({
+        where: {
+          id: agentId,
+        },
+        select: {
+          userId: true,
+        },
+      });
+
+      if (!agent) {
+        throw new Error("Agent not found");
+      }
+
+      await tx.user.update({
+        where: {
+          id: agent.userId,
+        },
+        data: {
+          isAgent: false,
+        },
+      });
+
+      await tx.agent.delete({
+        where: {
+          id: agentId,
+        },
+      });
     });
 
     revalidatePath("/dashboard/agents");
