@@ -150,7 +150,7 @@ export const usePaymentSystemMutate = ({
   }, [state]);
 
   const onSubmit = async (data: AddNewPaymentSystemType) => {
-    const previousData = queryClient.getQueryData(["payment-system", {}]);
+    const previousData = queryClient.getQueryData(["payment-system", query]);
 
     try {
       const form = new FormData();
@@ -268,7 +268,7 @@ export const useEditPaymentSystemMutation = ({
   }, [state]);
 
   const onSubmit = async (data: UpdatePaymentSystemType) => {
-    const previousData = queryClient.getQueryData(["payment-system", {}]);
+    const previousData = queryClient.getQueryData(["payment-system", query]);
 
     try {
       const form = new FormData();
@@ -341,7 +341,7 @@ export const useDeletePaymentSystemMutation = ({
   useToast({ state });
 
   const onSubmit = async () => {
-    const previousData = queryClient.getQueryData(["payment-system", {}]);
+    const previousData = queryClient.getQueryData(["payment-system", query]);
 
     try {
       queryClient.setQueryData(

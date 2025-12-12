@@ -8,6 +8,7 @@ export async function PropertiesFactorys(
   const propertiesType = propertiesTypeData.map((type) => ({
     name: type.name,
     slug: type.slug,
+    createdById: "",
   }));
 
   await params.propertyType.deleteMany({
