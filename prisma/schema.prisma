@@ -185,7 +185,9 @@ model PropertyRegions {
   id           String      @id @default(uuid())
   regionId     String
   townShipId   String
-  googleMapUrl String
+  googleMapUrl String?
+  latitude     Float?
+  longitude    Float?
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   properties   Properties?
