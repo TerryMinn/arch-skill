@@ -1,14 +1,27 @@
 [
   {
     "name": "Apartment",
-    "slug": "apartment"
+    "slug": "apartment",
+    "type": "RESIDENTIAL"
   },
   {
     "name": "Condominium",
-    "slug": "condominium"
+    "slug": "condominium",
+    "type": "RESIDENTIAL"
   },
   {
     "name": "Hostel",
-    "slug": "hostel"
+    "slug": "hostel",
+    "type": "RESIDENTIAL"
+  },
+  {
+    "name": "Warehouse",
+    "slug": "warehouse",
+    "type": "COMMERCIAL"
+  },
+  {
+    "name": "Space",
+    "slug": "space",
+    "type": "LANDED"
   }
 ]

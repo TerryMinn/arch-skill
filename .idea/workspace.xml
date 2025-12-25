@@ -6,6 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="2924cf85-3b72-45c5-88fd-68bcf539c6f9" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/data/properties_type.json" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/data/properties_type.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/factorys/properties-type.factory.ts" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/factorys/properties-type.factory.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,6 +101,9 @@
       <workItem from="1764833224583" duration="1027000" />
       <workItem from="1765465646202" duration="33000" />
       <workItem from="1766327225847" duration="247000" />
+      <workItem from="1766374645008" duration="175000" />
+      <workItem from="1766475282558" duration="201000" />
+      <workItem from="1766647026888" duration="437000" />
     </task>
     <servers />
   </component>
