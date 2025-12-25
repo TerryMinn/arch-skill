@@ -127,6 +127,7 @@ model PropertyType {
   updatedAt          DateTime             @updatedAt
   Properties         Properties[]
   AgentPropertyTypes AgentPropertyTypes[]
+  type               TypeOfProperty       @default(RESIDENTIAL)
 
   createdById String
   createdBy   User   @relation(fields: [createdById], references: [id], onDelete: Cascade)
@@ -251,10 +252,20 @@ model Properties {
   length              Float
   width               Float
   isDeleted           Boolean?               @default(false)
-  furnish             FurnishType
-  bedRooms            BedAndBathRooms
-  bathRooms           BedAndBathRooms
-  floorLevel          Int
+  furnish             FurnishType? // ONLY FOR RESIDENTIAL
+  bedRooms            BedAndBathRooms? // ONLY FOR RESIDENTIAL
+  bathRooms           BedAndBathRooms? // ONLY FOR RESIDENTIAL
+  floorLevel          Int? // ONLY FOR RESIDENTIAL
+  hasTransformers     Boolean? // ONLY FOR COMMERCIAL
+  hasGenerator        Boolean? // ONLY FOR COMMERCIAL
+  businessType        BusinessType? // ONLY FOR COMMERCIAL
+  parkingSpaces       Int? // ONLY FOR COMMERCIAL
+  hasLoadingDock      Boolean? // ONLY FOR COMMERCIAL
+  cellingHeight       Float? // ONLY FOR COMMERCIAL
+  fireSafeyRating     Int? // ONLY FOR COMMERCIAL
+  isPowerOnFullDay    Boolean? // ONLY FOR COMMERCIAL
+  landType            LandType? // ONLY FOR Landed
+  fenceType           FenceType? // ONLY FOR Landed
   ownerShip           OwnerShip
   advertiser          Advertiser
   sellerName          String
@@ -265,6 +276,8 @@ model Properties {
   nearByPlace         String?
   socialLinks         String[]
   isPublish           Boolean
+  leaseTerm           String                 @default("")
+  orientation         Orientation            @default(EAST)
   status              PropertyStatus         @default(PENDING)
   type                PropertyOrderType      @default(SALE)
   createdById         String
@@ -363,6 +376,12 @@ model PaymentSystem {
   transactions Transactions[]
 }
 
+enum TypeOfProperty {
+  RESIDENTIAL
+  COMMERCIAL
+  LAND
+}
+
 enum Advertiser {
   OWNER
   AGENT
@@ -399,6 +418,7 @@ enum OwnerShip {
   FREEHOLD
   LEASEHOLD
   GOVERNMENT_GRANT
+  PERMIT
 }
 
 enum PropertyOrderType {
@@ -415,4 +435,47 @@ enum AgentApprovalStatus {
   APPROVED
   PENDING
   REJECTED
+}
+
+enum Orientation {
+  NORTH
+  SOUTH
+  EAST
+  WEST
+  NORTHEAST
+  NORTHWEST
+  SOUTHEAST
+  SOUTHWEST
+}
+
+enum BusinessType {
+  RETAIL
+  OFFICE
+  INDUSTRIAL
+  WAREHOUSE
+  HOSPITALITY
+  HEALTHCARE
+  EDUCATIONAL
+  ENTERTAINMENT
+  OTHER
+}
+
+enum LandType {
+  GARDEN
+  AGRICULTURAL
+  FREEHOLD
+  GRAZING
+  FARMING
+  FOREST
+  TOWN
+  VILLAGE
+}
+
+enum FenceType {
+  WOODEN
+  CHAIN_LINK
+  VINYL
+  METAL
+  STONE
+  HEDGE
 }
