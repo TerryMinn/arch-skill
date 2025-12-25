@@ -103,7 +103,7 @@ export const useDeleteAgentMutation = ({ agent, onOpenChange }: PropsType) => {
   useToast({ state });
 
   const onSubmit = async () => {
-    const previousData = queryClient.getQueryData(["agent", {}]);
+    const previousData = queryClient.getQueryData(["agent", query]);
 
     try {
       queryClient.setQueryData(["agent", query], (preData: ResponseAgent) => {
@@ -203,7 +203,7 @@ export const useEditAgentMutation = ({ onOpenChange, agent }: PropsType) => {
   }, [state]);
 
   const onSubmit = async (data: CreateAgentType) => {
-    const previousData = queryClient.getQueryData(["agent", {}]);
+    const previousData = queryClient.getQueryData(["agent", query]);
 
     try {
       const form = new FormData();
@@ -283,7 +283,7 @@ export const useApproveAgentMutate = ({ agent, onOpenChange }: PropsType) => {
   useToast({ state });
 
   const onSubmit = async () => {
-    const previousData = queryClient.getQueryData(["agent", {}]);
+    const previousData = queryClient.getQueryData(["agent", query]);
 
     try {
       queryClient.setQueryData(["agent", query], (preData: ResponseAgent) => {
@@ -326,7 +326,7 @@ export const useRejectAgentMutate = ({ agent, onOpenChange }: PropsType) => {
   useToast({ state });
 
   const onSubmit = async () => {
-    const previousData = queryClient.getQueryData(["agent", {}]);
+    const previousData = queryClient.getQueryData(["agent", query]);
 
     try {
       queryClient.setQueryData(["agent", query], (preData: ResponseAgent) => {
