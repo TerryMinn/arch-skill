@@ -63,7 +63,7 @@ export const useDeleteUserMutation = ({ user, onOpenChange }: PropsType) => {
   useToast({ state });
 
   const onSubmit = async () => {
-    const previousData = queryClient.getQueryData(["user", {}]);
+    const previousData = queryClient.getQueryData(["user", query]);
 
     try {
       queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
@@ -158,7 +158,7 @@ export const useBanUserMutation = ({ onOpenChange, user }: PropsType) => {
   }, [state]);
 
   const onSubmit = async (data: BanUserType) => {
-    const previousData = queryClient.getQueryData(["user", {}]);
+    const previousData = queryClient.getQueryData(["user", query]);
 
     try {
       queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
@@ -201,7 +201,7 @@ export const useUnbanUserMutation = ({ user, onOpenChange }: PropsType) => {
   useToast({ state });
 
   const onSubmit = async () => {
-    const previousData = queryClient.getQueryData(["user", {}]);
+    const previousData = queryClient.getQueryData(["user", query]);
 
     try {
       queryClient.setQueryData(["user", query], (preData: ResponseUser) => {
@@ -306,7 +306,7 @@ export const useSetAgentMutation = ({
   }, [user]);
 
   const onSubmit = async (data: CreateAgentType) => {
-    const previousData = queryClient.getQueryData(["user", {}]);
+    const previousData = queryClient.getQueryData(["user", query]);
 
     try {
       const form = new FormData();
@@ -410,7 +410,7 @@ export const useEditUserMutation = ({ onOpenChange, user }: PropsType) => {
   }, [state]);
 
   const onSubmit = async (data: UpdateUserType) => {
-    const previousData = queryClient.getQueryData(["user", {}]);
+    const previousData = queryClient.getQueryData(["user", query]);
 
     try {
       const form = new FormData();
@@ -565,7 +565,7 @@ export const useUserMutate = ({
   }, [state]);
 
   const onSubmit = async (data: AddNewUserType) => {
-    const previousData = queryClient.getQueryData(["user", {}]);
+    const previousData = queryClient.getQueryData(["user", query]);
 
     try {
       const form = new FormData();

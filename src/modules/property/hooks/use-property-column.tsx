@@ -40,6 +40,10 @@ import { toast } from "sonner";
 import StatusBadge from "../../../components/shared/status-badge";
 import { usePropertyStore } from "../stores/use-property-store";
 
+interface PropertyTypeCheck {
+  propertyType: { type: string };
+}
+
 export const usePropertyColumns: ({
   listType,
 }: {
@@ -112,12 +116,30 @@ export const usePropertyColumns: ({
             <p className="font-medium truncate">{row.original.title}</p>
           </div>
           <p className="text-[12px] text-muted-foreground capitalize">
-            {FURNISH_TYPE[row.original.furnish!].toLowerCase()}
+            {FURNISH_TYPE[row.original.furnish!]?.toLowerCase()}
           </p>
         </div>
       ),
       header: ({ column }) => (
         <ColumnHeader column={column} title={t("Table.property")} />
+      ),
+    },
+    {
+      accessorKey: "primaryPropertyType",
+      cell: (info) => {
+        return (
+          <div className="w-32">
+            <Badge variant="outline" className="capitalize">
+              {
+                (info.row.original as unknown as PropertyTypeCheck).propertyType
+                  .type
+              }
+            </Badge>
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.primaryType")} />
       ),
     },
     {
@@ -143,7 +165,7 @@ export const usePropertyColumns: ({
         const propertyType = (
           info.row.original as unknown as PropertyWithPropertyType
         ).propertyType as PropertyType;
-        const isHostel = propertyType.name.toLowerCase() === "hostel";
+        const isHostel = propertyType.name?.toLowerCase() === "hostel";
 
         return (
           <div className="w-32">
@@ -162,30 +184,17 @@ export const usePropertyColumns: ({
       ),
     },
     {
-      id: "propertyDetails",
-      accessorKey: "bedRooms",
-      cell: ({ row }) => (
-        <div className="flex items-center gap-3 w-32">
-          <div className="flex items-center gap-1">
-            <Bed className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">
-              {BED_BATH_ROOMS[row.original.bedRooms!]}
-            </span>
+      accessorKey: "status",
+      cell: ({ row }) => {
+        const status = row.original.status;
+        return (
+          <div className="w-24 line-clamp-1 text-wrap">
+            <StatusBadge status={status as string} />
           </div>
-          <div className="flex items-center gap-1">
-            <Bath className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">
-              {BED_BATH_ROOMS[row.original.bathRooms!]}
-            </span>
-          </div>
-          <Badge variant="secondary" className="text-xs">
-            {row.original.floorLevel}
-            {getOrdinalSuffix(row.original.floorLevel!)}
-          </Badge>
-        </div>
-      ),
+        );
+      },
       header: ({ column }) => (
-        <ColumnHeader column={column} title={t("Table.details")} />
+        <ColumnHeader column={column} title={t("Table.status")} />
       ),
     },
     {
@@ -223,20 +232,7 @@ export const usePropertyColumns: ({
         <ColumnHeader column={column} title={t("Table.contactTime")} />
       ),
     },
-    {
-      accessorKey: "status",
-      cell: ({ row }) => {
-        const status = row.original.status;
-        return (
-          <div className="w-24 line-clamp-1 text-wrap">
-            <StatusBadge status={status as string} />
-          </div>
-        );
-      },
-      header: ({ column }) => (
-        <ColumnHeader column={column} title={t("Table.status")} />
-      ),
-    },
+
     {
       accessorKey: "facilities",
       cell: ({ row }) => (
@@ -247,6 +243,367 @@ export const usePropertyColumns: ({
       ),
       header: ({ column }) => (
         <ColumnHeader column={column} title={t("Table.facilities")} />
+      ),
+    },
+
+    // FURNISH COLUMN (ONLY FOR RESIDENTIAL)
+    {
+      id: "furnish",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isResidential = propertyType?.toLowerCase() === "residential";
+
+        return (
+          <div className="w-32">
+            {isResidential && row.original.furnish ? (
+              <span className="text-sm capitalize">
+                {FURNISH_TYPE[row.original.furnish]?.toLowerCase() ||
+                  row.original.furnish.toLowerCase()}
+              </span>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.furnish")} />
+      ),
+    },
+    // BEDROOMS COLUMN (ONLY FOR RESIDENTIAL)
+    {
+      id: "bedRooms",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isResidential = propertyType?.toLowerCase() === "residential";
+
+        return (
+          <div className="w-24">
+            {isResidential && row.original.bedRooms ? (
+              <div className="flex items-center gap-1">
+                <Bed className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium">
+                  {BED_BATH_ROOMS[row.original.bedRooms] ||
+                    row.original.bedRooms}
+                </span>
+              </div>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.bedRooms")} />
+      ),
+    },
+    // BATHROOMS COLUMN (ONLY FOR RESIDENTIAL)
+    {
+      id: "bathRooms",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isResidential = propertyType?.toLowerCase() === "residential";
+
+        return (
+          <div className="w-24">
+            {isResidential && row.original.bathRooms ? (
+              <div className="flex items-center gap-1">
+                <Bath className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium">
+                  {BED_BATH_ROOMS[row.original.bathRooms] ||
+                    row.original.bathRooms}
+                </span>
+              </div>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.bathRooms")} />
+      ),
+    },
+    // FLOOR LEVEL COLUMN (ONLY FOR RESIDENTIAL)
+    {
+      id: "floorLevel",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isResidential = propertyType?.toLowerCase() === "residential";
+
+        return (
+          <div className="w-32">
+            {isResidential &&
+            row.original.floorLevel !== null &&
+            row.original.floorLevel !== undefined ? (
+              <Badge variant="secondary" className="text-xs">
+                {row.original.floorLevel}
+                {getOrdinalSuffix(row.original.floorLevel)}
+              </Badge>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.floorLevel")} />
+      ),
+    },
+    // HAS TRANSFORMERS COLUMN (ONLY FOR COMMERCIAL)
+    {
+      id: "hasTransformers",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isCommercial = propertyType?.toLowerCase() === "commercial";
+
+        return (
+          <div className="w-32">
+            {isCommercial &&
+            row.original.hasTransformers !== null &&
+            row.original.hasTransformers !== undefined ? (
+              <span className="text-sm">
+                {row.original.hasTransformers ? "Yes" : "No"}
+              </span>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.hasTransformers")} />
+      ),
+    },
+    // HAS GENERATOR COLUMN (ONLY FOR COMMERCIAL)
+    {
+      id: "hasGenerator",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isCommercial = propertyType?.toLowerCase() === "commercial";
+
+        return (
+          <div className="w-32">
+            {isCommercial &&
+            row.original.hasGenerator !== null &&
+            row.original.hasGenerator !== undefined ? (
+              <span className="text-sm">
+                {row.original.hasGenerator ? "Yes" : "No"}
+              </span>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.hasGenerator")} />
+      ),
+    },
+    // BUSINESS TYPE COLUMN (ONLY FOR COMMERCIAL)
+    {
+      id: "businessType",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isCommercial = propertyType?.toLowerCase() === "commercial";
+
+        return (
+          <div className="w-32">
+            {isCommercial && row.original.businessType ? (
+              <Badge variant="outline" className="capitalize">
+                {row.original.businessType.toLowerCase()}
+              </Badge>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.businessType")} />
+      ),
+    },
+    // PARKING SPACES COLUMN (ONLY FOR COMMERCIAL)
+    {
+      id: "parkingSpaces",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isCommercial = propertyType?.toLowerCase() === "commercial";
+
+        return (
+          <div className="w-32">
+            {isCommercial &&
+            row.original.parkingSpaces !== null &&
+            row.original.parkingSpaces !== undefined ? (
+              <span className="text-sm font-medium">
+                {row.original.parkingSpaces}
+              </span>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.parkingSpaces")} />
+      ),
+    },
+    // HAS LOADING DOCK COLUMN (ONLY FOR COMMERCIAL)
+    {
+      id: "hasLoadingDock",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isCommercial = propertyType?.toLowerCase() === "commercial";
+
+        return (
+          <div className="w-32">
+            {isCommercial &&
+            row.original.hasLoadingDock !== null &&
+            row.original.hasLoadingDock !== undefined ? (
+              <span className="text-sm">
+                {row.original.hasLoadingDock ? "Yes" : "No"}
+              </span>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.hasLoadingDock")} />
+      ),
+    },
+    // CEILING HEIGHT COLUMN (ONLY FOR COMMERCIAL)
+    {
+      id: "ceilingHeight",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isCommercial = propertyType?.toLowerCase() === "commercial";
+
+        return (
+          <div className="w-32">
+            {isCommercial &&
+            row.original.cellingHeight !== null &&
+            row.original.cellingHeight !== undefined ? (
+              <span className="text-sm font-medium">
+                {row.original.cellingHeight}m
+              </span>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.ceilingHeight")} />
+      ),
+    },
+    // FIRE SAFETY RATING COLUMN (ONLY FOR COMMERCIAL)
+    {
+      id: "fireSafetyRating",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isCommercial = propertyType?.toLowerCase() === "commercial";
+
+        return (
+          <div className="w-32">
+            {isCommercial &&
+            row.original.fireSafeyRating !== null &&
+            row.original.fireSafeyRating !== undefined ? (
+              <Badge variant="secondary">{row.original.fireSafeyRating}</Badge>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.fireSafetyRating")} />
+      ),
+    },
+    // IS POWER ON FULL DAY COLUMN (ONLY FOR COMMERCIAL)
+    {
+      id: "isPowerOnFullDay",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isCommercial = propertyType?.toLowerCase() === "commercial";
+
+        return (
+          <div className="w-32">
+            {isCommercial &&
+            row.original.isPowerOnFullDay !== null &&
+            row.original.isPowerOnFullDay !== undefined ? (
+              <span className="text-sm">
+                {row.original.isPowerOnFullDay ? "Yes" : "No"}
+              </span>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.powerFullDay")} />
+      ),
+    },
+    // LAND TYPE COLUMN (ONLY FOR LANDED)
+    {
+      id: "landType",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isLanded = propertyType?.toLowerCase() === "landed";
+
+        return (
+          <div className="w-32">
+            {isLanded && row.original.landType ? (
+              <Badge variant="outline" className="capitalize">
+                {row.original.landType.toLowerCase()}
+              </Badge>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.landType")} />
+      ),
+    },
+    // FENCE TYPE COLUMN (ONLY FOR LANDED)
+    {
+      id: "fenceType",
+      cell: ({ row }) => {
+        const propertyType = (row.original as unknown as PropertyTypeCheck)
+          .propertyType.type;
+        const isLanded = propertyType?.toLowerCase() === "landed";
+
+        return (
+          <div className="w-32">
+            {isLanded && row.original.fenceType ? (
+              <Badge variant="outline" className="capitalize">
+                {row.original.fenceType.toLowerCase()}
+              </Badge>
+            ) : (
+              <span className="text-muted-foreground">N/A</span>
+            )}
+          </div>
+        );
+      },
+      header: ({ column }) => (
+        <ColumnHeader column={column} title={t("Table.fenceType")} />
       ),
     },
     {
@@ -262,9 +619,6 @@ export const usePropertyColumns: ({
               <div className="flex items-center gap-2">
                 <p className="font-medium text-sm truncate">{createdBy.name}</p>
               </div>
-              {/*<p className="text-[12px] text-muted-foreground truncate">
-                {createdBy.email}
-              </p>*/}
               <p className="text-[11px] text-muted-foreground mt-0.5">
                 {createdAt
                   ? new Date(createdAt).toLocaleString("en-US", {
@@ -285,6 +639,7 @@ export const usePropertyColumns: ({
         <ColumnHeader column={column} title={t("Table.createdBy")} />
       ),
     },
+
     {
       accessorKey: "id",
       cell: ({ row }) => {

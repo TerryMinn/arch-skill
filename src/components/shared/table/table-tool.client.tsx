@@ -20,6 +20,17 @@ import {
 // import RoleFilter from "./role-filter.client";
 // import UserFilter from "./user-filter.client";
 
+export function formatCamelCase(str: string): string {
+  if (!str || typeof str !== "string") {
+    return str;
+  }
+
+  return str
+    .replace(/([A-Z])/g, " $1")
+    .replace(/^./, (char) => char.toUpperCase())
+    .trim();
+}
+
 interface FormToolProps<TData> {
   table?: Table<TData>;
 }
@@ -104,7 +115,10 @@ const ViewFilter = <TData,>({ table }: FormToolProps<TData>) => {
           {t("view")}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-[150px]">
+      <DropdownMenuContent
+        align="end"
+        className="w-[200px] custom-scrollbar max-h-[400px] overflow-y-auto"
+      >
         <DropdownMenuLabel>{t("toggleColumns")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {table
@@ -115,11 +129,10 @@ const ViewFilter = <TData,>({ table }: FormToolProps<TData>) => {
               <DropdownMenuCheckboxItem
                 key={column.id}
                 data-test-id="view-filter-option"
-                className="capitalize"
                 checked={column.getIsVisible()}
                 onCheckedChange={(value) => column.toggleVisibility(!!value)}
               >
-                {column.id}
+                {formatCamelCase(column.id)}
               </DropdownMenuCheckboxItem>
             );
           })}
