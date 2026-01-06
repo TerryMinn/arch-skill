@@ -23,7 +23,10 @@
     "pending": "Pending",
     "rejected": "Rejected",
     "approved": "Approved",
-    "noResults": "No results found"
+    "noResults": "No results found",
+    "trash": "Trash",
+    "back": "Back",
+    "propertyTypes": "Property Types"
   },
   "Login": {
     "title": "Admin Login",
@@ -47,7 +50,29 @@
     "setting": "Setting",
     "account": "Account",
     "appearances": "Appearances",
+    "transactions": "Transactions",
+
     "helpCenter": "Help Center"
+  },
+  "Transactions": {
+    "title": "Transactions",
+    "description": "View your transactions",
+
+    "Table": {
+      "transactionId": "Transaction ID",
+      "amount": "Amount",
+      "customer": "Customer",
+      "paymentSystem": "Payment System",
+      "property": "Property",
+      "document": "Document",
+      "createdBy": "Created By",
+      "createdDate": "Created Date"
+    },
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    }
   },
   "Dashboard": {
     "overview": "Overview",
@@ -215,6 +240,8 @@
   "Properties": {
     "title": "Properties",
     "description": "Manage your properties and their informations here.",
+    "trashTitle": "Deleted Properties",
+    "trashDescription": "Manage your deleted properties here.",
     "Table": {
       "property": "Property",
       "type": "Type",
@@ -225,6 +252,12 @@
       "status": "Status",
       "facilities": "Facilities",
       "createdBy": "Created By"
+    },
+    "Actions": {
+      "title": "Actions",
+      "delete": "Delete",
+      "restore": "Restore",
+      "moveToTrash": "Move To Trash"
     },
     "Payment": {
       "title": "Payment",
@@ -255,13 +288,46 @@
     },
 
     "rejectConfirmation": "Are you sure you want to reject this property?",
-    "approveConfirmation": "Are you sure you want to approve this property?"
+    "approveConfirmation": "Are you sure you want to approve this property?",
+    "softDeleteConfirmation": "Are you sure you want to move the property to trash?",
+    "restoreConfirmation": " Are you sure you want to restore the property?",
+    "deleteConfirmation": "Are you sure you want to delete permanently this property?"
+  },
+  "PropertyTypes": {
+    "title": "Property Types",
+    "description": "Manage your property types here.",
+    "Table": {
+      "name": "Name",
+      "createdBy": "Created By",
+      "updatedDate": "Updated Date",
+      "addNew": "Add New"
+    },
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "Mutations": {
+      "createTitle": "Add New Property Type",
+      "createDescription": "Create new property type here. Click save when you're done.",
+      "name": "Name",
+      "placeholders": {
+        "name": "Your Preferred Property Type Name"
+      },
+      "confirmInfo": "Please confirm all the information are correct.",
+      "createButton": "Add Property Type",
+      "editTitle": "Edit Property Type",
+      "editDescription": "Edit the information of the property type. Click save when you're done.",
+      "editButton": "Update Property Type"
+    },
+    "deleteConfirmation": "Are you sure you want to delete the property type {name}? This action cannot be undone.",
+    "deleteWarningText": "You can't delete the property type {name} as it has other related data"
   },
   "PaymentSystems": {
     "title": "Payment Systems",
     "description": "Manage your payment informations here.",
-    "paymentSystem": "Payment System",
     "Table": {
+      "paymentSystem": "Payment System",
       "accountNumber": "Account Number",
       "accountName": "Account Name",
       "qrCode": "QR Code",
@@ -278,6 +344,8 @@
       "createTitle": "Add New Payment System",
       "createDescription": "Create new payment system here. Click save when you're done.",
       "name": "Name",
+      "accountNumber": "Account Number",
+      "accountName": "Account Name",
       "placeholders": {
         "name": "Your Preferred Payment Method Name",
         "accountName": "Your Payment Method Account Name",
@@ -288,12 +356,12 @@
       "uploadDescription": "Drag & drop or click to upload",
       "imageRequirements": "JPG, JPEG or PNG (max 15MB)",
       "confirmInfo": "Please confirm all the information are correct.",
-      "createButton": "Add Payment System"
+      "createButton": "Add Payment System",
+      "editTitle": "Edit Payment System",
+      "editDescription": "Edit the information of the payment system. Click save when you're done.",
+      "editButton": "Update Payment System"
     },
-    "deleteConfirmation": "Are you sure you want to delete the payment system {name}? This action cannot be undone.",
-    "editTitle": "Edit Payment System",
-    "editDescription": "Edit the information of the payment system. Click save when you're done.",
-    "editButton": "Update Payment System"
+    "deleteConfirmation": "Are you sure you want to delete the payment system {name}? This action cannot be undone."
   },
 
   "Settings": {

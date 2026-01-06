@@ -19,6 +19,7 @@ type ConfirmDialogProps = {
   open: boolean;
   onOpenChange: () => void;
   isLoading?: boolean;
+  hideConfirm?: boolean;
 };
 
 const ConfirmDialog = ({
@@ -30,6 +31,7 @@ const ConfirmDialog = ({
   open,
   onOpenChange,
   isLoading,
+  hideConfirm,
 }: ConfirmDialogProps) => {
   const t = useTranslations("General");
 
@@ -50,11 +52,13 @@ const ConfirmDialog = ({
           >
             {cancelBtnText || t("cancel")}
           </Button>
-          <Button disabled={isLoading} onClick={onConfirm}>
-            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          {!hideConfirm && (
+            <Button disabled={isLoading} onClick={onConfirm}>
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
 
-            {confirmBtnText || t("continue")}
-          </Button>
+              {confirmBtnText || t("continue")}
+            </Button>
+          )}
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

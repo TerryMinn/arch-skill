@@ -53,25 +53,24 @@ export function LatestPropertiesList({ data }: RecentSalesProps) {
 
         return (
           <div key={property.id} className="flex items-center gap-4">
-            <Avatar className="h-9 w-9">
+            <Avatar className="h-9 w-9 flex-shrink-0">
               <AvatarImage
                 src={coverImage || "/placeholder-avatar.png"}
                 alt={property.title}
               />
-              <AvatarFallback>
-                {property.title.charAt(0).toUpperCase()}
-              </AvatarFallback>
+              <AvatarFallback>{property.title}</AvatarFallback>
             </Avatar>
-            <div className="flex flex-1 flex-wrap items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-sm leading-none font-medium">
+
+            <div className="flex items-center justify-between min-w-0 flex-1 gap-4">
+              <div className="space-y-1 min-w-0">
+                <p className="text-sm leading-none font-medium truncate">
                   {property.title}
                 </p>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-muted-foreground text-sm truncate">
                   {property.propertyRegion.townShip.name}
                 </p>
               </div>
-              <div className="font-medium">
+              <div className="font-medium flex-shrink-0">
                 <StatusBadge status={property.status} />
               </div>
             </div>
