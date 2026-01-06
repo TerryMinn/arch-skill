@@ -92,6 +92,8 @@ export const usePropertyTypeMutate = ({
 
   const initalValue: AddNewPropertyTType = {
     name: "",
+    description: "",
+    icon: "",
   };
 
   const queryClient = useQueryClient();
@@ -191,6 +193,8 @@ export const useEditPropertyTypeMutation = ({
 }: PropsType) => {
   const initalValue: AddNewPropertyTType = {
     name: "",
+    icon: "",
+    description: "",
   };
 
   const queryClient = useQueryClient();
@@ -230,6 +234,8 @@ export const useEditPropertyTypeMutation = ({
       formData.reset({
         confirm: false,
         name: propertyType.name,
+        description: propertyType.description ?? "",
+        icon: propertyType.icon ?? "",
       });
     }
   }, [propertyType, formData]);
@@ -262,6 +268,8 @@ export const useEditPropertyTypeMutation = ({
                 ? {
                     ...ele,
                     name: data.name,
+                    description: data.description,
+                    icon: data.icon,
                   }
                 : ele
             ),

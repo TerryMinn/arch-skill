@@ -22,6 +22,13 @@ export const AddNewPropertySchema = z.object({
     .min(2, "Name must be at least 2 characters")
     .nonempty("Name is required"),
 
+  description: z
+    .string()
+    .min(2, "Description must be at least 2 characters")
+    .nonempty("Description is required"),
+
+  icon: z.string().nonempty("Icon is required"),
+
   confirm: z
     .boolean()
     .refine((value) => value, {

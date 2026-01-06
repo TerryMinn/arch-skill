@@ -63,6 +63,42 @@ export const usePropertyTypeColumn: () => ColumnDef<PropertyTypeWithDelete>[] =
           <ColumnHeader column={column} title={t("Table.name")} />
         ),
       },
+      {
+        accessorKey: "icon",
+        cell: ({ row }) => {
+          const icon = row.original.icon;
+          return (
+            <div className="w-16 text-center">
+              {icon ? (
+                <span className="text-xl">{icon}</span>
+              ) : (
+                <span className="text-muted-foreground text-sm">N/A</span>
+              )}
+            </div>
+          );
+        },
+        header: ({ column }) => (
+          <ColumnHeader column={column} title={t("Table.icon")} />
+        ),
+      },
+      {
+        accessorKey: "description",
+        cell: ({ row }) => {
+          const description = row.original.description;
+          return (
+            <div className="w-72">
+              {description ? (
+                <p className="text-sm">{description}</p>
+              ) : (
+                <p className="text-sm text-muted-foreground">N/A</p>
+              )}
+            </div>
+          );
+        },
+        header: ({ column }) => (
+          <ColumnHeader column={column} title={t("Table.description")} />
+        ),
+      },
 
       {
         accessorKey: "createdBy",

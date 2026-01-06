@@ -124,6 +124,8 @@ export const createPropertyTypeAction = async (
           .replace(/-+$/, "") // Trim dashes from end
           .trim(),
         createdById: session.user.id,
+        icon: payload.icon,
+        description: payload.description,
       },
     });
 
@@ -172,6 +174,8 @@ export const updatePropertyTypeAction = async (
       },
       data: {
         name: payload.name,
+        description: payload.description,
+        icon: payload.icon,
       },
     });
 
