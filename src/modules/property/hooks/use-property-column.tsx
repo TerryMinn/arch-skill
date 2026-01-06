@@ -86,7 +86,7 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
             <p className="font-medium">{row.original.title}</p>
           </div>
           <p className="text-[12px] text-muted-foreground capitalize">
-            {FURNISH_TYPE[row.original.furnish].toLowerCase()}
+            {FURNISH_TYPE[row.original.furnish!].toLowerCase()}
           </p>
         </div>
       ),
@@ -143,18 +143,18 @@ export const usePropertyColumns: () => ColumnDef<Properties>[] = () => {
           <div className="flex items-center gap-1">
             <Bed className="h-4 w-4 text-muted-foreground" />
             <span className="text-sm font-medium">
-              {BED_BATH_ROOMS[row.original.bedRooms]}
+              {BED_BATH_ROOMS[row.original.bedRooms!]}
             </span>
           </div>
           <div className="flex items-center gap-1">
             <Bath className="h-4 w-4 text-muted-foreground" />
             <span className="text-sm font-medium">
-              {BED_BATH_ROOMS[row.original.bathRooms]}
+              {BED_BATH_ROOMS[row.original.bathRooms!]}
             </span>
           </div>
           <Badge variant="secondary" className="text-xs">
             {row.original.floorLevel}
-            {getOrdinalSuffix(row.original.floorLevel)}
+            {getOrdinalSuffix(row.original.floorLevel!)}
           </Badge>
         </div>
       ),

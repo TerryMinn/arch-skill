@@ -35,7 +35,7 @@ async function seed() {
     // Seed regions
     await regionFactorys(prisma);
     await cityFactorys(prisma);
-    await PropertiesFactorys(prisma);
+    // await PropertiesFactorys(prisma);
     await paymentPlanFactory(prisma);
 
     // Check if user already exists
