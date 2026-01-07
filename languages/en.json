@@ -317,7 +317,8 @@
       "updatedDate": "Updated Date",
       "addNew": "Add New",
       "description": "Description",
-      "icon": "Icon"
+      "icon": "Icon",
+      "primaryType": "Primary Type"
     },
     "Actions": {
       "title": "Actions",
@@ -337,7 +338,11 @@
       "editDescription": "Edit the information of the property type. Click save when you're done.",
       "editButton": "Update Property Type",
       "description": "Description",
-      "icon": "Icon"
+      "icon": "Icon",
+      "primaryType": "Primary Type",
+      "land": "Land",
+      "commercial": "Commercial",
+      "residential": "Residential"
     },
     "deleteConfirmation": "Are you sure you want to delete the property type {name}? This action cannot be undone.",
     "deleteWarningText": "You can't delete the property type {name} as it has other related data"

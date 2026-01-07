@@ -82,6 +82,26 @@ export const usePropertyTypeColumn: () => ColumnDef<PropertyTypeWithDelete>[] =
         ),
       },
       {
+        accessorKey: "type",
+        cell: ({ row }) => {
+          const typeInfo = row.original.type;
+          return (
+            <div className="w-72">
+              {typeInfo ? (
+                <p className="text-sm">
+                  {t(`Mutations.${typeInfo.toLocaleLowerCase()}`)}
+                </p>
+              ) : (
+                <p className="text-sm text-muted-foreground">N/A</p>
+              )}
+            </div>
+          );
+        },
+        header: ({ column }) => (
+          <ColumnHeader column={column} title={t("Table.primaryType")} />
+        ),
+      },
+      {
         accessorKey: "description",
         cell: ({ row }) => {
           const description = row.original.description;

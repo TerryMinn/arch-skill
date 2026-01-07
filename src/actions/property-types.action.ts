@@ -6,7 +6,10 @@ import { auth } from "@/lib/auth/auth";
 import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
 import { ActionState, PaginationQuery } from "@/types";
-import { AddNewPropertySchema } from "@/types/property-type";
+import {
+  AddNewPropertySchema,
+  UpdatePropertySchema,
+} from "@/types/property-type";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
@@ -126,6 +129,7 @@ export const createPropertyTypeAction = async (
         createdById: session.user.id,
         icon: payload.icon,
         description: payload.description,
+        type: payload.type,
       },
     });
 
@@ -159,7 +163,7 @@ export const updatePropertyTypeAction = async (
       body.formData
     ) as unknown as PropertyType;
 
-    const validation = AddNewPropertySchema.safeParse(payload);
+    const validation = UpdatePropertySchema.safeParse(payload);
 
     if (!validation.success) {
       return {

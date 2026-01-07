@@ -59,6 +59,18 @@ const AddPropertyType = ({ isOpen, onOpenChange }: AddPropertyTypeProps) => {
                 label={t("description")}
                 type="textarea"
               />
+              <InputController
+                control={formData.control}
+                name="type"
+                label={t("primaryType")}
+                placeholder={t("primaryType")}
+                type="select"
+                options={[
+                  { label: t("residential"), value: "RESIDENTIAL" },
+                  { label: t("land"), value: "LAND" },
+                  { label: t("commercial"), value: "COMMERCIAL" },
+                ]}
+              />
               <FormField
                 control={formData.control}
                 name="icon"
