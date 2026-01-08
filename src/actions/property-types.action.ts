@@ -123,7 +123,7 @@ export const createPropertyTypeAction = async (
           .replace(/^-+/, "") // Trim dashes from start
           .replace(/-+$/, "") // Trim dashes from end
           .trim(),
-        // createdById: session.user.id,
+        createdById: session.user.id,
       },
     });
 
