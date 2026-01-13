@@ -16,7 +16,7 @@ model User {
   image                 String?
   createdAt             DateTime
   updatedAt             DateTime
-  phone                 String          @unique
+  phone                 String?         @unique
   banExpires            DateTime?
   banReason             String?
   banned                Boolean?        @default(false)

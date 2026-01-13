@@ -482,7 +482,7 @@ export const useUserQuery = () => {
 
   const table = useReactTable({
     data: queryData?.data || [],
-    columns: UserColumn,
+    columns: UserColumn as never[],
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
