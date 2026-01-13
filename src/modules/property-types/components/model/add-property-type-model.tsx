@@ -1,4 +1,5 @@
 "use client";
+import EmojiPicker from "@/components/shared/emoji-picker";
 import InputController from "@/components/shared/form/Input-controller";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,7 +9,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Form } from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { useTranslations } from "next-intl";
 import { usePropertyTypeMutate } from "../../hooks/use-property-type-view-model";
 
@@ -43,6 +51,42 @@ const AddPropertyType = ({ isOpen, onOpenChange }: AddPropertyTypeProps) => {
                 name="name"
                 placeholder={t("placeholders.name")}
                 label={t("name")}
+              />
+              <InputController
+                control={formData.control}
+                name="description"
+                placeholder="Short description for this property type"
+                label={t("description")}
+                type="textarea"
+              />
+              <InputController
+                control={formData.control}
+                name="type"
+                label={t("primaryType")}
+                placeholder={t("primaryType")}
+                type="select"
+                options={[
+                  { label: t("residential"), value: "RESIDENTIAL" },
+                  { label: t("land"), value: "LAND" },
+                  { label: t("commercial"), value: "COMMERCIAL" },
+                ]}
+              />
+              <FormField
+                control={formData.control}
+                name="icon"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("icon")}</FormLabel>
+                    <FormControl>
+                      <EmojiPicker
+                        className="h-10 w-10"
+                        defaultValue={field.value}
+                        onEmojiSelect={field.onChange}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
 
               <div className="mt-7">
