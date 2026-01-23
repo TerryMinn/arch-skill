@@ -32,6 +32,7 @@ model User {
   transactions          Transactions[]
   Comment               Comment[]
   propertyTypes         PropertyType[]
+  Ad                    Ad[]
 
   @@index([createdAt])
   @@index([updatedAt])
@@ -378,6 +379,20 @@ model PaymentSystem {
   transactions Transactions[]
 }
 
+model Ad {
+  id         String     @id @default(uuid())
+  imageUrl   String
+  linkUrl    String
+  position   AdPosition
+  timeframe  DateTime
+  createById String
+  clickCount Int        @default(0)
+
+  createdBy User     @relation(fields: [createById], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 enum TypeOfProperty {
   RESIDENTIAL
   COMMERCIAL
@@ -480,4 +495,11 @@ enum FenceType {
   METAL
   STONE
   HEDGE
+}
+
+enum AdPosition {
+  HEADER
+  MAIN
+  FOOTER
+  POPUP
 }
