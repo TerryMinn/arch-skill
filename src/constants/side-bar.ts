@@ -13,6 +13,7 @@ import {
   UserRoundCogIcon,
   UsersIcon,
   UserStarIcon,
+  Wand2Icon,
 } from "lucide-react";
 
 export const NavItems: NavGroupType[] = [
@@ -62,6 +63,12 @@ export const NavItems: NavGroupType[] = [
           },
         ],
         intl: "properties",
+      },
+      {
+        title: "Advertisements",
+        url: "/dashboard/ad",
+        icon: Wand2Icon,
+        intl: "ad",
       },
       {
         title: "Transactions",

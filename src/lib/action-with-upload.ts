@@ -1,5 +1,6 @@
 "use client";
 
+import { createAdAction, updateAdAction } from "@/actions/ad.actions";
 import { createAgentAction, updateAgentAction } from "@/actions/agent.actions";
 import {
   createPaymentSystemAction,
@@ -11,7 +12,7 @@ import { uploadFile } from "./storage";
 
 export const createAgentWithImage = async (
   prevState: ActionState,
-  payload: { formData: FormData; userId: string }
+  payload: { formData: FormData; userId: string },
 ): Promise<{ success: boolean; message: string }> => {
   try {
     const formData = payload.formData;
@@ -55,7 +56,7 @@ export const createAgentWithImage = async (
 
 export const updateUserWithImage = async (
   prevState: { success: boolean; message: string },
-  { userId, formData }: { userId: string; formData: FormData }
+  { userId, formData }: { userId: string; formData: FormData },
 ): Promise<{ success: boolean; message: string }> => {
   try {
     const imageFile = formData.get("image") as File;
@@ -94,7 +95,7 @@ export const updateUserWithImage = async (
 
 export const createUserWithImage = async (
   prevState: ActionState,
-  formData: FormData
+  formData: FormData,
 ): Promise<{ success: boolean; message: string }> => {
   try {
     const imageFile = formData.get("image") as File;
@@ -130,7 +131,7 @@ export const createUserWithImage = async (
 
 export const updateAgentWithImage = async (
   prevState: ActionState,
-  payload: { formData: FormData; agentId: string }
+  payload: { formData: FormData; agentId: string },
 ): Promise<{ success: boolean; message: string }> => {
   try {
     const formData = payload.formData;
@@ -174,7 +175,7 @@ export const updateAgentWithImage = async (
 
 export const createPaymentSystemWithImage = async (
   prevState: ActionState,
-  formData: FormData
+  formData: FormData,
 ): Promise<{ success: boolean; message: string }> => {
   try {
     const imageFile = formData.get("qr") as File;
@@ -213,7 +214,10 @@ export const createPaymentSystemWithImage = async (
 
 export const updatePaymentSystemWithImage = async (
   prevState: ActionState,
-  { paymentSystemId, formData }: { paymentSystemId: string; formData: FormData }
+  {
+    paymentSystemId,
+    formData,
+  }: { paymentSystemId: string; formData: FormData },
 ): Promise<{ success: boolean; message: string }> => {
   try {
     const imageFile = formData.get("qr") as File;
@@ -247,6 +251,81 @@ export const updatePaymentSystemWithImage = async (
         error instanceof Error
           ? error.message
           : "Failed to update the payment system",
+    };
+  }
+};
+
+export const createAdWithImage = async (
+  prevState: ActionState,
+  formData: FormData,
+): Promise<{ success: boolean; message: string }> => {
+  try {
+    const imageFile = formData.get("imageUrl") as File;
+
+    let imageUrl = "";
+
+    if (imageFile && imageFile instanceof File && imageFile.size > 0) {
+      const uploaded = await uploadFile(imageFile, "ad");
+      imageUrl = uploaded;
+    }
+
+    const payloadFormData = new FormData();
+
+    for (const [key, value] of formData.entries()) {
+      if (key !== "imageUrl") {
+        payloadFormData.set(key, value);
+      }
+    }
+
+    if (imageUrl) {
+      payloadFormData.set("imageUrl", imageUrl);
+    }
+
+    return await createAdAction(prevState, payloadFormData);
+  } catch (error) {
+    console.error("Error in createWithImage:", error);
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to create the ad",
+    };
+  }
+};
+
+export const updateAdWithImage = async (
+  prevState: ActionState,
+  { adId, formData }: { adId: string; formData: FormData },
+): Promise<{ success: boolean; message: string }> => {
+  try {
+    const imageFile = formData.get("imageUrl") as File;
+
+    let imageUrl = "";
+
+    if (imageFile && imageFile instanceof File && imageFile.size > 0) {
+      const uploaded = await uploadFile(imageFile, "payment-system");
+      imageUrl = uploaded;
+    }
+
+    const payloadFormData = new FormData();
+
+    for (const [key, value] of formData.entries()) {
+      if (key !== "imageUrl") {
+        payloadFormData.set(key, value);
+      }
+    }
+
+    payloadFormData.set("imageUrl", imageUrl || "");
+
+    return await updateAdAction(prevState, {
+      adId,
+      formData: payloadFormData,
+    });
+  } catch (error) {
+    console.error("Error in updatedWithImage:", error);
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to update the ad",
     };
   }
 };

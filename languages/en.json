@@ -51,6 +51,7 @@
     "account": "Account",
     "appearances": "Appearances",
     "transactions": "Transactions",
+    "ad": "Advertisements",
 
     "helpCenter": "Help Center"
   },
@@ -386,6 +387,78 @@
       "editButton": "Update Payment System"
     },
     "deleteConfirmation": "Are you sure you want to delete the payment system {name}? This action cannot be undone."
+  },
+  "Ad": {
+    "title": "Advertisements",
+    "description": "Manage your advertisement information here.",
+    "Table": {
+      "imageUrl": "Image",
+      "linkUrl": "Link",
+      "position": "Position/Placement",
+      "timeframe": "Duration",
+      "clickCount": "Click Count",
+      "createdBy": "Created By",
+      "updatedDate": "Last Updated",
+      "status": "Status"
+    },
+    "addAd": "Add New Advertisement",
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "view": "View",
+      "toggleStatus": "Toggle Status"
+    },
+    "Mutation": {
+      "createTitle": "Create New Advertisement",
+      "createDescription": "Create a new advertisement here. Click save when finished.",
+      "editTitle": "Edit Advertisement",
+      "editDescription": "Edit the advertisement information. Click save when finished.",
+
+      "image": "Image",
+      "link": "Link",
+      "titleField": "Advertisement Title",
+      "description": "Ad Description",
+      "position": "Position",
+      "timeframe": "Duration",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "status": "Status",
+
+      "placeholders": {
+        "title": "Enter advertisement title",
+        "description": "Advertisement brief description",
+        "link": "https://example.com",
+        "position": "Ad position (e.g., homepage, sidebar)",
+        "timeframe": "Number of days"
+      },
+
+      "uploadImage": "Upload Image",
+      "uploadDescription": "Drag and drop or click to upload",
+      "imageRequirements": "JPG, JPEG or PNG (Max 15MB)",
+
+      "confirmInfo": "Please confirm all information is correct.",
+      "createButton": "Add Advertisement",
+      "editButton": "Edit Advertisement",
+      "saveButton": "Save",
+      "cancelButton": "Cancel"
+    },
+    "deleteConfirmation": "Are you sure you want to delete the advertisemen? This action cannot be undone.",
+
+    "statusTypes": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "pending": "Pending",
+      "expired": "Expired"
+    },
+
+    "positions": {
+      "homepage_top": "Homepage - Top",
+      "homepage_middle": "Homepage - Middle",
+      "sidebar": "Sidebar",
+      "popup": "Popup",
+      "footer": "Footer"
+    }
   },
 
   "Settings": {
