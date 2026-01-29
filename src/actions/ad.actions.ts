@@ -155,6 +155,21 @@ export const createAdAction = async (
       };
     }
 
+    const activeAdsCount = await db.ad.count({
+      where: {
+        position: payload.position,
+        timeframe: {
+          gte: new Date(),
+        },
+      },
+    });
+
+    if (activeAdsCount >= 2) {
+      throw new Error(
+        `Cannot create more than 2 active ads for position: ${payload.position}`,
+      );
+    }
+
     await db.ad.create({
       data: {
         imageUrl: payload.imageUrl,
