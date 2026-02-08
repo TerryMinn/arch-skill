@@ -145,6 +145,10 @@ export const useAdMutate = ({
 
     try {
       const form = new FormData();
+      const previewUrl =
+        data.imageUrl instanceof File
+          ? URL.createObjectURL(data.imageUrl)
+          : String(data.imageUrl || "");
       queryClient.setQueryData(["ad", query], (preData: ResponseAd) => {
         return {
           ...preData,
@@ -154,7 +158,7 @@ export const useAdMutate = ({
               id: preData?.data.length + 1 || 1,
               createdAt: new Date(),
               updatedAt: new Date(),
-              imageUrl: URL.createObjectURL(data.imageUrl as File),
+              imageUrl: previewUrl,
               timeframe: data.timeframe,
               linkUrl: data.linkUrl,
               createdBy: session?.user,
@@ -256,10 +260,12 @@ export const useEditAdMutation = ({ isOpen, onOpenChange, ad }: PropsType) => {
     try {
       const form = new FormData();
 
-      let previewImage: string = "";
+      let previewMedia = "";
 
       if (data.imageUrl && data.imageUrl instanceof File) {
-        previewImage = URL.createObjectURL(data.imageUrl as File);
+        previewMedia = URL.createObjectURL(data.imageUrl as File);
+      } else if (typeof data.imageUrl === "string") {
+        previewMedia = data.imageUrl;
       }
 
       queryClient.setQueryData(["ad", query], (preData: ResponseAd) => {
@@ -272,7 +278,7 @@ export const useEditAdMutation = ({ isOpen, onOpenChange, ad }: PropsType) => {
                   linkUrl: data.linkUrl,
                   position: data.position,
                   timeframe: data.timeframe,
-                  qr: previewImage || ele.imageUrl,
+                  imageUrl: previewMedia || ele.imageUrl,
                 }
               : ele,
           ),

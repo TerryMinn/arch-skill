@@ -25,15 +25,19 @@ export interface ResponseAd {
 export const CreateAdSchema = z.object({
   imageUrl: z
     .union([
-      z.string().url("Please provide a valid image URL"),
+      z.string().url("Please provide a valid media URL"),
       z
-        .instanceof(File, { message: "Please upload a valid image file" })
+        .instanceof(File, { message: "Please upload a valid media file" })
         .refine((file) => file.size > 0, {
-          message: "Image file cannot be empty",
+          message: "Media file cannot be empty",
         })
-        .refine((file) => file.type.startsWith("image/"), {
-          message: "File must be an image",
-        }),
+        .refine(
+          (file) =>
+            file.type.startsWith("image/") || file.type.startsWith("video/"),
+          {
+            message: "File must be an image or video",
+          },
+        ),
     ])
     .refine(
       (value) => {
@@ -42,7 +46,7 @@ export const CreateAdSchema = z.object({
         return false;
       },
       {
-        message: "Image is required",
+        message: "Media is required",
       },
     ),
 
@@ -83,7 +87,19 @@ export const UpdateAdSchema = z.object({
   imageUrl: z.union([
     z.string().optional(),
     z.undefined(),
-    z.file({ error: "Please upload a valid image." }).optional(),
+    z
+      .instanceof(File, { message: "Please upload a valid media file" })
+      .refine((file) => file.size > 0, {
+        message: "Media file cannot be empty",
+      })
+      .refine(
+        (file) =>
+          file.type.startsWith("image/") || file.type.startsWith("video/"),
+        {
+          message: "File must be an image or video",
+        },
+      )
+      .optional(),
   ]),
 
   linkUrl: z.string().url("Please provide a valid URL").optional(),

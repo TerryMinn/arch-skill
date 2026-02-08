@@ -18,6 +18,17 @@ import { UserI } from "@/types/user";
 import { useTranslations } from "next-intl";
 import { useAdStore } from "../stores/use-ad-store";
 
+const isVideoUrl = (url: string) => {
+  const cleanUrl = url.split("?")[0]?.split("#")[0]?.toLowerCase() ?? "";
+  return (
+    cleanUrl.endsWith(".mp4") ||
+    cleanUrl.endsWith(".webm") ||
+    cleanUrl.endsWith(".ogg") ||
+    cleanUrl.endsWith(".mov") ||
+    cleanUrl.endsWith(".m4v")
+  );
+};
+
 export const useAdColumn: () => ColumnDef<Ad>[] = () => {
   const { setToDelete, setToEdit } = useAdStore();
   const t = useTranslations("Ad");
@@ -50,14 +61,26 @@ export const useAdColumn: () => ColumnDef<Ad>[] = () => {
       accessorKey: "imageUrl",
       cell: (info) => {
         const imageUrl = String(info.getValue() || "");
+        const showVideo = imageUrl ? isVideoUrl(imageUrl) : false;
         return (
           <div className="w-24">
             {imageUrl ? (
-              <img
-                src={imageUrl}
-                alt="Ad"
-                className="h-12 w-12 rounded border bg-white object-cover"
-              />
+              showVideo ? (
+                <video
+                  src={imageUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="h-12 w-12 rounded border bg-black object-cover"
+                />
+              ) : (
+                <img
+                  src={imageUrl}
+                  alt="Ad"
+                  className="h-12 w-12 rounded border bg-white object-cover"
+                />
+              )
             ) : (
               <span className="text-muted-foreground text-sm">N/A</span>
             )}

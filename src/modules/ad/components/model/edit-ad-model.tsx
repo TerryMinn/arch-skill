@@ -1,6 +1,6 @@
 "use client";
 import { DatePicker } from "@/components/shared/date-picker";
-import { CustomFileInput } from "@/components/shared/form/custom-file-input";
+import { CustomMediaInput } from "@/components/shared/form/custom-media-input";
 import InputController from "@/components/shared/form/Input-controller";
 import { Button } from "@/components/ui/button";
 import {
@@ -72,11 +72,11 @@ const EditAdModel = () => {
               />
 
               <div className="flex justify-center items-center w-full">
-                <CustomFileInput
+                <CustomMediaInput
                   name="imageUrl"
                   label={t("image")}
                   form={formData}
-                  description="Upload Image"
+                  description="Upload image or video"
                 />
               </div>
 
