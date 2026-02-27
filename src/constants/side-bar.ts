@@ -71,6 +71,12 @@ export const NavItems: NavGroupType[] = [
         intl: "ad",
       },
       {
+        title: "App Guide",
+        url: "/dashboard/app-guide",
+        icon: ListCheckIcon,
+        intl: "appGuide",
+      },
+      {
         title: "Transactions",
         url: "/dashboard/transactions",
         icon: Receipt,

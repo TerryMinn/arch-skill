@@ -7,6 +7,7 @@ export const statement = {
   property: ["change-status", "soft-delete", "restore", "delete"],
   paymentSystem: ["create", "update", "delete"],
   ad: ["create", "update", "delete"],
+  appGuide: ["create", "update", "delete"],
   propertyType: ["create", "update", "delete"],
 } as const;
 
@@ -17,6 +18,7 @@ export const adminRole = ac.newRole({
   property: ["change-status", "soft-delete", "restore", "delete"],
   paymentSystem: ["create", "update", "delete"],
   ad: ["create", "update", "delete"],
+  appGuide: ["create", "update", "delete"],
   propertyType: ["create", "update", "delete"],
 
   ...adminAc.statements,
@@ -29,4 +31,5 @@ export const userRole = ac.newRole({
   paymentSystem: [],
   propertyType: [],
   ad: [],
+  appGuide: [],
 });

@@ -33,6 +33,7 @@ model User {
   Comment               Comment[]
   propertyTypes         PropertyType[]
   Ad                    Ad[]
+  appGuides                    AppGuide[]
 
   @@index([createdAt])
   @@index([updatedAt])
@@ -387,6 +388,17 @@ model Ad {
   timeframe  DateTime
   createById String
   clickCount Int        @default(0)
+
+  createdBy User     @relation(fields: [createById], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AppGuide {
+  id         String     @id @default(uuid())
+  ytUrl   String
+  title    String
+  createById String
 
   createdBy User     @relation(fields: [createById], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
