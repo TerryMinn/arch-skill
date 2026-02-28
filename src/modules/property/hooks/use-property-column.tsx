@@ -78,7 +78,7 @@ export const usePropertyColumns: ({
           success: "Scccessfully redirect to the detail page",
           error: "Failed to redirect to the detail page",
           loading: "Redirecting to the detail page",
-        }
+        },
       );
     } catch (error) {
       console.error("Error redirecting to portal:", error);
@@ -722,19 +722,29 @@ export const usePropertyColumns: ({
                         </DropdownMenuItem>
                       </DropdownMenuGroup>
                     )}
-                    <DropdownMenuSeparator />
-                    <DropdownMenuLabel>{t("Payment.title")}</DropdownMenuLabel>
-                    <DropdownMenuGroup>
-                      <DropdownMenuItem
-                        data-test-id={"payment-view"}
-                        onClick={() =>
-                          setToViewPayment(row.original as CustomPropertyType)
-                        }
-                      >
-                        <Eye className="mr-2 h-4 w-4" />
-                        <span>{t("Payment.view")}</span>
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
+                    {!!(row.original as CustomPropertyType)
+                      .propertyTransaction && (
+                      <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuLabel>
+                          {t("Payment.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuGroup>
+                          <DropdownMenuItem
+                            data-test-id={"payment-view"}
+                            onClick={() =>
+                              setToViewPayment(
+                                row.original as CustomPropertyType,
+                              )
+                            }
+                          >
+                            <Eye className="mr-2 h-4 w-4" />
+                            <span>{t("Payment.view")}</span>
+                          </DropdownMenuItem>
+                        </DropdownMenuGroup>
+                      </>
+                    )}
+
                     <DropdownMenuSeparator />
                     <DropdownMenuLabel>{t("Detail.title")}</DropdownMenuLabel>
                     <DropdownMenuGroup>
@@ -742,7 +752,7 @@ export const usePropertyColumns: ({
                         data-test-id={"detail-view"}
                         onClick={async () => {
                           await redirectToCustomerPortal(
-                            row.original.id as string
+                            row.original.id as string,
                           );
                         }}
                       >
