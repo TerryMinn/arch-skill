@@ -52,6 +52,7 @@
     "appearances": "Appearances",
     "transactions": "Transactions",
     "ad": "Advertisements",
+    "appGuide": "App Guide",
 
     "helpCenter": "Help Center"
   },
@@ -459,6 +460,38 @@
       "popup": "Popup",
       "footer": "Footer"
     }
+  },
+  "AppGuide": {
+    "title": "App Guide",
+    "description": "Manage app guide videos and links.",
+    "Table": {
+      "title": "Title",
+      "ytUrl": "YouTube URL",
+      "createdBy": "Created By",
+      "updatedDate": "Updated Date"
+    },
+    "addAppGuide": "Add App Guide",
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "Mutation": {
+      "createTitle": "Create New App Guide",
+      "createDescription": "Create a new app guide here. Click save when finished.",
+      "editTitle": "Edit App Guide",
+      "editDescription": "Edit the app guide information. Click save when finished.",
+      "title": "Title",
+      "ytUrl": "YouTube URL",
+      "placeholders": {
+        "title": "Enter guide title",
+        "ytUrl": "https://youtube.com/watch?v=..."
+      },
+      "confirmInfo": "Please confirm all information is correct.",
+      "createButton": "Add App Guide",
+      "editButton": "Update App Guide"
+    },
+    "deleteConfirmation": "Are you sure you want to delete this app guide? This action cannot be undone."
   },
 
   "Settings": {
