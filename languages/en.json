@@ -51,6 +51,8 @@
     "account": "Account",
     "appearances": "Appearances",
     "transactions": "Transactions",
+    "ad": "Advertisements",
+    "appGuide": "App Guide",
 
     "helpCenter": "Help Center"
   },
@@ -245,13 +247,28 @@
     "Table": {
       "property": "Property",
       "type": "Type",
+      "primaryType": "Primary Type",
       "hostelType": "Hostel Type",
       "details": "Details",
       "seller": "Seller",
       "contactTime": "Contact Time",
       "status": "Status",
       "facilities": "Facilities",
-      "createdBy": "Created By"
+      "createdBy": "Created By",
+      "furnish": "Furnish",
+      "bedRooms": "Bed Rooms",
+      "bathRooms": "Bath Rooms",
+      "floorLevel": "Floor Level",
+      "hasTransformers": "Has Transformers",
+      "hasGenerator": "Has Generator",
+      "businessType": "Business Type",
+      "parkingSpaces": "Parking Spaces",
+      "hasLoadingDock": "Has Loading Dock",
+      "ceilingHeight": "Ceiling Height",
+      "fireSafetyRating": "Fire Safety Rating",
+      "powerFullDay": "Power Full Day",
+      "landType": "Land Type",
+      "fenceType": "Fence Type"
     },
     "Actions": {
       "title": "Actions",
@@ -300,7 +317,10 @@
       "name": "Name",
       "createdBy": "Created By",
       "updatedDate": "Updated Date",
-      "addNew": "Add New"
+      "addNew": "Add New",
+      "description": "Description",
+      "icon": "Icon",
+      "primaryType": "Primary Type"
     },
     "Actions": {
       "title": "Actions",
@@ -318,7 +338,13 @@
       "createButton": "Add Property Type",
       "editTitle": "Edit Property Type",
       "editDescription": "Edit the information of the property type. Click save when you're done.",
-      "editButton": "Update Property Type"
+      "editButton": "Update Property Type",
+      "description": "Description",
+      "icon": "Icon",
+      "primaryType": "Primary Type",
+      "land": "Land",
+      "commercial": "Commercial",
+      "residential": "Residential"
     },
     "deleteConfirmation": "Are you sure you want to delete the property type {name}? This action cannot be undone.",
     "deleteWarningText": "You can't delete the property type {name} as it has other related data"
@@ -362,6 +388,110 @@
       "editButton": "Update Payment System"
     },
     "deleteConfirmation": "Are you sure you want to delete the payment system {name}? This action cannot be undone."
+  },
+  "Ad": {
+    "title": "Advertisements",
+    "description": "Manage your advertisement information here.",
+    "Table": {
+      "imageUrl": "Image",
+      "linkUrl": "Link",
+      "position": "Position/Placement",
+      "timeframe": "Duration",
+      "clickCount": "Click Count",
+      "createdBy": "Created By",
+      "updatedDate": "Last Updated",
+      "status": "Status"
+    },
+    "addAd": "Add New Advertisement",
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "view": "View",
+      "toggleStatus": "Toggle Status"
+    },
+    "Mutation": {
+      "createTitle": "Create New Advertisement",
+      "createDescription": "Create a new advertisement here. Click save when finished.",
+      "editTitle": "Edit Advertisement",
+      "editDescription": "Edit the advertisement information. Click save when finished.",
+
+      "image": "Image",
+      "link": "Link",
+      "titleField": "Advertisement Title",
+      "description": "Ad Description",
+      "position": "Position",
+      "timeframe": "Duration",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "status": "Status",
+
+      "placeholders": {
+        "title": "Enter advertisement title",
+        "description": "Advertisement brief description",
+        "link": "https://example.com",
+        "position": "Ad position (e.g., homepage, sidebar)",
+        "timeframe": "Number of days"
+      },
+
+      "uploadImage": "Upload Image",
+      "uploadDescription": "Drag and drop or click to upload",
+      "imageRequirements": "JPG, JPEG or PNG (Max 15MB)",
+
+      "confirmInfo": "Please confirm all information is correct.",
+      "createButton": "Add Advertisement",
+      "editButton": "Edit Advertisement",
+      "saveButton": "Save",
+      "cancelButton": "Cancel"
+    },
+    "deleteConfirmation": "Are you sure you want to delete the advertisemen? This action cannot be undone.",
+
+    "statusTypes": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "pending": "Pending",
+      "expired": "Expired"
+    },
+
+    "positions": {
+      "homepage_top": "Homepage - Top",
+      "homepage_middle": "Homepage - Middle",
+      "sidebar": "Sidebar",
+      "popup": "Popup",
+      "footer": "Footer"
+    }
+  },
+  "AppGuide": {
+    "title": "App Guide",
+    "description": "Manage app guide videos and links.",
+    "Table": {
+      "title": "Title",
+      "ytUrl": "YouTube URL",
+      "createdBy": "Created By",
+      "updatedDate": "Updated Date"
+    },
+    "addAppGuide": "Add App Guide",
+    "Actions": {
+      "title": "Actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "Mutation": {
+      "createTitle": "Create New App Guide",
+      "createDescription": "Create a new app guide here. Click save when finished.",
+      "editTitle": "Edit App Guide",
+      "editDescription": "Edit the app guide information. Click save when finished.",
+      "title": "Title",
+      "ytUrl": "YouTube URL",
+      "placeholders": {
+        "title": "Enter guide title",
+        "ytUrl": "https://youtube.com/watch?v=..."
+      },
+      "confirmInfo": "Please confirm all information is correct.",
+      "createButton": "Add App Guide",
+      "editButton": "Update App Guide"
+    },
+    "deleteConfirmation": "Are you sure you want to delete this app guide? This action cannot be undone."
   },
 
   "Settings": {

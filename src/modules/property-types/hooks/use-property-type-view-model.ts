@@ -4,7 +4,7 @@ import {
   getPropertyTypesAction,
   updatePropertyTypeAction,
 } from "@/actions/property-types.action";
-import { PropertyType } from "@/generated/prisma";
+import { PropertyType, TypeOfProperty } from "@/generated/prisma";
 import useToast from "@/hooks/use-toast";
 import { authClient } from "@/lib/auth/auth-client";
 import { getQueryParam } from "@/lib/utils";
@@ -13,6 +13,8 @@ import {
   AddNewPropertySchema,
   AddNewPropertyTType,
   ResponsePropertyType,
+  UpdatePropertySchema,
+  UpdatePropertyTType,
 } from "@/types/property-type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -92,6 +94,9 @@ export const usePropertyTypeMutate = ({
 
   const initalValue: AddNewPropertyTType = {
     name: "",
+    description: "",
+    icon: "",
+    type: "" as unknown as TypeOfProperty,
   };
 
   const queryClient = useQueryClient();
@@ -189,8 +194,10 @@ export const useEditPropertyTypeMutation = ({
   onOpenChange,
   propertyType,
 }: PropsType) => {
-  const initalValue: AddNewPropertyTType = {
+  const initalValue: UpdatePropertyTType = {
     name: "",
+    icon: "",
+    description: "",
   };
 
   const queryClient = useQueryClient();
@@ -211,7 +218,7 @@ export const useEditPropertyTypeMutation = ({
 
   const formData = useForm({
     defaultValues: initalValue,
-    resolver: zodResolver(AddNewPropertySchema),
+    resolver: zodResolver(UpdatePropertySchema),
   });
 
   useEffect(() => {
@@ -230,6 +237,8 @@ export const useEditPropertyTypeMutation = ({
       formData.reset({
         confirm: false,
         name: propertyType.name,
+        description: propertyType.description ?? "",
+        icon: propertyType.icon ?? "",
       });
     }
   }, [propertyType, formData]);
@@ -246,7 +255,7 @@ export const useEditPropertyTypeMutation = ({
     }
   }, [state]);
 
-  const onSubmit = async (data: AddNewPropertyTType) => {
+  const onSubmit = async (data: UpdatePropertyTType) => {
     const previousData = queryClient.getQueryData(["property-type", {}]);
 
     try {
@@ -262,6 +271,8 @@ export const useEditPropertyTypeMutation = ({
                 ? {
                     ...ele,
                     name: data.name,
+                    description: data.description,
+                    icon: data.icon,
                   }
                 : ele
             ),
@@ -270,7 +281,7 @@ export const useEditPropertyTypeMutation = ({
       );
 
       for (const key in data) {
-        const value = data[key as keyof AddNewPropertyTType];
+        const value = data[key as keyof UpdatePropertyTType];
 
         if (value !== undefined && key !== "confirm") {
           form.append(key, value.toString());

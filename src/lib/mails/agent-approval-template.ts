@@ -218,7 +218,7 @@ export const agentApprovalTemplate = async (agentName: string) => {
     <div class="email-container">
         <div class="header">
             <div class="logo-placeholder">
-                <img src="https://newjob.sgp1.cdn.digitaloceanspaces.com/hinthar/property/icon.png" width="80" height="80" alt="Hinthar Property Logo" />
+                <img src="https://hinthar.sfo3.digitaloceanspaces.com/meta/icon.png" width="80" height="80" alt="Hinthar Property Logo" />
             </div>
             <h1 class="brand-name">Hinthar Property</h1>
         </div>

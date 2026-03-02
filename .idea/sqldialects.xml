@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/prisma/migrations/20251125104247_init/migration.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/prisma/migrations/20251125110144_add_is_delete_in_properties_table/migration.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/prisma/migrations/20251223072746_add_lat_lan_in_property_region/migration.sql" dialect="GenericSQL" />
+  </component>
+</project>

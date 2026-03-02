@@ -32,10 +32,9 @@ async function seed() {
   console.log("- Phone:", process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE);
 
   try {
-    // Seed regions
+    // Seed regions and city first
     await regionFactorys(prisma);
     await cityFactorys(prisma);
-    // await PropertiesFactorys(prisma);
     await paymentPlanFactory(prisma);
 
     // Check if user already exists
@@ -44,11 +43,15 @@ async function seed() {
         email: process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL || "",
       },
     });
+
+    let userId: string;
+
     if (existingUser) {
       console.log("User already exists with email:", existingUser.email);
       // Check if phone is also the same
       if (existingUser.phone === process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE) {
         console.log("User with same phone already exists");
+        userId = existingUser.id;
         console.log("ADMIN USER ALREADY EXISTS - SEEDING COMPLETED");
         return;
       } else {
@@ -57,22 +60,38 @@ async function seed() {
         );
         return;
       }
+    } else {
+      // Create the super admin user first, before property types that require a creator
+      console.log("Attempting to create super admin user directly...");
+      const res = await auth.api.signUpEmail({
+        body: {
+          email: process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL || "",
+          password: process.env.NEXT_PUBLIC_SUPER_ADMIN_PASSWORD || "",
+          name: process.env.NEXT_PUBLIC_SUPER_ADMIN_NAME || "",
+          phone: process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE || "",
+        },
+      });
+
+      if (!res) {
+        console.log("Error during signup: No response received");
+        return;
+      }
+
+      if (!res.user) {
+        console.log("Error during signup: No user returned");
+        return;
+      }
+
+      userId = res.user.id;
+      console.log("Super admin user created successfully");
     }
-    console.log("Attempting to create super admin user directly...");
-    const res = await auth.api.signUpEmail({
-      body: {
-        email: process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAIL || "",
-        password: process.env.NEXT_PUBLIC_SUPER_ADMIN_PASSWORD || "",
-        name: process.env.NEXT_PUBLIC_SUPER_ADMIN_NAME || "",
-        phone: process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE || "",
-      },
-    });
-    if (!res) {
-      console.log("Error during signup: No response received");
-      return;
-    }
+
+    // Now create property types with the user ID
+    // Update the PropertiesFactorys to accept userId
+    await PropertiesFactorys(prisma, userId);
+
     console.log("ADMIN SEEDING SUCCESSFUL");
-    console.log("Created user:", res.user);
+    console.log("Created user:", userId);
   } catch (error) {
     console.error("Error during seeding:", error);
     throw error;

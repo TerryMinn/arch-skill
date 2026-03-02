@@ -16,7 +16,7 @@ model User {
   image                 String?
   createdAt             DateTime
   updatedAt             DateTime
-  phone                 String          @unique
+  phone                 String?         @unique
   banExpires            DateTime?
   banReason             String?
   banned                Boolean?        @default(false)
@@ -32,6 +32,8 @@ model User {
   transactions          Transactions[]
   Comment               Comment[]
   propertyTypes         PropertyType[]
+  Ad                    Ad[]
+  appGuides                    AppGuide[]
 
   @@index([createdAt])
   @@index([updatedAt])
@@ -123,10 +125,13 @@ model PropertyType {
   id                 String               @id @default(uuid())
   name               String
   slug               String
+  icon               String               @default("")
+  description        String               @default("")
   createdAt          DateTime             @default(now())
   updatedAt          DateTime             @updatedAt
   Properties         Properties[]
   AgentPropertyTypes AgentPropertyTypes[]
+  type               TypeOfProperty       @default(RESIDENTIAL)
 
   createdById String
   createdBy   User   @relation(fields: [createdById], references: [id], onDelete: Cascade)
@@ -185,7 +190,9 @@ model PropertyRegions {
   id           String      @id @default(uuid())
   regionId     String
   townShipId   String
-  googleMapUrl String
+  googleMapUrl String?
+  latitude     Float?
+  longitude    Float?
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   properties   Properties?
@@ -249,10 +256,20 @@ model Properties {
   length              Float
   width               Float
   isDeleted           Boolean?               @default(false)
-  furnish             FurnishType
-  bedRooms            BedAndBathRooms
-  bathRooms           BedAndBathRooms
-  floorLevel          Int
+  furnish             FurnishType? // ONLY FOR RESIDENTIAL
+  bedRooms            BedAndBathRooms? // ONLY FOR RESIDENTIAL
+  bathRooms           BedAndBathRooms? // ONLY FOR RESIDENTIAL
+  floorLevel          Int? // ONLY FOR RESIDENTIAL
+  hasTransformers     Boolean? // ONLY FOR COMMERCIAL
+  hasGenerator        Boolean? // ONLY FOR COMMERCIAL
+  businessType        BusinessType? // ONLY FOR COMMERCIAL
+  parkingSpaces       Int? // ONLY FOR COMMERCIAL
+  hasLoadingDock      Boolean? // ONLY FOR COMMERCIAL
+  cellingHeight       Float? // ONLY FOR COMMERCIAL
+  fireSafeyRating     Int? // ONLY FOR COMMERCIAL
+  isPowerOnFullDay    Boolean? // ONLY FOR COMMERCIAL
+  landType            LandType? // ONLY FOR Landed
+  fenceType           FenceType? // ONLY FOR Landed
   ownerShip           OwnerShip
   advertiser          Advertiser
   sellerName          String
@@ -263,6 +280,8 @@ model Properties {
   nearByPlace         String?
   socialLinks         String[]
   isPublish           Boolean
+  leaseTerm           String                 @default("")
+  orientation         Orientation            @default(EAST)
   status              PropertyStatus         @default(PENDING)
   type                PropertyOrderType      @default(SALE)
   createdById         String
@@ -361,6 +380,37 @@ model PaymentSystem {
   transactions Transactions[]
 }
 
+model Ad {
+  id         String     @id @default(uuid())
+  imageUrl   String
+  linkUrl    String
+  position   AdPosition
+  timeframe  DateTime
+  createById String
+  clickCount Int        @default(0)
+
+  createdBy User     @relation(fields: [createById], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AppGuide {
+  id         String     @id @default(uuid())
+  ytUrl   String
+  title    String
+  createById String
+
+  createdBy User     @relation(fields: [createById], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum TypeOfProperty {
+  RESIDENTIAL
+  COMMERCIAL
+  LAND
+}
+
 enum Advertiser {
   OWNER
   AGENT
@@ -397,6 +447,7 @@ enum OwnerShip {
   FREEHOLD
   LEASEHOLD
   GOVERNMENT_GRANT
+  PERMIT
 }
 
 enum PropertyOrderType {
@@ -413,4 +464,54 @@ enum AgentApprovalStatus {
   APPROVED
   PENDING
   REJECTED
+}
+
+enum Orientation {
+  NORTH
+  SOUTH
+  EAST
+  WEST
+  NORTHEAST
+  NORTHWEST
+  SOUTHEAST
+  SOUTHWEST
+}
+
+enum BusinessType {
+  RETAIL
+  OFFICE
+  INDUSTRIAL
+  WAREHOUSE
+  HOSPITALITY
+  HEALTHCARE
+  EDUCATIONAL
+  ENTERTAINMENT
+  OTHER
+}
+
+enum LandType {
+  GARDEN
+  AGRICULTURAL
+  FREEHOLD
+  GRAZING
+  FARMING
+  FOREST
+  TOWN
+  VILLAGE
+}
+
+enum FenceType {
+  WOODEN
+  CHAIN_LINK
+  VINYL
+  METAL
+  STONE
+  HEDGE
+}
+
+enum AdPosition {
+  HEADER
+  MAIN
+  FOOTER
+  POPUP
 }

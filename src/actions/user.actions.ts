@@ -5,6 +5,9 @@ import { ResponseStatus } from "@/constants/status";
 import { auth } from "@/lib/auth/auth";
 import { checkUserPermission } from "@/lib/auth/permissions/check-permission";
 import db from "@/lib/db";
+import userBannedTemplate from "@/lib/mails/ban-template";
+import { sendEmail } from "@/lib/mails/email";
+import userUnbannedTemplate from "@/lib/mails/unban-template";
 import { ActionState, PaginationQuery } from "@/types";
 import {
   AccountUpdateSchema,
@@ -189,6 +192,12 @@ export const banUserAction = async (
   body: { payload: { banReason: string; confirm?: boolean }; userId: string }
 ) => {
   try {
+    const hasPermission = await checkUserPermission({ user: ["ban"] });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to ban the user");
+    }
+
     const payload = body.payload;
 
     const validation = BanUserSchema.safeParse(payload);
@@ -200,20 +209,29 @@ export const banUserAction = async (
       };
     }
 
-    const res = await auth.api.banUser({
-      body: {
-        userId: body.userId,
-        banReason: payload.banReason as string,
-      },
-      headers: await headers(),
-      asResponse: true,
+    await db.$transaction(async (tx) => {
+      const updatedUser = await tx.user.update({
+        where: {
+          id: body.userId,
+        },
+        data: {
+          banned: true,
+          banReason: payload.banReason,
+        },
+      });
+
+      const emailRes = await sendEmail({
+        text: await userBannedTemplate(payload.banReason),
+        subject: "Update on Your Account Status - Hinthar Property",
+        to: updatedUser.email,
+      });
+
+      if (!emailRes.success) {
+        throw new Error("Failed to send notice email");
+      }
+
+      return updatedUser;
     });
-
-    if (res.status != 200) {
-      const errorData = await res.json();
-
-      throw new Error(errorData.message || `HTTP ${res.status}`);
-    }
 
     revalidatePath("/dashboard/users");
     return {
@@ -230,23 +248,36 @@ export const banUserAction = async (
 
 export const unbanUserAction = async (state: ActionState, userId: string) => {
   try {
-    const res = await auth.api.unbanUser({
-      body: {
-        userId,
-      },
-      headers: await headers(),
-      asResponse: true,
+    const hasPermission = await checkUserPermission({ user: ["ban"] });
+
+    if (!hasPermission.success) {
+      throw new Error("You don't have access to unban the user");
+    }
+
+    await db.$transaction(async (tx) => {
+      const updatedUser = await tx.user.update({
+        where: {
+          id: userId,
+        },
+        data: {
+          banned: false,
+          banReason: "",
+        },
+      });
+
+      const emailRes = await sendEmail({
+        text: await userUnbannedTemplate(),
+        subject: "Update on Your Account Status - Hinthar Property",
+        to: updatedUser.email,
+      });
+
+      if (!emailRes.success) {
+        throw new Error("Failed to send notice email");
+      }
+
+      return updatedUser;
     });
 
-    if (res.status != 200) {
-      const errorData = await res.json();
-      console.error("Error res:", {
-        status: res.status,
-        statusText: res.statusText,
-        data: errorData,
-      });
-      throw new Error(errorData.message || `HTTP ${res.status}`);
-    }
     revalidatePath("/dashboard/users");
 
     return {
