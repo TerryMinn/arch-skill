@@ -17,10 +17,10 @@ export async function PropertiesFactorys(
     where: { slug: { in: propertiesType.map((type) => type.slug) } },
   });
 
-  await params.propertyType.createMany({
-    data: propertiesType,
-    skipDuplicates: true,
-  });
+  // await params.propertyType.createMany({
+  //   data: propertiesType,
+  //   skipDuplicates: true,
+  // });
 
   console.log("✅ Seeded Properties Type...");
 }

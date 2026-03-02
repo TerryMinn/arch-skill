@@ -48,7 +48,7 @@ export const getPropertyTypesAction = async ({
             AgentPropertyTypes: true,
           },
         },
-        createdBy: true,
+        // createdBy: true,
       },
     }),
     db.propertyType.count({

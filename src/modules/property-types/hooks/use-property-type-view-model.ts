@@ -57,9 +57,9 @@ export const usePropertyTypeQuery = () => {
     queryFn: () => getPropertyTypesAction(query),
   });
 
-  const table = useReactTable({
+    const table = useReactTable({
     data: !!queryData ? queryData.data || [] : [],
-    columns: PropertyColumn!,
+    columns: PropertyColumn as unknown as never,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
